@@ -73,11 +73,47 @@
     },
   };
 
+  // Hand-drawn curved arrows: from every element with data-arrow-to="<id>" (a sidebar portrait)
+  // to the element with that id (the name tag in the calendar cell). Drawn on one overlay per page.
+  function arrows(page) {
+    const froms = page.querySelectorAll("[data-arrow-to]");
+    if (!froms.length) return;
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    const pr = page.getBoundingClientRect();
+    svg.setAttribute("width", pr.width); svg.setAttribute("height", pr.height);
+    svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4";
+    page.appendChild(svg);
+    const rc = rough.svg(svg);
+    froms.forEach((el, i) => {
+      const to = page.querySelector("#" + CSS.escape(el.dataset.arrowTo));
+      if (!to) return;
+      const a = el.getBoundingClientRect(), b = to.getBoundingClientRect();
+      // start: left edge of the portrait; end: just right of the tag in the cell
+      const sx = a.left - pr.left - 1 * MM, sy = a.top - pr.top + a.height / 2;
+      const ex = b.right - pr.left + 2 * MM, ey = b.top - pr.top + b.height / 2;
+      // bow the curve up or down (alternating) so neighbouring arrows don't sit on top of each other
+      const bow = (i % 2 ? 1 : -1) * Math.min(40 * MM, Math.abs(sx - ex) * 0.18 + 6 * MM);
+      const mx = (sx + ex) / 2, my = (sy + ey) / 2 + bow;
+      const o = opt({ strokeWidth: 0.7 * MM, roughness: 0.9, bowing: 0.5 });
+      svg.appendChild(rc.curve([[sx, sy], [sx - (sx - mx) * 0.55, sy + (my - sy) * 0.8], [mx, my],
+                                [ex + (mx - ex) * 0.45, ey + (my - ey) * 0.6], [ex, ey]], o));
+      // arrowhead along the final direction of the curve
+      const ang = Math.atan2(ey - (ey + (my - ey) * 0.6), ex - (ex + (mx - ex) * 0.45));
+      const L = 4.5 * MM;
+      for (const d of [2.6, -2.6]) {
+        svg.appendChild(rc.line(ex, ey, ex + Math.cos(ang + d) * L, ey + Math.sin(ang + d) * L,
+          opt({ strokeWidth: 0.7 * MM, roughness: 0.6 })));
+      }
+    });
+  }
+
   window.__sketch = function () {
     document.querySelectorAll("[data-sketch]").forEach((el) => {
       const f = draw[el.dataset.sketch];
       if (f) f(el);
     });
+    document.querySelectorAll(".page").forEach(arrows);
     window.__sketched = true;
   };
 })();

@@ -135,8 +135,8 @@ def _grid(cfg: Config, month: int, x0: float, y0: float, w: float, h: float) -> 
             inner.append('<div class="spacer"></div>')
             for fd in fdays.get(d.day, []):
                 fill = "#ffc8dd" if fd.kind == "anniversary" else "#ffd166"
-                inner.append(f'<div class="bday {fd.kind}" data-sketch="tag" data-fill="{fill}">'
-                             f'{html.escape(fd.label)}</div>')
+                inner.append(f'<div class="bday {fd.kind}" id="{_tag_id(month, fd)}" data-sketch="tag" '
+                             f'data-fill="{fill}">{html.escape(fd.label)}</div>')
             if d in hol:
                 inner.append(f'<div class="hol">{html.escape(hol[d])}</div>')
             cells.append(f'<div class="{" ".join(cls)}">{"".join(inner)}</div>')
@@ -149,6 +149,11 @@ def _grid(cfg: Config, month: int, x0: float, y0: float, w: float, h: float) -> 
         f'style="grid-template-rows:{_mm(wd_h)} repeat({len(weeks)}, {_mm(row_h)})">'
         + "".join(cells) + "</div></div>"
     )
+
+
+def _tag_id(month: int, fd) -> str:
+    """Element id of a family day's tag in the grid (target of the sidebar arrow)."""
+    return f"t{month:02d}-{fd.kind}-{fd.key}"
 
 
 def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
@@ -167,12 +172,13 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
             if eff < LOW_DPI:
                 res.warnings.append(f"low resolution: photo for {fd.label} prints at {eff:.0f} DPI")
             face = (f'<div class="ring" data-sketch="circle" data-width="0.9" '
+                    f'data-arrow-to="{_tag_id(month, fd)}" '
                     f'style="width:{_mm(d_mm)};height:{_mm(d_mm)}"><img src="{out.name}"></div>')
         else:
             res.warnings.append(f"missing photo for {fd.label}: no image in "
                                 f"{fd.photo.parent.relative_to(cfg.root)}/")
             face = (f'<div class="ring placeholder" data-sketch="circle" '
-                    f'style="width:{_mm(d_mm)};height:{_mm(d_mm)}">{html.escape(fd.label[:1])}</div>')
+                    f'data-arrow-to="{_tag_id(month, fd)}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">{html.escape(fd.label[:1])}</div>')
         entries.append(
             f'<div class="person">{face}'
             f'<div class="pill {fd.kind}" data-sketch="tag" '

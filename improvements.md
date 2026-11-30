@@ -2,7 +2,7 @@
 
 Deferred from the v1 spec. Roughly by value.
 
-- **Hand-drawn arrows** from sidebar portraits to their date cells (rough.js, like the style sketch).
+- **Smarter arrow routing**: avoid arrows crossing each other on months with several far-apart family days.
 - **Face-centred cropping** (`max_crop` > 0): crop photos a little to fill rows better, centred on face boxes.
 - **Dates for undated photos** (~58% of the pool): v1 lets them go in any month. Fix: export the album
   via Google Takeout (sidecar `.json` dates are already read by `scan`) or set `taken_month` by hand.
