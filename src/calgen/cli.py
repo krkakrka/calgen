@@ -113,6 +113,14 @@ def cmd_dates(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_themes(args: argparse.Namespace) -> int:
+    from .themes import make_themes
+
+    written = make_themes()
+    print(f"wrote {len(written)} background(s) to themes/: {', '.join(written)}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -138,6 +146,9 @@ def main(argv: list[str] | None = None) -> int:
     dt = sub.add_parser("dates", help="print all month grids + holidays + family days to check them")
     dt.add_argument("--config", default="config.yaml")
     dt.set_defaults(func=cmd_dates)
+
+    th = sub.add_parser("themes", help="render themes/months.js doodles into themes/NN.svg")
+    th.set_defaults(func=cmd_themes)
 
     args = ap.parse_args(argv)
     return args.func(args)

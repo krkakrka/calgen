@@ -2,7 +2,8 @@
 
 A horizontal photo takes 2 cells of a row, a vertical (or square) photo takes 1 cell.
 Each photo is shown whole (no crop), as large as fits its slot, centred in it.
-Each card gets a random tilt (up to ±max_tilt°, default 5) that does not change the layout.
+Each card gets a random tilt (up to ±max_tilt°, default 5) and is enlarged by a random 0..max_grow
+(default 10%) beyond its slot, so neighbours may overlap. Neither changes the grid itself.
 
 All units are millimetres.
 """
@@ -79,11 +80,12 @@ def _overflow(w: float, h: float, deg: float) -> tuple[float, float]:
 
 
 def build_grid(ars: list[float], box_w: float, max_h: float, *, border: float = 3.0,
-               gap: float = 6.0, max_tilt: float = 5.0, seed: int = 0,
+               gap: float = 6.0, max_tilt: float = 5.0, max_grow: float = 0.10, seed: int = 0,
                max_rows: int = MAX_ROWS) -> Grid:
     rows_idx = assign_rows(ars, max_rows)
     rng = random.Random(seed)
     tilts = [round(rng.uniform(-max_tilt, max_tilt), 1) for _ in ars]
+    grows = [1.0 + rng.uniform(0.0, max_grow) for _ in ars]
     n_rows = len(rows_idx)
 
     # Cell size depends on the padding needed for tilted cards, and vice versa: iterate.
@@ -102,7 +104,7 @@ def build_grid(ars: list[float], box_w: float, max_h: float, *, border: float = 
                 span = span_for(ars[i])
                 slot_w = span * col_w + (span - 1) * gap - 2 * border
                 slot_h = row_h - 2 * border
-                pw = min(slot_w, slot_h * ars[i])
+                pw = min(slot_w, slot_h * ars[i]) * grows[i]
                 ph = pw / ars[i]
                 card = Card(i, r, span, pw, ph, tilts[i])
                 row.append(card)

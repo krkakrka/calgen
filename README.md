@@ -18,9 +18,9 @@ Edit `config.yaml` (people, birthdays). Put photos of each person in `photos/peo
 Writes `output/page_04.pdf`. The HTML used to make it is in `output/.work/page_04.html`
 (open it in a browser for a quick look). Photos are shown whole (never cropped), 1–9 per page.
 
-Fonts: Baloo 2 and Nunito (SIL Open Font License, see `fonts/`), static instances made from
-the Google Fonts variable fonts. Static instances are required: Chromium turns variable
-fonts into Type3 outlines in PDFs.
+Font: Shantell Sans (SIL Open Font License, see `fonts/`), static instances made from the
+Google Fonts variable font (Chromium turns variable fonts into Type3 outlines in PDFs).
+Hand-drawn lines: rough.js (MIT, `src/calgen/vendor/`).
 
 ## Scan the photo pool (milestone 2)
 ```sh
@@ -37,3 +37,16 @@ Reads `photos/pool/`, matches faces against every image in `photos/people/<id>/`
 ```
 Picks photos for the cover + 12 months, renders all 13 pages and prints warnings (people with few
 photos, cover fallbacks, low resolution, missing sidebar photos). Tagging all photos is not required.
+
+## Check dates & holidays
+```sh
+.venv/bin/calgen dates                  # all 12 month grids + holidays + family days → output/dates_2027.txt
+```
+Holidays live in `data/holidays_2027.yaml` (edit names/dates there).
+
+## Backgrounds (month doodles)
+Scenes are defined in `themes/months.js` using shapes from `themes/doodles.js`. After editing:
+```sh
+.venv/bin/calgen themes                 # → themes/00.svg (cover), themes/01.svg … 12.svg
+```
+Any `themes/NN.svg` can also be replaced by your own drawing (420 × 594 mm page).

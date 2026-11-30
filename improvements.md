@@ -2,7 +2,7 @@
 
 Deferred from the v1 spec. Roughly by value.
 
-- **SVG arrows** from sidebar portraits to their date cells (hand-drawn style).
+- **Hand-drawn arrows** from sidebar portraits to their date cells (rough.js, like the style sketch).
 - **Face-centred cropping** (`max_crop` > 0): crop photos a little to fill rows better, centred on face boxes.
 - **Dates for undated photos** (~58% of the pool): v1 lets them go in any month. Fix: export the album
   via Google Takeout (sidecar `.json` dates are already read by `scan`) or set `taken_month` by hand.
@@ -11,7 +11,6 @@ Deferred from the v1 spec. Roughly by value.
 - **Must-include / pin to month**: guarantee a photo, optionally on a chosen month.
 - **Portrait/landscape mix bonus** per page (if grid pages look monotonous).
 - **Near-duplicate filter**: avoid two burst shots of the same moment on one page.
-- **Card styling**: slight corner overlap (2–4 mm), comic/hand-crafted borders, drop shadows.
 - **`UŽRAŠAI` notes column** on months with no birthdays instead of a full-width grid.
 - **Commemorative days** (atmintinos dienos) as grey labels.
 - **Face clustering**: group unknown faces so a whole cluster is labelled at once.
