@@ -14,7 +14,7 @@ class Person:
     month: int
     day: int
     weight: float
-    portrait: Path  # photos/people/<id>/portrait.<ext> (may not exist)
+    portrait: Path  # photos/people/<id>/portrait.<ext>, else any image there (may not exist)
 
 
 @dataclass
@@ -58,13 +58,24 @@ class Config:
 IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".heic")
 
 
-def find_image(base: Path) -> Path:
-    """`base` without extension -> the first existing image file, else base + '.jpg'."""
-    for ext in IMAGE_EXTS:
-        for cand in (base.with_suffix(ext), base.with_suffix(ext.upper())):
-            if cand.exists():
-                return cand
-    return base.with_suffix(".jpg")
+def images_in(folder: Path) -> list[Path]:
+    """Image files directly in `folder`, sorted by name (empty if the folder doesn't exist)."""
+    if not folder.is_dir():
+        return []
+    return sorted((f for f in folder.iterdir()
+                   if f.is_file() and not f.name.startswith(".") and f.suffix.lower() in IMAGE_EXTS),
+                  key=lambda f: f.name.lower())
+
+
+def pick_image(folder: Path, prefer: str | None = None) -> Path:
+    """The folder's photo: a file named `prefer` (any image extension) if present, else the
+    first image by name. If the folder has no image, returns a placeholder path that doesn't exist."""
+    files = images_in(folder)
+    if prefer:
+        for f in files:
+            if f.stem.lower() == prefer:
+                return f
+    return files[0] if files else folder / "(no photo)"
 
 
 def _mmdd(value) -> tuple[int, int]:
@@ -92,7 +103,7 @@ def load_config(path: str | Path) -> Config:
                 month=mm,
                 day=dd,
                 weight=float(p.get("weight", 1.0)),
-                portrait=find_image(root / "photos" / "people" / p["id"] / "portrait"),
+                portrait=pick_image(root / "photos" / "people" / p["id"], prefer="portrait"),
             )
         )
     anniversaries = []
@@ -106,6 +117,6 @@ def load_config(path: str | Path) -> Config:
         if unknown:
             raise ValueError(f"anniversary {a['id']!r}: unknown people {unknown}")
         label = a.get("label") or " ir ".join(names[i] for i in ids) or a["id"]
-        photo = find_image(root / "photos" / "anniversaries" / a["id"] / "portrait")
+        photo = pick_image(root / "photos" / "anniversaries" / a["id"])
         anniversaries.append(FamilyDay("anniversary", a["id"], mm, dd, label, photo, ids))
     return Config(root=root, raw=raw, people=people, anniversaries=anniversaries)

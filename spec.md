@@ -40,11 +40,11 @@ calendar-gen/
 ├── photos/
 │   ├── people/              # one folder per person, folder name = person id in config
 │   │   ├── jonas/
-│   │   │   ├── portrait.jpg # used in the birthday sidebar (also a face reference)
-│   │   │   └── *.jpg        # any extra face references (e.g. different ages)
+│   │   │   ├── portrait.jpg # sidebar photo; if no file is named portrait.*, the first image by name
+│   │   │   └── *.jpg        # any extra face references (e.g. different ages); all images are references
 │   │   └── ona/
 │   │       └── portrait.jpg
-│   ├── anniversaries/       # one folder per anniversary id: <id>/portrait.jpg
+│   ├── anniversaries/       # one folder per anniversary id holding one photo (any file name)
 │   └── pool/                # family photos for the collages (JPG/PNG/HEIC)
 └── output/
     ├── calendar_2027_A2_print.pdf
@@ -95,7 +95,7 @@ people:
     weight: 1.5
 
 anniversaries:                    # optional; work like birthdays
-  - id: "wedding"                 # photo: photos/anniversaries/wedding/portrait.jpg (or .png/.heic)
+  - id: "wedding"                 # photo: the image in photos/anniversaries/wedding/ (any name)
     date: "06-18"                 # MM-DD
     label: "Vestuvių metinės"     # optional; default = people's names joined with " ir "
     people: ["jonas", "ona"]      # optional: who is in the photo
@@ -229,7 +229,7 @@ Top to bottom: calendar section, then the photo grid.
   * **Right 22% — `ŠEIMOS DIENOS` sidebar**: for each birthday and anniversary this month, by date: circular
     portrait (34 mm) from `photos/people/<id>/portrait.jpg`
     (a square-ish, face-centred photo; the circle is cut from its centre). Anniversaries use
-    `photos/anniversaries/<id>/portrait.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
+    the photo in `photos/anniversaries/<id>/` (any file name; first by name if several). A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
   * **No birthdays or anniversaries this month**: the grid takes 100% width.
 * **Photo grid (bottom, ≤ 49%)**: see 5.3; sits on the bottom margin.
 

@@ -20,7 +20,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .config import IMAGE_EXTS, Config
+from .config import IMAGE_EXTS, Config, images_in
 from .images import load_srgb, oriented_size
 
 DETECT_MAX_SIDE = 1600      # photos are downscaled to this before face detection
@@ -118,7 +118,7 @@ def reference_embeddings(cfg: Config, engine: FaceEngine) -> tuple[dict[str, lis
     problems = []
     for p in cfg.people:
         folder = cfg.root / "photos" / "people" / p.id
-        files = sorted(f for f in folder.glob("*") if f.suffix.lower() in IMAGE_EXTS) if folder.exists() else []
+        files = images_in(folder)
         if not files:
             problems.append(f"{p.id}: no reference photos in {folder.relative_to(cfg.root)}/")
             continue
