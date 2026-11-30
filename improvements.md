@@ -7,7 +7,7 @@ Deferred from the v1 spec. Roughly by value.
 - **Review web page** (`calgen review`): thumbnails of flagged photos, a checkbox per person, and
   buttons for favourite / exclude, saving to `manifest.json`. Replaces hand-editing JSON.
 - **Must-include / pin to month**: guarantee a photo, optionally on a chosen month.
-- **Portrait/landscape mix bonus** per page (if v1 layouts with many portraits look poor).
+- **Portrait/landscape mix bonus** per page (if grid pages look monotonous).
 - **Near-duplicate filter**: avoid two burst shots of the same moment on one page.
 - **Card styling**: slight corner overlap (2–4 mm), comic/hand-crafted borders, drop shadows.
 - **`UŽRAŠAI` notes column** on months with no birthdays instead of a full-width grid.

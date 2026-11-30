@@ -74,13 +74,14 @@ calendar:
   page_height_mm: 594
   top_binding_margin_mm: 32       # clear zone for 3 Chicago screws
   margin_mm: 14                   # white margin on left, right, bottom (nothing printed there)
-  photos_per_month: {min: 3, max: 6}
-  cover_photos: {min: 5, max: 9}
+  photos_per_month: {min: 4, max: 8}   # a month page has 8 cells (horizontal = 2, vertical = 1)
+  cover_photos: {min: 6, max: 12}      # cover grid has 12 cells
   print_dpi: 300
   jpeg_quality: 90
   color_mode: rgb                 # rgb (default) | cmyk
   cmyk_icc_profile: null          # path to the .icc the print shop asks for (e.g. ISO Coated v2 / FOGRA39)
   max_crop: 0                     # v1: photos are never cropped (face-centred cropping is in improvements.md)
+  max_tilt_deg: 10                # random card tilt, ± degrees (does not affect layout)
   seed: 42
 
 people:
@@ -110,6 +111,7 @@ solver_weights:
   per_extra_person_bonus: 2.0     # per family member beyond the first: 2 people +2, 3 people +4, 4 people +6
   solo_penalty: 3.0               # photo with exactly 1 family member
   favorite_bonus: 5.0             # "favorite": true in manifest
+  per_photo_bonus: 2.0            # per photo on a page: more photos per page is better
   quota_weight: 2.0               # per photo of deviation from weighted target share
 ```
 
@@ -164,12 +166,13 @@ Pool `P` = files in `photos/pool/` with `exclude: false`. `U` = people in config
 
 ### Hard constraints
 1. Each photo used at most once: `Σ_p x[i,p] ≤ 1`.
-2. Month pages hold `min..max` photos; the cover holds `cover min..max`.
+2. Month pages hold `min..max` photos and need ≤ 8 cells (`Σ x[i,m]·span(i) ≤ 8`, span = 2 for
+   horizontal, 1 for vertical); the cover holds `cover min..max` photos and ≤ 12 cells.
 3. Every person appears in at least one cover photo: `Σ_{i: u ∈ people(i)} x[i,cover] ≥ 1`.
 
 ### Objective (maximise)
 ```
-  Σ_i Σ_p x[i,p] · ( S_month(i,p) + S_people(i) + favorite_bonus·fav(i) )
+  Σ_i Σ_p x[i,p] · ( S_month(i,p) + S_people(i) + favorite_bonus·fav(i) + per_photo_bonus )
 − quota_weight        · Σ_u |C_u − T_u|
 ```
 * `S_month(i,p)`: `month_match_bonus` if `taken_month(i) = p`, `adjacent_month_bonus` if the
@@ -201,10 +204,10 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
 
 ### 5.1 Cover
 * **Header (~12%)**: title `MŪSŲ ŠEIMA 2027`, bold and playful.
-* **Body (~78%)**: all cover photos in 2–3 rows (same packing as 5.3), 3 mm white card border, seeded tilt −2.5°…+2.5°.
+* **Body (~78%)**: cover photos in the same kind of grid as 5.3, with up to 3 rows (12 cells).
 
 ### 5.2 Month pages
-* **Collage (~49%)**: photos in 2 rows (packing in 5.3). White card border, seeded tilt −2.2°…+2.2°. No overlap.
+* **Collage (≤ 49%)**: photo grid (5.3). The calendar section takes all remaining height.
 * **Lower section (~48%)**:
   * **Left 72% — calendar grid**: month name in Lithuanian (`SAUSIS` … `GRUODIS`) + `2027`;
     columns `Pr An Tr Kt Pn Št Sk` (Monday first); 5–6 week rows.
@@ -216,18 +219,17 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
     `photos/anniversaries/<id>/portrait.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
   * **No birthdays or anniversaries this month**: the grid takes 100% width.
 
-### 5.3 Photo packing (any mix of portrait / landscape)
-The solver ignores orientation; layout makes whatever set it gets fit. With ≤ 9 photos per page,
-try every order and row split and keep the best:
-1. Each row is justified to 392 mm: row height = `392 / Σ aspect_ratio` (portraits ≈ 0.75, landscapes ≈ 1.33).
-2. If the rows are taller than the box, shrink the row and centre it (white space at the sides).
-   Photos are never cropped in v1.
-3. If the rows are shorter than the box, centre them vertically.
-4. Score = photo area used; pick the highest.
-
-Example: 3 landscapes in a row → ~98 mm tall, fits. 3 portraits in a row → ~174 mm, too tall for a
-~120 mm row, so the row shrinks to ~270 mm wide with white space at the sides. If pages with many portraits look poor,
-bring back the orientation-mix bonus (improvements.md).
+### 5.3 Photo grid (month collage)
+* Grid of 4 columns × up to 2 rows = 8 cells, spanning the usable width. One cell is shaped 3:4.
+* Horizontal photo (width > height, after EXIF rotation) = 2 cells; vertical or square = 1 cell.
+  Any mix fits as long as it needs ≤ 8 cells (e.g. 4H, 8V, 3H+2V, 2H+4V).
+* Photos are placed in input order into the first row with room. A short row is centred.
+  If everything fits in 1 row, the collage is 1 row tall and the calendar gets the rest.
+* Each photo is shown whole (no crop), as large as fits its slot, centred in it, with a white border.
+* Each card gets a seeded random tilt up to ±`max_tilt_deg` (default 10°). Tilt does not change the
+  grid; the grid is inset just enough that tilted cards never reach the margins or binding zone.
+  Neighbouring cards may overlap slightly.
+* Rendered as CSS grid rows; card sizes are computed in Python (needed for print-size resizing anyway).
 
 ### 5.4 Holidays (`holidays_lt.py`, 2027, public holidays only)
 Jan 1 Naujieji metai · Feb 16 Valstybės atkūrimo diena · Mar 11 Nepriklausomybės atkūrimo diena ·
@@ -277,7 +279,7 @@ Unzip the files into `photos/pool/`. At least 41 photos are required. Expected s
 ## 8. Build Order
 Vertical slice first: one finished month page before anything else.
 1. **One month page**: `calgen page --month 4 <photo> <photo> ...` renders a single A2 PDF page:
-   2-row collage (no cropping), calendar grid with holidays, birthday sidebar, fonts, margins.
+   photo grid (no cropping), calendar grid with holidays, birthday sidebar, fonts, margins.
    Test-print this one page to check size, colours and readability.
 2. **Scan**: `calgen scan`, manifest, `needs_tagging.txt`.
 3. **Solver + all 13 pages**: MILP allocation, cover page, full `calgen build`.

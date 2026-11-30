@@ -1,89 +1,116 @@
-"""Collage packing: place photos whole (no cropping) in justified rows inside a box.
+"""Collage grid: 4 columns × up to 2 rows (8 cells).
 
-All units are millimetres. Each card = photo + white border on every side.
+A horizontal photo takes 2 cells of a row, a vertical (or square) photo takes 1 cell.
+Each photo is shown whole (no crop), as large as fits its slot, centred in it.
+Each card gets a random tilt (up to ±max_tilt°) that does not change the layout.
+
+All units are millimetres.
 """
 from __future__ import annotations
 
-import itertools
+import math
 import random
 from dataclasses import dataclass
+
+COLS = 4
+MAX_ROWS = 2
+CELLS = COLS * MAX_ROWS
+CELL_AR = 3 / 4  # one cell is shaped for a standard vertical phone photo
 
 
 @dataclass
 class Card:
-    index: int          # index into the input list of aspect ratios
-    x: float            # card top-left, relative to the box
-    y: float
-    w: float            # card size including border
-    h: float
-    photo_w: float      # photo size inside the border
+    index: int          # index into the input photo list
+    row: int
+    span: int           # 1 (vertical) or 2 (horizontal) cells
+    photo_w: float      # photo size inside the white border
     photo_h: float
     tilt_deg: float = 0.0
 
 
-def _layout(order, split, ars, box_w, box_h, border, gap):
-    """Lay out one arrangement. Returns (cards, used_photo_area)."""
-    rows = [[order[k] for k in run] for run in split]
-    # Natural photo height per row so the row fills box_w exactly.
-    heights = []
-    for row in rows:
-        free_w = box_w - len(row) * 2 * border - gap * (len(row) - 1)
-        heights.append(free_w / sum(ars[i] for i in row))
-    total_h = sum(h + 2 * border for h in heights) + gap * (len(rows) - 1)
-    # Too tall: shrink all rows by the same factor (rows get narrower, centred).
-    if total_h > box_h:
-        avail = box_h - len(rows) * 2 * border - gap * (len(rows) - 1)
-        k = avail / sum(heights)
-        heights = [h * k for h in heights]
-        total_h = box_h
-    cards, area = [], 0.0
-    y = (box_h - total_h) / 2
-    for row, ph in zip(rows, heights):
-        row_w = sum(ars[i] * ph + 2 * border for i in row) + gap * (len(row) - 1)
-        x = (box_w - row_w) / 2
-        for i in row:
-            pw = ars[i] * ph
-            cards.append(Card(i, x, y, pw + 2 * border, ph + 2 * border, pw, ph))
-            area += pw * ph
-            x += pw + 2 * border + gap
-        y += ph + 2 * border + gap
-    return cards, area
+@dataclass
+class Grid:
+    rows: list[list[Card]]
+    col_w: float
+    row_h: float
+    gap: float
+    pad_x: float        # space left at the sides/top/bottom so tilted cards stay inside
+    pad_y: float
+
+    @property
+    def height(self) -> float:
+        n = len(self.rows)
+        return n * self.row_h + (n - 1) * self.gap + 2 * self.pad_y
 
 
-def pack(ars: list[float], box_w: float, box_h: float, *, border: float = 3.0,
-         gap: float = 7.0, max_rows: int = 3) -> list[Card]:
-    """Try every way to group the photos into 1..max_rows rows; keep the one that
-    shows the most photo area. Order within a row and the order of rows don't change
-    the area, so photos keep their input order inside a row.
-    """
-    n = len(ars)
-    if n == 0:
-        return []
-    best, best_area = None, -1.0
-    for labels in itertools.product(range(max_rows), repeat=n):
-        # Canonical form only: row labels appear in order 0, 1, 2 (skips relabelled duplicates).
-        seen_max = -1
-        ok = True
-        for lab in labels:
-            if lab > seen_max + 1:
-                ok = False
+def span_for(ar: float) -> int:
+    return 2 if ar > 1.0 else 1
+
+
+def cells_needed(ars: list[float]) -> int:
+    return sum(span_for(a) for a in ars)
+
+
+def assign_rows(ars: list[float]) -> list[list[int]]:
+    """Place photos (in input order) into rows of 4 cells, first row with room."""
+    rows: list[list[int]] = [[] for _ in range(MAX_ROWS)]
+    free = [COLS] * MAX_ROWS
+    for i, ar in enumerate(ars):
+        need = span_for(ar)
+        for r in range(MAX_ROWS):
+            if free[r] >= need:
+                rows[r].append(i)
+                free[r] -= need
                 break
-            seen_max = max(seen_max, lab)
-        if not ok:
-            continue
-        rows = [[i for i in range(n) if labels[i] == r] for r in range(seen_max + 1)]
-        order = [i for row in rows for i in row]
-        split, k = [], 0
-        for row in rows:
-            split.append(list(range(k, k + len(row))))
-            k += len(row)
-        cards, area = _layout(order, split, ars, box_w, box_h, border, gap)
-        if area > best_area + 1e-6:
-            best, best_area = cards, area
-    return best
+        else:
+            raise ValueError(
+                f"Photos need {cells_needed(ars)} cells but a page has {CELLS} "
+                "(horizontal = 2 cells, vertical = 1)."
+            )
+    return [r for r in rows if r]
 
 
-def apply_tilt(cards: list[Card], seed: int, max_deg: float) -> None:
+def _overflow(w: float, h: float, deg: float) -> tuple[float, float]:
+    """How far a w×h card rotated by deg sticks out of its unrotated box, per side."""
+    t = math.radians(abs(deg))
+    return ((w * math.cos(t) + h * math.sin(t) - w) / 2,
+            (h * math.cos(t) + w * math.sin(t) - h) / 2)
+
+
+def build_grid(ars: list[float], box_w: float, max_h: float, *, border: float = 3.0,
+               gap: float = 6.0, max_tilt: float = 10.0, seed: int = 0) -> Grid:
+    rows_idx = assign_rows(ars)
     rng = random.Random(seed)
-    for c in cards:
-        c.tilt_deg = round(rng.uniform(-max_deg, max_deg), 2)
+    tilts = [round(rng.uniform(-max_tilt, max_tilt), 1) for _ in ars]
+    n_rows = len(rows_idx)
+
+    # Cell size depends on the padding needed for tilted cards, and vice versa: iterate.
+    pad_x = pad_y = 0.0
+    for _ in range(6):
+        col_w = (box_w - 2 * pad_x - (COLS - 1) * gap) / COLS
+        row_h = col_w / CELL_AR
+        max_row_h = (max_h - 2 * pad_y - (n_rows - 1) * gap) / n_rows
+        if row_h > max_row_h:
+            row_h = max_row_h
+        rows: list[list[Card]] = []
+        ox = oy = 0.0
+        for r, idx in enumerate(rows_idx):
+            row = []
+            for i in idx:
+                span = span_for(ars[i])
+                slot_w = span * col_w + (span - 1) * gap - 2 * border
+                slot_h = row_h - 2 * border
+                pw = min(slot_w, slot_h * ars[i])
+                ph = pw / ars[i]
+                card = Card(i, r, span, pw, ph, tilts[i])
+                row.append(card)
+                dx, dy = _overflow(pw + 2 * border, ph + 2 * border, card.tilt_deg)
+                # Only what sticks out beyond the slot itself needs padding.
+                ox = max(ox, dx - (span * col_w + (span - 1) * gap - pw - 2 * border) / 2)
+                oy = max(oy, dy - (row_h - ph - 2 * border) / 2)
+            rows.append(row)
+        new_px, new_py = max(0.0, ox), max(0.0, oy)
+        if abs(new_px - pad_x) < 0.05 and abs(new_py - pad_y) < 0.05:
+            break
+        pad_x, pad_y = new_px, new_py
+    return Grid(rows, col_w, row_h, gap, pad_x, pad_y)

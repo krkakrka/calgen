@@ -12,14 +12,16 @@ from . import calendar_lt
 from .config import Config
 from .holidays_lt import holidays
 from .images import oriented_size, prepare_photo, prepare_portrait
-from .layout import apply_tilt, pack
+from .layout import build_grid
 
 FONTS_DIR = Path(__file__).resolve().parents[2] / "fonts"
 
 CARD_BORDER_MM = 3.0
-COLLAGE_PAD_MM = 4.0       # keeps tilted cards inside the collage box
-COLLAGE_GAP_MM = 7.0
-PORTRAIT_MM = 34.0
+COLLAGE_GAP_MM = 6.0
+PORTRAIT_MIN_MM = 34.0
+PORTRAIT_MAX_MM = 60.0
+SIDEBAR_SHARE = 0.22       # of usable width, when a month has birthdays/anniversaries
+SECTION_GAP_MM = 10.0      # between collage and calendar
 LOW_DPI = 180
 
 
@@ -49,35 +51,48 @@ class Geometry:
 class RenderResult:
     html: str
     warnings: list[str] = field(default_factory=list)
+    height: float = 0.0
 
 
 def _mm(v: float) -> str:
     return f"{v:.2f}mm"
 
 
-def _collage(cfg: Config, photos: list[Path], x0: float, y0: float, w: float, h: float,
-             tilt: float, seed: int, prefix: str, work: Path) -> RenderResult:
+def _collage(cfg: Config, photos: list[Path], x0: float, y0: float, w: float, max_h: float,
+             seed: int, prefix: str, work: Path) -> RenderResult:
+    """Photo grid at the top of the box. res.height = height actually used (≤ max_h)."""
     res = RenderResult("")
-    sizes = [oriented_size(p) for p in photos]
-    ars = [sw / sh for sw, sh in sizes]
-    cards = pack(ars, w - 2 * COLLAGE_PAD_MM, h - 2 * COLLAGE_PAD_MM,
-                 border=CARD_BORDER_MM, gap=COLLAGE_GAP_MM)
-    apply_tilt(cards, seed, tilt)
+    ars = [sw / sh for sw, sh in (oriented_size(p) for p in photos)]
+    grid = build_grid(ars, w, max_h, border=CARD_BORDER_MM, gap=COLLAGE_GAP_MM,
+                      max_tilt=float(cfg.cal.get("max_tilt_deg", 10)), seed=seed)
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
-    parts = []
-    for n, c in enumerate(cards):
-        src = photos[c.index]
-        out = work / f"{prefix}_{n}.jpg"
-        eff = prepare_photo(src, c.photo_w, c.photo_h, dpi, q, out)
-        if eff < LOW_DPI:
-            res.warnings.append(f"low resolution: {src.name} prints at {eff:.0f} DPI (< {LOW_DPI})")
-        parts.append(
-            f'<div class="card" style="left:{_mm(x0 + COLLAGE_PAD_MM + c.x)};'
-            f'top:{_mm(y0 + COLLAGE_PAD_MM + c.y)};width:{_mm(c.w)};height:{_mm(c.h)};'
-            f'transform:rotate({c.tilt_deg}deg)">'
-            f'<img src="{out.name}" style="width:{_mm(c.photo_w)};height:{_mm(c.photo_h)}"></div>'
+    rows_html = []
+    for row in grid.rows:
+        cells = []
+        for c in row:
+            src = photos[c.index]
+            out = work / f"{prefix}_{c.index}.jpg"
+            eff = prepare_photo(src, c.photo_w, c.photo_h, dpi, q, out)
+            if eff < LOW_DPI:
+                res.warnings.append(f"low resolution: {src.name} prints at {eff:.0f} DPI (< {LOW_DPI})")
+            cells.append(
+                f'<div class="cell-slot" style="grid-column:span {c.span}">'
+                f'<div class="card" style="transform:rotate({c.tilt_deg}deg)">'
+                f'<img src="{out.name}" style="width:{_mm(c.photo_w)};height:{_mm(c.photo_h)}">'
+                f"</div></div>"
+            )
+        units = sum(c.span for c in row)
+        rows_html.append(
+            f'<div class="photo-row" style="grid-template-columns:repeat({units}, {_mm(grid.col_w)});'
+            f'grid-template-rows:{_mm(grid.row_h)};column-gap:{_mm(grid.gap)}">'
+            + "".join(cells) + "</div>"
         )
-    res.html = "\n".join(parts)
+    res.height = grid.height
+    res.html = (
+        f'<div class="collage" style="left:{_mm(x0)};top:{_mm(y0)};width:{_mm(w)};'
+        f'height:{_mm(grid.height)};padding:{_mm(grid.pad_y)} {_mm(grid.pad_x)};row-gap:{_mm(grid.gap)}">'
+        + "".join(rows_html) + "</div>"
+    )
     return res
 
 
@@ -128,17 +143,22 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
              work: Path) -> RenderResult:
     res = RenderResult("")
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
+    days = cfg.family_days(month)
+    # Circles as large as the column allows: title ~20 mm, each entry = circle + ~16 mm for pill/gaps.
+    d_mm = min(PORTRAIT_MAX_MM, w - 6, (h - 20) / len(days) - 16)
+    d_mm = max(PORTRAIT_MIN_MM, d_mm)
     entries = []
-    for fd in cfg.family_days(month):
+    for fd in days:
         if fd.photo.exists():
             out = work / f"circle_{fd.kind}_{fd.key}.jpg"
-            eff = prepare_portrait(fd.photo, PORTRAIT_MM, dpi, q, out)
+            eff = prepare_portrait(fd.photo, d_mm, dpi, q, out)
             if eff < LOW_DPI:
                 res.warnings.append(f"low resolution: photo for {fd.label} prints at {eff:.0f} DPI")
-            face = f'<img class="portrait" src="{out.name}">'
+            face = f'<img class="portrait" src="{out.name}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
         else:
             res.warnings.append(f"missing photo for {fd.label}: {fd.photo}")
-            face = f'<div class="portrait placeholder">{html.escape(fd.label[:1])}</div>'
+            face = (f'<div class="portrait placeholder" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
+                    f'{html.escape(fd.label[:1])}</div>')
         entries.append(
             f'<div class="person">{face}'
             f'<div class="pill {fd.kind}">{fd.day} · {html.escape(fd.label)}</div></div>'
@@ -153,16 +173,16 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
 def month_page(cfg: Config, month: int, photos: list[Path], work: Path) -> RenderResult:
     g = Geometry.from_config(cfg)
     res = RenderResult("")
-    collage_h = 0.49 * g.usable_h
-    lower_h = 0.48 * g.usable_h
-    lower_y = g.page_h - g.margin - lower_h
-
-    col = _collage(cfg, photos, g.margin, g.top, g.usable_w, collage_h, 2.2,
+    collage_max_h = 0.49 * g.usable_h
+    col = _collage(cfg, photos, g.margin, g.top, g.usable_w, collage_max_h,
                    cfg.seed * 100 + month, f"m{month:02d}", work)
     res.warnings += col.warnings
+    # The calendar takes everything below the collage.
+    lower_y = g.top + col.height + SECTION_GAP_MM
+    lower_h = g.page_h - g.margin - lower_y
 
     has_days = bool(cfg.family_days(month))
-    grid_w = g.usable_w * (0.72 if has_days else 1.0)
+    grid_w = g.usable_w * ((1 - SIDEBAR_SHARE) if has_days else 1.0)
     parts = [col.html, _grid(cfg, month, g.margin, lower_y, grid_w, lower_h)]
     if has_days:
         gap = 8.0
@@ -188,8 +208,11 @@ CSS = """
 html, body { background: #fff; color: var(--ink); font-family: "Nunito", sans-serif; }
 .page { position: relative; width: {pw}mm; height: {ph}mm; overflow: hidden;
         page-break-after: always; background: #fff; }
-.card { position: absolute; background: #fff; padding: 3mm;
-        border: 0.25mm solid #cfcfd6; transform-origin: center; }
+.collage { position: absolute; display: flex; flex-direction: column; }
+.photo-row { display: grid; justify-content: center; }
+.cell-slot { display: flex; align-items: center; justify-content: center; }
+.card { background: #fff; padding: 3mm; border: 0.25mm solid #cfcfd6;
+        transform-origin: center; box-shadow: none; }
 .card img { display: block; }
 .grid-wrap { position: absolute; display: flex; flex-direction: column; }
 .mhead { display: flex; align-items: center; gap: 5mm; }
@@ -219,7 +242,7 @@ html, body { background: #fff; color: var(--ink); font-family: "Nunito", sans-se
 .stitle { font-family: "Baloo 2"; font-weight: 800; font-size: 8mm; line-height: 1;
           color: var(--accent); text-align: center; margin-bottom: 2mm; }
 .person { display: flex; flex-direction: column; align-items: center; gap: 3mm; }
-.portrait { width: 34mm; height: 34mm; border-radius: 50%; object-fit: cover;
+.portrait { border-radius: 50%; object-fit: cover;
             border: 1.5mm solid #fff; outline: 0.25mm solid #cfcfd6; }
 .portrait.placeholder { background: #eee; display: flex; align-items: center;
                         justify-content: center; font-family: "Baloo 2"; font-weight: 800;

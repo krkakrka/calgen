@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import shutil
 import sys
 from pathlib import Path
 
@@ -20,15 +21,23 @@ def cmd_page(args: argparse.Namespace) -> int:
     if missing:
         print("Photo(s) not found:\n  " + "\n  ".join(map(str, missing)), file=sys.stderr)
         return 2
-    if not 1 <= len(photos) <= 9:
-        print("Give 1 to 9 photos.", file=sys.stderr)
+    from .images import oriented_size
+    from .layout import CELLS, cells_needed
+
+    need = cells_needed([w / h for w, h in (oriented_size(p) for p in photos)])
+    if need > CELLS:
+        print(f"Photos need {need} cells, a page has {CELLS} "
+              "(horizontal photo = 2 cells, vertical = 1).", file=sys.stderr)
         return 2
 
     out_dir = cfg.root / "output"
-    work = out_dir / ".work"
-    work.mkdir(parents=True, exist_ok=True)
+    out_pdf = Path(args.out).resolve() if args.out else out_dir / f"page_{args.month:02d}.pdf"
+    # One work folder per output, so runs never overwrite each other's images.
+    work = out_dir / ".work" / out_pdf.stem
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
     res = month_page(cfg, args.month, photos, work)
-    out_pdf = Path(args.out) if args.out else out_dir / f"page_{args.month:02d}.pdf"
     html_path = write_pdf(cfg, [res.html], work, out_pdf)
     for w in res.warnings:
         print(f"warning: {w}")
