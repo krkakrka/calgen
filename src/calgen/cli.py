@@ -1,4 +1,4 @@
-"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`."""
+"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`, `calgen dates`."""
 from __future__ import annotations
 
 import argparse
@@ -81,6 +81,38 @@ def cmd_build(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_dates(args: argparse.Namespace) -> int:
+    """Print every month grid with weekdays, holidays and family days, for checking."""
+    from datetime import date
+
+    from . import calendar_lt
+    from .holidays_lt import holidays
+
+    cfg = load_config(args.config)
+    hol = holidays(cfg.year)
+    lines = []
+    for m in range(1, 13):
+        lines.append(f"{calendar_lt.MONTHS[m - 1]} {cfg.year}")
+        lines.append("  " + "  ".join(f"{d:>2}" for d in calendar_lt.WEEKDAYS))
+        for week in calendar_lt.weeks(cfg.year, m):
+            lines.append("  " + "  ".join(f"{d.day:>2}" if d else "  " for d in week))
+        for d, name in sorted(hol.items()):
+            if d.month == m:
+                lines.append(f"  * {d.day:>2} {calendar_lt.WEEKDAYS[d.weekday()]}  {name}")
+        for fd in cfg.family_days(m):
+            wd = calendar_lt.WEEKDAYS[date(cfg.year, m, fd.day).weekday()]
+            kind = "gimtadienis" if fd.kind == "birthday" else "metinės"
+            lines.append(f"  ♥ {fd.day:>2} {wd}  {fd.label} ({kind})")
+        lines.append("")
+    text = "\n".join(lines)
+    out = cfg.root / "output" / f"dates_{cfg.year}.txt"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(text + "\n", encoding="utf-8")
+    print(text)
+    print(f"(also written to {out})")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -102,6 +134,10 @@ def main(argv: list[str] | None = None) -> int:
     bd.add_argument("--out", help="output PDF (default: output/calendar_<year>_A2_print.pdf)")
     bd.add_argument("--seed", type=int, help="override the tilt seed")
     bd.set_defaults(func=cmd_build)
+
+    dt = sub.add_parser("dates", help="print all month grids + holidays + family days to check them")
+    dt.add_argument("--config", default="config.yaml")
+    dt.set_defaults(func=cmd_dates)
 
     args = ap.parse_args(argv)
     return args.func(args)

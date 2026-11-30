@@ -1,29 +1,23 @@
-"""Lithuanian public holidays (valstybinės šventės), 2027."""
+"""Public holidays, loaded from data/holidays_<year>.yaml (editable)."""
 from __future__ import annotations
 
 from datetime import date
+from functools import lru_cache
+from pathlib import Path
 
-_HOLIDAYS_2027 = {
-    (1, 1): "Naujieji metai",
-    (2, 16): "Valstybės atkūrimo diena",
-    (3, 11): "Nepriklausomybės atkūrimo diena",
-    (3, 28): "Velykos",
-    (3, 29): "Antroji Velykų diena",
-    (5, 1): "Darbo diena",
-    (5, 2): "Motinos diena",
-    (6, 6): "Tėvo diena",
-    (6, 24): "Joninės (Rasos)",
-    (7, 6): "Valstybės diena",
-    (8, 15): "Žolinė",
-    (11, 1): "Visų šventųjų diena",
-    (11, 2): "Vėlinės",
-    (12, 24): "Kūčios",
-    (12, 25): "Kalėdos",
-    (12, 26): "Kalėdos",
-}
+import yaml
+
+DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
+@lru_cache(maxsize=None)
 def holidays(year: int) -> dict[date, str]:
-    if year != 2027:
-        raise ValueError(f"Holidays are only defined for 2027 (got {year}).")
-    return {date(year, m, d): name for (m, d), name in _HOLIDAYS_2027.items()}
+    path = DATA_DIR / f"holidays_{year}.yaml"
+    if not path.exists():
+        raise FileNotFoundError(f"No holiday file for {year}: create {path}")
+    raw = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    out = {}
+    for key, name in raw.items():
+        mm, dd = (int(x) for x in str(key).split("-"))
+        out[date(year, mm, dd)] = str(name)
+    return out

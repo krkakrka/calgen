@@ -1,0 +1,19 @@
+# Lithuanian public holidays (valstybinės šventės) for 2027, shown as a red date + this label.
+# Format: "MM-DD": "label". Edit freely; check the result with `calgen dates`.
+# Easter is movable (2027: Mar 28); Mother's Day = 1st Sunday of May; Father's Day = 1st Sunday of June.
+"01-01": "Naujieji metai"
+"02-16": "Valstybės atkūrimo diena"
+"03-11": "Nepriklausomybės atkūrimo diena"
+"03-28": "Velykos"
+"03-29": "Antroji Velykų diena"
+"05-01": "Darbo diena"
+"05-02": "Motinos diena"
+"06-06": "Tėvo diena"
+"06-24": "Joninės (Rasos)"
+"07-06": "Valstybės diena"
+"08-15": "Žolinė"
+"11-01": "Visų šventųjų diena"
+"11-02": "Vėlinės"
+"12-24": "Kūčios"
+"12-25": "Kalėdos"
+"12-26": "Kalėdos"
