@@ -59,13 +59,16 @@ def _mm(v: float) -> str:
 
 
 def _collage(cfg: Config, photos: list[Path], x0: float, bottom: float, w: float, max_h: float,
-             seed: int, prefix: str, work: Path) -> RenderResult:
-    """Photo grid anchored `bottom` mm above the page's bottom edge.
-    res.height = height actually used (≤ max_h)."""
+             seed: int, prefix: str, work: Path, max_rows: int = 2,
+             center: bool = False) -> RenderResult:
+    """Photo grid anchored `bottom` mm above the page's bottom edge (or centred vertically in the
+    max_h box above `bottom` if center=True). res.height = height actually used (≤ max_h)."""
     res = RenderResult("")
     ars = [sw / sh for sw, sh in (oriented_size(p) for p in photos)]
     grid = build_grid(ars, w, max_h, border=CARD_BORDER_MM, gap=COLLAGE_GAP_MM,
-                      max_tilt=float(cfg.cal.get("max_tilt_deg", 5)), seed=seed)
+                      max_tilt=float(cfg.cal.get("max_tilt_deg", 5)), seed=seed, max_rows=max_rows)
+    if center:
+        bottom += (max_h - grid.height) / 2
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
     rows_html = []
     for row in grid.rows:
@@ -157,7 +160,8 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
                 res.warnings.append(f"low resolution: photo for {fd.label} prints at {eff:.0f} DPI")
             face = f'<img class="portrait" src="{out.name}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
         else:
-            res.warnings.append(f"missing photo for {fd.label}: {fd.photo}")
+            res.warnings.append(f"missing photo for {fd.label}: no image in "
+                                f"{fd.photo.parent.relative_to(cfg.root)}/")
             face = (f'<div class="portrait placeholder" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
                     f'{html.escape(fd.label[:1])}</div>')
         entries.append(
@@ -191,6 +195,53 @@ def month_page(cfg: Config, month: int, photos: list[Path], work: Path) -> Rende
                       g.usable_w - grid_w - gap, lower_h, work)
         res.warnings += sb.warnings
         parts.append(sb.html)
+    res.html = f'<section class="page">{"".join(parts)}</section>'
+    return res
+
+
+def _circle(fd_photo: Path | None, label: str, d_mm: float, out: Path, cfg: Config,
+            res: RenderResult) -> str:
+    dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
+    if fd_photo is not None and fd_photo.exists():
+        eff = prepare_portrait(fd_photo, d_mm, dpi, q, out)
+        if eff < LOW_DPI:
+            res.warnings.append(f"low resolution: photo for {label} prints at {eff:.0f} DPI")
+        return f'<img class="portrait" src="{out.name}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
+    return (f'<div class="portrait placeholder" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
+            f'{html.escape(label[:1])}</div>')
+
+
+def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: Path) -> RenderResult:
+    """Title, photo grid (up to 3 rows / 12 cells) and, if needed, a strip of round portraits for
+    people who are in none of the cover photos."""
+    g = Geometry.from_config(cfg)
+    res = RenderResult("")
+    title = str(cfg.cal.get("title", f"{cfg.year}"))
+    header_h = 0.12 * g.usable_h
+    title_mm = min(40.0, g.usable_w / (0.62 * max(len(title), 1)))
+    parts = [f'<div class="ctitle" style="left:{_mm(g.margin)};top:{_mm(g.top)};width:{_mm(g.usable_w)};'
+             f'height:{_mm(header_h)};font-size:{_mm(title_mm)}">{html.escape(title)}</div>']
+
+    strip_h = 0.0
+    people = {p.id: p for p in cfg.people}
+    fallbacks = [people[u] for u in fallback_ids if u in people]
+    if fallbacks:
+        d_mm = 40.0
+        strip_h = d_mm + 16.0
+        items = []
+        for p in fallbacks:
+            face = _circle(p.portrait, p.name, d_mm, work / f"cover_portrait_{p.id}.jpg", cfg, res)
+            items.append(f'<div class="person">{face}<div class="pill">{html.escape(p.name)}</div></div>')
+        parts.append(f'<div class="cstrip" style="left:{_mm(g.margin)};bottom:{_mm(g.margin)};'
+                     f'width:{_mm(g.usable_w)};height:{_mm(strip_h)}">{"".join(items)}</div>')
+
+    body_bottom = g.margin + (strip_h + SECTION_GAP_MM if strip_h else 0.0)
+    body_h = g.page_h - g.top - header_h - SECTION_GAP_MM - body_bottom
+    if photos:
+        col = _collage(cfg, photos, g.margin, body_bottom, g.usable_w, body_h, cfg.seed * 100,
+                       "cover", work, max_rows=3, center=True)
+        res.warnings += col.warnings
+        parts.append(col.html)
     res.html = f'<section class="page">{"".join(parts)}</section>'
     return res
 
@@ -248,6 +299,11 @@ html, body { background: #fff; color: var(--ink); font-family: "Nunito", sans-se
 .portrait.placeholder { background: #eee; display: flex; align-items: center;
                         justify-content: center; font-family: "Baloo 2"; font-weight: 800;
                         font-size: 14mm; color: var(--muted); }
+.ctitle { position: absolute; display: flex; align-items: center; justify-content: center;
+          font-family: "Baloo 2"; font-weight: 800; line-height: 1; color: var(--ink);
+          text-align: center; letter-spacing: 0.5mm; }
+.cstrip { position: absolute; display: flex; justify-content: center; align-items: flex-start;
+          gap: 8mm; flex-wrap: wrap; }
 .pill { font-weight: 800; font-size: 5mm; background: var(--pill); border-radius: 4mm;
         padding: 0.6mm 4mm; text-align: center; max-width: 100%; }
 .bday.anniversary, .pill.anniversary { background: var(--anniv); }

@@ -1,4 +1,4 @@
-"""Command line entry point: `calgen page`, `calgen scan` (build comes in milestone 3)."""
+"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`."""
 from __future__ import annotations
 
 import argparse
@@ -60,6 +60,27 @@ def cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_build(args: argparse.Namespace) -> int:
+    from .build import build
+
+    cfg = load_config(args.config)
+    if args.seed is not None:
+        cfg.raw["calendar"]["seed"] = args.seed
+    out = Path(args.out).resolve() if args.out else cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
+    try:
+        pdf, warnings = build(cfg, out)
+    except (FileNotFoundError, ValueError, RuntimeError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
+    print(f"wrote {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
+    print(f"report: {pdf.parent / 'allocation_report.txt'}")
+    if warnings:
+        print(f"\n{len(warnings)} warning(s):")
+        for w in warnings:
+            print(f"  - {w}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -75,6 +96,12 @@ def main(argv: list[str] | None = None) -> int:
     sc.add_argument("--config", default="config.yaml")
     sc.add_argument("--force", action="store_true", help="rebuild from scratch, discarding manual edits")
     sc.set_defaults(func=cmd_scan)
+
+    bd = sub.add_parser("build", help="pick photos for all 13 pages and write the calendar PDF")
+    bd.add_argument("--config", default="config.yaml")
+    bd.add_argument("--out", help="output PDF (default: output/calendar_<year>_A2_print.pdf)")
+    bd.add_argument("--seed", type=int, help="override the tilt seed")
+    bd.set_defaults(func=cmd_build)
 
     args = ap.parse_args(argv)
     return args.func(args)

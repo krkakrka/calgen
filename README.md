@@ -29,3 +29,11 @@ fonts into Type3 outlines in PDFs.
 ```
 Reads `photos/pool/`, matches faces against every image in `photos/people/<id>/`, writes
 `manifest.json` and `needs_tagging.txt`. First run downloads the face model (~280 MB) to `~/.insightface/`.
+
+## Build the whole calendar (milestone 3)
+```sh
+.venv/bin/pip install -e ".[solve]"     # once
+.venv/bin/calgen build                  # → output/calendar_2027_A2_print.pdf + allocation_report.txt
+```
+Picks photos for the cover + 12 months, renders all 13 pages and prints warnings (people with few
+photos, cover fallbacks, low resolution, missing sidebar photos). Tagging all photos is not required.

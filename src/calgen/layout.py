@@ -1,4 +1,4 @@
-"""Collage grid: 4 columns × up to 2 rows (8 cells).
+"""Collage grid: 4 columns × up to 2 rows (8 cells) on month pages, 3 rows (12 cells) on the cover.
 
 A horizontal photo takes 2 cells of a row, a vertical (or square) photo takes 1 cell.
 Each photo is shown whole (no crop), as large as fits its slot, centred in it.
@@ -51,20 +51,21 @@ def cells_needed(ars: list[float]) -> int:
     return sum(span_for(a) for a in ars)
 
 
-def assign_rows(ars: list[float]) -> list[list[int]]:
-    """Place photos (in input order) into rows of 4 cells, first row with room."""
-    rows: list[list[int]] = [[] for _ in range(MAX_ROWS)]
-    free = [COLS] * MAX_ROWS
+def assign_rows(ars: list[float], max_rows: int = MAX_ROWS) -> list[list[int]]:
+    """Place photos (in input order) into rows of 4 cells, first row with room.
+    First-fit always succeeds when the photos need ≤ max_rows × 4 cells."""
+    rows: list[list[int]] = [[] for _ in range(max_rows)]
+    free = [COLS] * max_rows
     for i, ar in enumerate(ars):
         need = span_for(ar)
-        for r in range(MAX_ROWS):
+        for r in range(max_rows):
             if free[r] >= need:
                 rows[r].append(i)
                 free[r] -= need
                 break
         else:
             raise ValueError(
-                f"Photos need {cells_needed(ars)} cells but a page has {CELLS} "
+                f"Photos need {cells_needed(ars)} cells but this grid has {max_rows * COLS} "
                 "(horizontal = 2 cells, vertical = 1)."
             )
     return [r for r in rows if r]
@@ -78,8 +79,9 @@ def _overflow(w: float, h: float, deg: float) -> tuple[float, float]:
 
 
 def build_grid(ars: list[float], box_w: float, max_h: float, *, border: float = 3.0,
-               gap: float = 6.0, max_tilt: float = 5.0, seed: int = 0) -> Grid:
-    rows_idx = assign_rows(ars)
+               gap: float = 6.0, max_tilt: float = 5.0, seed: int = 0,
+               max_rows: int = MAX_ROWS) -> Grid:
+    rows_idx = assign_rows(ars, max_rows)
     rng = random.Random(seed)
     tilts = [round(rng.uniform(-max_tilt, max_tilt), 1) for _ in ars]
     n_rows = len(rows_idx)

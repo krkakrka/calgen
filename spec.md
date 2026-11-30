@@ -110,13 +110,14 @@ solver_weights:
   adjacent_month_bonus: 1.0       # taken in a neighbouring month (Dec↔Jan wraps)
   per_extra_person_bonus: 2.0     # per family member beyond the first: 2 people +2, 3 people +4, 4 people +6
   solo_penalty: 3.0               # photo with exactly 1 family member
+  no_people_penalty: 5.0          # photo with no recognised family member
   favorite_bonus: 5.0             # "favorite": true in manifest
   per_photo_bonus: 2.0            # per photo on a page: more photos per page is better
   quota_weight: 2.0               # per photo of deviation from weighted target share
 ```
 
-Weights are relative; only the ratios matter. A weight of 0 is allowed: that person then
-only appears where required (the cover and their birthday sidebar).
+Weights are relative; only the ratios matter. Weight 0 = birthday sidebar only: no cover requirement,
+no target share (e.g. a pet).
 
 ### 3.2 `manifest.json`
 ```json
@@ -180,7 +181,9 @@ Pool `P` = files in `photos/pool/` with `exclude: false`. `U` = people in config
 1. Each photo used at most once: `Σ_p x[i,p] ≤ 1`.
 2. Month pages hold `min..max` photos and need ≤ 8 cells (`Σ x[i,m]·span(i) ≤ 8`, span = 2 for
    horizontal, 1 for vertical); the cover holds `cover min..max` photos and ≤ 12 cells.
-3. Every person appears in at least one cover photo: `Σ_{i: u ∈ people(i)} x[i,cover] ≥ 1`.
+3. Every person with weight > 0 appears on the cover: `Σ_{i: u ∈ people(i)} x[i,cover] + miss_u ≥ 1`.
+   `miss_u = 1` (penalty 50) shows that person's portrait in a strip of round photos under the cover
+   grid instead — used when they have no photo, or no room. `build` warns about each one.
 
 ### Objective (maximise)
 ```
@@ -191,7 +194,7 @@ Pool `P` = files in `photos/pool/` with `exclude: false`. `U` = people in config
   circular distance is 1, else 0. Always 0 on the cover. Photos without a date score 0 everywhere,
   so they can go in any month (not flagged for review).
 * `S_people(i)`: depends only on the number of family members `n` in the photo:
-  `per_extra_person_bonus · (n − 1)` if `n ≥ 2`, `−solo_penalty` if `n = 1`, 0 if `n = 0`.
+  `per_extra_person_bonus · (n − 1)` if `n ≥ 2`, `−solo_penalty` if `n = 1`, `−no_people_penalty` if `n = 0`.
   So two photos of the same people get the same base score; month match and `favorite` break the tie.
 * No per-page repeat penalty: with group photos preferred, the same people on every photo of a page
   is expected. Overall balance between people comes from the quota term.
@@ -204,9 +207,10 @@ per photo. Combination rules (like quota) add helper variables and constraints t
 rule = one function + one config weight.
 
 ### Failure handling
-Before solving, check and stop with a clear message if:
-* the pool has fewer than `12·months_min + cover_min` photos, or
-* some person appears in no pool photo (cover constraint impossible).
+* Stop with a clear message if the pool has fewer than `12·months_min + cover_min` usable photos.
+* Tagging is optional: untagged / `needs_review` photos are used with their automatic tags.
+* Warn (don't stop) when a person with weight > 0 has < 3 usable photos, and for each cover fallback.
+* HiGHS runs with a 120 s limit and 0.5% gap; an early stop is reported as a warning.
 
 ---
 
@@ -217,7 +221,8 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
 
 ### 5.1 Cover
 * **Header (~12%)**: title `MŪSŲ ŠEIMA 2027`, bold and playful.
-* **Body (~78%)**: cover photos in the same kind of grid as 5.3, with up to 3 rows (12 cells).
+* **Body (~78%)**: cover photos in the same kind of grid as 5.3, with up to 3 rows (12 cells), centred.
+* **Fallback strip** (only if needed): round portraits (40 mm) + names of people in no cover photo.
 
 ### 5.2 Month pages
 Top to bottom: calendar section, then the photo grid.
