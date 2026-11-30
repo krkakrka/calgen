@@ -8,7 +8,8 @@ python3 -m venv .venv
 .venv/bin/pip install -e .
 .venv/bin/playwright install chromium
 ```
-Edit `config.yaml` (people, birthdays). Put one `portrait.jpg` per person in `photos/people/<id>/`.
+Edit `config.yaml` (people, birthdays). Put photos of each person in `photos/people/<id>/` (the sidebar uses
+`portrait.*` if present, else the first image by name) and one photo per anniversary in `photos/anniversaries/<id>/`.
 
 ## Render one month page (milestone 1)
 ```sh
