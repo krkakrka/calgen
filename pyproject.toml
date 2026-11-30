@@ -12,7 +12,7 @@ dependencies = [
 
 [project.optional-dependencies]
 # needed from milestone 2 (scan) and 3 (solver)
-scan = ["numpy", "insightface", "onnxruntime"]
+scan = ["numpy", "insightface", "onnxruntime", "imagehash"]
 solve = ["numpy", "scipy"]
 
 [project.scripts]
