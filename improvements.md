@@ -12,7 +12,6 @@ Deferred from the v1 spec. Roughly by value.
 - **Card styling**: slight corner overlap (2–4 mm), comic/hand-crafted borders, drop shadows.
 - **`UŽRAŠAI` notes column** on months with no birthdays instead of a full-width grid.
 - **Commemorative days** (atmintinos dienos) as grey labels.
-- **Google Takeout JSON sidecars** as a date source when EXIF is missing.
 - **Face clustering**: group unknown faces so a whole cluster is labelled at once.
 - **Rescan detection by file hash** instead of path, so renamed/edited files are handled.
 - **Freeze pages**: `build` saves its allocation (`output/allocation.json`); a later build can lock

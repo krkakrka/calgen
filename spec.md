@@ -139,7 +139,10 @@ only appears where required (the cover and their birthday sidebar).
 }
 ```
 * `width`/`height` are after applying EXIF orientation. bbox = `[x0, y0, x1, y1]` as fractions of the image.
-* `taken_month`: EXIF `DateTimeOriginal` → date in filename (`YYYYMMDD` / `YYYY-MM-DD`) → `null`.
+* `taken_month`: EXIF `DateTimeOriginal`/`DateTimeDigitized` → Google Takeout sidecar
+  (`<photo>.json` / `<photo>.supplemental-metadata.json`, `photoTakenTime`) → date in filename
+  (`YYYYMMDD` / `YYYY-MM-DD`) → `null`.
+* Also stored: `review_reasons`, `similarity` per matched face, `sha256` and `phash` (for duplicates).
 * Re-running `scan` without `--force` is incremental: only new files are processed (existing ones are
   not re-scanned), deleted files are dropped, and it keeps
   `people`, `face_boxes`, `taken_date`, `taken_month`, `needs_review`, `favorite`, `exclude` for existing paths.
@@ -271,7 +274,10 @@ Nov 1 Visų šventųjų diena · Nov 2 Vėlinės · Dec 24 Kūčios · Dec 25–
 ## 6. Getting photos out of Google Photos
 Put the chosen photos in an album, then use the album's ⋮ → **Download all**. This gives a zip of the
 originals with EXIF dates intact. iPhone-shot photos arrive as `.heic`, which `pillow-heif` handles.
-Unzip the files into `photos/pool/`. At least 41 photos are required. Expected set: ~300 photos of 2–10 MB
+Unzip the files into `photos/pool/`. At least 41 photos are required.
+Plain downloads often lack the date taken (re-saved / messenger photos have it stripped; ~58% of the
+first set). Google Takeout (album only) adds a `.json` sidecar per photo with the date; put the
+sidecars next to the photos and `scan` reads them. Expected set: ~300 photos of 2–10 MB
 (~1–3 GB); a first scan should take a few minutes on CPU, and later scans only process new files.
 
 ---

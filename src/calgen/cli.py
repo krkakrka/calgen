@@ -1,4 +1,4 @@
-"""Command line entry point: `calgen page` (scan/build come in later milestones)."""
+"""Command line entry point: `calgen page`, `calgen scan` (build comes in milestone 3)."""
 from __future__ import annotations
 
 import argparse
@@ -46,6 +46,20 @@ def cmd_page(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_scan(args: argparse.Namespace) -> int:
+    from .scanner import scan, summary, write_needs_tagging
+
+    cfg = load_config(args.config)
+    manifest_path = cfg.root / "manifest.json"
+    if args.force and manifest_path.exists():
+        print("--force: rebuilding manifest.json from scratch (manual edits are discarded)")
+    manifest = scan(cfg, manifest_path, force=args.force)
+    n = write_needs_tagging(manifest, cfg.root / "needs_tagging.txt")
+    print(summary(manifest, cfg))
+    print(f"wrote manifest.json and needs_tagging.txt ({n} to check)")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -56,6 +70,11 @@ def main(argv: list[str] | None = None) -> int:
     pg.add_argument("--out", help="output PDF (default: output/page_MM.pdf)")
     pg.add_argument("photos", nargs="+", help="photo files (JPG/PNG/HEIC)")
     pg.set_defaults(func=cmd_page)
+
+    sc = sub.add_parser("scan", help="index photos/pool into manifest.json")
+    sc.add_argument("--config", default="config.yaml")
+    sc.add_argument("--force", action="store_true", help="rebuild from scratch, discarding manual edits")
+    sc.set_defaults(func=cmd_scan)
 
     args = ap.parse_args(argv)
     return args.func(args)

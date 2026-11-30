@@ -20,3 +20,11 @@ Writes `output/page_04.pdf`. The HTML used to make it is in `output/.work/page_0
 Fonts: Baloo 2 and Nunito (SIL Open Font License, see `fonts/`), static instances made from
 the Google Fonts variable fonts. Static instances are required: Chromium turns variable
 fonts into Type3 outlines in PDFs.
+
+## Scan the photo pool (milestone 2)
+```sh
+.venv/bin/pip install -e ".[scan]"      # once
+.venv/bin/calgen scan                   # incremental; --force rebuilds and drops manual edits
+```
+Reads `photos/pool/`, matches faces against every image in `photos/people/<id>/`, writes
+`manifest.json` and `needs_tagging.txt`. First run downloads the face model (~280 MB) to `~/.insightface/`.
