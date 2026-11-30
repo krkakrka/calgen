@@ -215,7 +215,7 @@ def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
             "face_boxes": boxes,
             "needs_review": bool(reasons),
             "review_reasons": reasons,
-            "favorite": False,
+            "priority": "normal",
             "exclude": False,
             "exclude_reason": None,
             "sha256": file_hash,

@@ -51,3 +51,10 @@ Scenes are defined in `themes/months.js` using shapes from `themes/doodles.js`. 
 .venv/bin/calgen themes                 # → themes/00.svg (cover), themes/01.svg … 12.svg
 ```
 Any `themes/NN.svg` can also be replaced by your own drawing (420 × 594 mm page).
+
+## Photo priority
+```sh
+.venv/bin/calgen priority high IMG_1234.JPG IMG_2000.HEIC   # cool photos: strongly preferred
+.venv/bin/calgen priority low  IMG_0042.JPG                 # outdated: only used if needed
+.venv/bin/calgen priority normal IMG_0042.JPG               # back to normal
+```

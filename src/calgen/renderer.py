@@ -161,8 +161,8 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
     res = RenderResult("")
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
     days = cfg.family_days(month)
-    # Title ~20 mm; each entry = circle + ~24 mm (pill, gaps, wobble of the sketch outline).
-    d_mm = min(PORTRAIT_MAX_MM, w - 10, (h - 20) / len(days) - 24)
+    # Each entry = circle + ~24 mm (pill, gaps, wobble of the sketch outline).
+    d_mm = min(PORTRAIT_MAX_MM, w - 10, (h - 6) / len(days) - 24)
     d_mm = max(PORTRAIT_MIN_MM, d_mm)
     entries = []
     for fd in days:
@@ -187,7 +187,7 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
         )
     res.html = (
         f'<div class="sidebar" style="left:{_mm(x0)};top:{_mm(y0)};width:{_mm(w)};height:{_mm(h)}">'
-        f'<div class="stitle">ŠEIMOS DIENOS</div>{"".join(entries)}</div>'
+        f'{"".join(entries)}</div>'
     )
     return res
 
@@ -246,7 +246,7 @@ def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: P
         elif p:
             res.warnings.append(f"{p.name}: no portrait to show on the cover either")
     cells = cells_needed([w / h for w, h in (oriented_size(c) for c in cards)])
-    rows = max(3, -(-cells // 4))
+    rows = max(4, -(-cells // 4))  # 4 rows fill the A2 page; more only if needed
     parts = [_background("00")]
     if cards:
         col = _collage(cfg, cards, g.margin, g.margin, g.usable_w, g.usable_h, cfg.seed * 100,

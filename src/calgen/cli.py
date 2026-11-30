@@ -135,6 +135,37 @@ def cmd_tag(args: argparse.Namespace) -> int:
     return tag(load_config(args.config))
 
 
+def cmd_priority(args: argparse.Namespace) -> int:
+    """Set "priority" on photos, matched by file name (IMG_1234.JPG) or path."""
+    import json
+
+    from .scanner import _save
+
+    cfg = load_config(args.config)
+    path = cfg.root / "manifest.json"
+    manifest = json.loads(path.read_text(encoding="utf-8"))
+    by_name: dict[str, list[str]] = {}
+    for key in manifest:
+        by_name.setdefault(Path(key).name.lower(), []).append(key)
+    missing = []
+    for item in args.photos:
+        keys = by_name.get(Path(item).name.lower(), [])
+        if "/" in item:  # a path: only the photo at that path
+            keys = [k for k in keys if k.endswith(item.lstrip("./"))]
+        if not keys:
+            missing.append(item)
+            continue
+        for k in keys:
+            manifest[k]["priority"] = args.level
+            manifest[k].pop("favorite", None)
+            print(f"{args.level:6}  {k}")
+    _save(manifest, path)
+    if missing:
+        print("not in manifest.json (run `calgen scan` first?): " + ", ".join(missing), file=sys.stderr)
+        return 1
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -168,6 +199,12 @@ def main(argv: list[str] | None = None) -> int:
 
     th = sub.add_parser("themes", help="render themes/months.js doodles into themes/NN.svg")
     th.set_defaults(func=cmd_themes)
+
+    pr = sub.add_parser("priority", help="mark photos high (cool), low (outdated, fallback only) or normal")
+    pr.add_argument("--config", default="config.yaml")
+    pr.add_argument("level", choices=["high", "normal", "low"])
+    pr.add_argument("photos", nargs="+", help="file names (IMG_1234.JPG) or paths")
+    pr.set_defaults(func=cmd_priority)
 
     args = ap.parse_args(argv)
     return args.func(args)

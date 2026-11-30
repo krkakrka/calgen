@@ -22,7 +22,7 @@ from .layout import span_for
 COVER = 0
 PAGES = list(range(13))          # 0 = cover, 1..12 = months
 MONTH_CELLS = 8
-COVER_CELLS = 12
+COVER_CELLS = 16                 # 4 rows × 4 columns
 FALLBACK_PENALTY = 50.0          # per person shown via portrait instead of a pool photo
 
 
@@ -32,7 +32,7 @@ class Photo:
     ar: float
     month: int | None
     people: list[str]
-    favorite: bool
+    priority: int                # +1 high, 0 normal, -1 low (fallback only)
     needs_review: bool
 
     @property
@@ -49,13 +49,22 @@ class Allocation:
     warnings: list[str] = field(default_factory=list)
 
 
+PRIORITIES = {"high": 1, "normal": 0, "low": -1}
+
+
+def priority_of(e: dict) -> int:
+    """manifest "priority": "high" | "normal" | "low" (older manifests: "favorite": true = high)."""
+    p = PRIORITIES.get(str(e.get("priority", "normal")).lower(), 0)
+    return 1 if (p == 0 and e.get("favorite")) else p
+
+
 def load_photos(manifest: dict) -> list[Photo]:
     out = []
     for key, e in manifest.items():
         if e.get("exclude"):
             continue
         out.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
-                         list(e.get("people") or []), bool(e.get("favorite")),
+                         list(e.get("people") or []), priority_of(e),
                          bool(e.get("needs_review"))))
     return out
 
@@ -85,7 +94,8 @@ def rule_points(ph: Photo, page: int, known: set[str], w: dict) -> dict[str, flo
     pts = {
         "month": _month_score(ph, page, w),
         "people": _people_score(ph, known, w),
-        "favorite": float(w.get("favorite_bonus", 5.0)) if ph.favorite else 0.0,
+        "priority": (float(w.get("high_priority_bonus", w.get("favorite_bonus", 5.0))) if ph.priority > 0
+                     else -float(w.get("low_priority_penalty", 6.0)) if ph.priority < 0 else 0.0),
         "per_photo": float(w.get("per_photo_bonus", 2.0)),
     }
     return pts
