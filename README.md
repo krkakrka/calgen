@@ -33,7 +33,8 @@ Reads `photos/pool/`, matches faces against every image in `photos/people/<id>/`
 ## Build the whole calendar (milestone 3)
 ```sh
 .venv/bin/pip install -e ".[solve]"     # once
-.venv/bin/calgen build                  # → output/calendar_2027_A2_print.pdf + allocation_report.txt
+.venv/bin/calgen build                  # → output/calendar_2027_A2_print.pdf + ..._report.txt
+.venv/bin/calgen build --out v2          # → output/v2.pdf + output/v2_report.txt (keeps older versions)
 ```
 Picks photos for the cover + 12 months, renders all 13 pages and prints warnings (people with few
 photos, cover fallbacks, low resolution, missing sidebar photos). Tagging all photos is not required.

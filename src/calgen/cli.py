@@ -61,19 +61,27 @@ def cmd_scan(args: argparse.Namespace) -> int:
 
 
 def cmd_build(args: argparse.Namespace) -> int:
-    from .build import build
+    from .build import build, report_path
 
     cfg = load_config(args.config)
     if args.seed is not None:
         cfg.raw["calendar"]["seed"] = args.seed
-    out = Path(args.out).resolve() if args.out else cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
+    if args.out:
+        out = Path(args.out)
+        if out.suffix.lower() != ".pdf":
+            out = out.with_name(out.name + ".pdf")
+        if not out.is_absolute() and out.parent == Path("."):
+            out = cfg.root / "output" / out  # a bare name goes into output/
+        out = out.resolve()
+    else:
+        out = cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
     try:
         pdf, warnings = build(cfg, out)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"wrote {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
-    print(f"report: {pdf.parent / 'allocation_report.txt'}")
+    print(f"report: {report_path(pdf)}")
     if warnings:
         print(f"\n{len(warnings)} warning(s):")
         for w in warnings:
@@ -145,7 +153,8 @@ def main(argv: list[str] | None = None) -> int:
 
     bd = sub.add_parser("build", help="pick photos for all 13 pages and write the calendar PDF")
     bd.add_argument("--config", default="config.yaml")
-    bd.add_argument("--out", help="output PDF (default: output/calendar_<year>_A2_print.pdf)")
+    bd.add_argument("--out", help="output PDF name or path; a bare name like 'v2' → output/v2.pdf "
+                                  "(default: output/calendar_<year>_A2_print.pdf)")
     bd.add_argument("--seed", type=int, help="override the tilt seed")
     bd.set_defaults(func=cmd_build)
 

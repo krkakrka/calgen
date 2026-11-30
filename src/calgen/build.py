@@ -13,6 +13,11 @@ from .solver import Allocation, solve
 FEW_PHOTOS = 3   # warn when a person (weight > 0) has fewer usable pool photos than this
 
 
+def report_path(out_pdf: Path) -> Path:
+    """Report sits next to the PDF and shares its name, so every version keeps its own report."""
+    return out_pdf.with_name(f"{out_pdf.stem}_report.txt")
+
+
 def _order(keys: list[str], manifest: dict) -> list[str]:
     """Chronological on the page; undated photos last."""
     return sorted(keys, key=lambda k: (manifest[k].get("taken_date") or "9999", k))
@@ -60,10 +65,10 @@ def build(cfg: Config, out_pdf: Path) -> tuple[Path, list[str]]:
     size_mb = out_pdf.stat().st_size / 1e6
     if size_mb > 50:
         warnings.append(f"PDF is {size_mb:.1f} MB (> 50 MB upload limit): lower print_dpi or jpeg_quality")
-    (out_dir / "allocation.json").write_text(
+    (out_dir / f"{out_pdf.stem}_allocation.json").write_text(
         json.dumps({str(p): ks for p, ks in alloc.pages.items()} | {"cover_fallbacks": alloc.fallbacks},
                    indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    _report(cfg, manifest, alloc, warnings, size_mb, out_dir / "allocation_report.txt")
+    _report(cfg, manifest, alloc, warnings, size_mb, report_path(out_pdf))
     return out_pdf, warnings
 
 

@@ -49,7 +49,7 @@ calendar-gen/
 └── output/
     ├── calendar_2027_A2_print.pdf
     ├── drill_marks_A2.pdf
-    └── allocation_report.txt
+    └── <name>_report.txt   # + <name>_allocation.json, named after the PDF (`build --out <name>`)
 ```
 
 Nothing in `photos/people/` or `photos/anniversaries/` is ever used in a collage.
@@ -263,7 +263,7 @@ Nov 1 Visų šventųjų diena · Nov 2 Vėlinės · Dec 24 Kūčios · Dec 25–
   the RGB PDF is converted with Ghostscript (`pdfwrite`, `ColorConversionStrategy=CMYK`, using
   `cmyk_icc_profile`) into `calendar_2027_A2_print_cmyk.pdf`. Check that black text stays pure black (K only).
 * **`drill_marks_A2.pdf`**: 1 A2 page with crosshairs at X = 40, 210, 380 mm; Y = 18 mm.
-* **`allocation_report.txt`**:
+* **`<name>_report.txt`** (next to the PDF, same name; `--out v2` → `output/v2.pdf`, `output/v2_report.txt`):
   * per-person appearances (months, cover, target)
   * per chosen photo: points from each rule (to explain choices and tune weights)
   * month-match hit rate
