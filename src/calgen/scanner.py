@@ -206,8 +206,7 @@ def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
             continue
         d = taken_date(f)
         boxes, people, reasons = match_faces(engine.faces(im), refs, cfg)
-        if d is None:
-            reasons.append("no date")
+        # No date is fine: the photo just has no month preference (see improvements.md).
         manifest[key] = {
             "width": w, "height": h, "aspect_ratio": round(w / h, 3),
             "taken_date": d.isoformat() if d else None,

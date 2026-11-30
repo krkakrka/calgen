@@ -4,6 +4,8 @@ Deferred from the v1 spec. Roughly by value.
 
 - **SVG arrows** from sidebar portraits to their date cells (hand-drawn style).
 - **Face-centred cropping** (`max_crop` > 0): crop photos a little to fill rows better, centred on face boxes.
+- **Dates for undated photos** (~58% of the pool): v1 lets them go in any month. Fix: export the album
+  via Google Takeout (sidecar `.json` dates are already read by `scan`) or set `taken_month` by hand.
 - **Review web page** (`calgen review`): thumbnails of flagged photos, a checkbox per person, and
   buttons for favourite / exclude, saving to `manifest.json`. Replaces hand-editing JSON.
 - **Must-include / pin to month**: guarantee a photo, optionally on a chosen month.

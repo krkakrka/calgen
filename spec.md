@@ -160,7 +160,6 @@ exclude that pool photo by hand. Manual `exclude` edits are preserved on re-scan
 Written by every `scan`: one line per photo with `needs_review: true`, giving the path and the reasons:
 * `unknown face` — a face at least `min_face_area` in size that matched nobody
 * `uncertain: <id>?` — best match between the two thresholds (it is tagged, but should be checked)
-* `no date` — `taken_month` is `null`
 
 The user fixes `people` / `taken_month` in the manifest and sets `needs_review` to `false`.
 `build` prints how many photos are still flagged, but runs anyway.
@@ -189,7 +188,8 @@ Pool `P` = files in `photos/pool/` with `exclude: false`. `U` = people in config
 − quota_weight        · Σ_u |C_u − T_u|
 ```
 * `S_month(i,p)`: `month_match_bonus` if `taken_month(i) = p`, `adjacent_month_bonus` if the
-  circular distance is 1, else 0. Always 0 on the cover.
+  circular distance is 1, else 0. Always 0 on the cover. Photos without a date score 0 everywhere,
+  so they can go in any month (not flagged for review).
 * `S_people(i)`: depends only on the number of family members `n` in the photo:
   `per_extra_person_bonus · (n − 1)` if `n ≥ 2`, `−solo_penalty` if `n = 1`, 0 if `n = 0`.
   So two photos of the same people get the same base score; month match and `favorite` break the tie.
@@ -276,8 +276,8 @@ Put the chosen photos in an album, then use the album's ⋮ → **Download all**
 originals with EXIF dates intact. iPhone-shot photos arrive as `.heic`, which `pillow-heif` handles.
 Unzip the files into `photos/pool/`. At least 41 photos are required.
 Plain downloads often lack the date taken (re-saved / messenger photos have it stripped; ~58% of the
-first set). Google Takeout (album only) adds a `.json` sidecar per photo with the date; put the
-sidecars next to the photos and `scan` reads them. Expected set: ~300 photos of 2–10 MB
+first set). v1: undated photos can go in any month. Google Takeout `.json` sidecars are already read
+if present (see improvements.md). Expected set: ~300 photos of 2–10 MB
 (~1–3 GB); a first scan should take a few minutes on CPU, and later scans only process new files.
 
 ---
