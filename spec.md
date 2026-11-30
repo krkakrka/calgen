@@ -308,7 +308,7 @@ if present (see improvements.md). Expected set: ~300 photos of 2–10 MB
    in its month's grid and sidebar.
 5. The report shows appearances roughly proportional to weights and few solo photos.
 6. No photos, text or calendar in the top 32 mm, and nothing within 14 mm of the other edges.
-   Only background doodles may use the top band, kept ~14 mm away from the screw holes.
+   Background doodles may use the top band freely.
 
 ---
 

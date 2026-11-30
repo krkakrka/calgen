@@ -1,4 +1,4 @@
-"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`, `calgen dates`."""
+"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`, `calgen dates`, `calgen tag`."""
 from __future__ import annotations
 
 import argparse
@@ -121,6 +121,12 @@ def cmd_themes(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_tag(args: argparse.Namespace) -> int:
+    from .tagger import tag
+
+    return tag(load_config(args.config))
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="calgen", description="A2 family wall calendar generator")
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -146,6 +152,10 @@ def main(argv: list[str] | None = None) -> int:
     dt = sub.add_parser("dates", help="print all month grids + holidays + family days to check them")
     dt.add_argument("--config", default="config.yaml")
     dt.set_defaults(func=cmd_dates)
+
+    tg = sub.add_parser("tag", help="open each photo in needs_tagging.txt and type who is in it")
+    tg.add_argument("--config", default="config.yaml")
+    tg.set_defaults(func=cmd_tag)
 
     th = sub.add_parser("themes", help="render themes/months.js doodles into themes/NN.svg")
     th.set_defaults(func=cmd_themes)

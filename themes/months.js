@@ -1,7 +1,6 @@
 // Background scenes, one per page ("00" = cover, "01".."12" = months). Edit, then run `calgen themes`.
 // Page is 420 × 594 mm. Useful free areas:
-//   top band   y 8–30   (avoid screw holes at x = 40, 210, 380, y = 18 → keep ~14 mm away,
-//                         trails included)
+//   top band   y 8–30   (screw holes at x = 40, 210, 380, y = 18; doodles may overlap them)
 //   header row y 34–62, x ≈ 190–315 (right of the month name, left of the sidebar)
 // Everything else may be partly hidden behind the calendar and photos — that's fine.
 //
