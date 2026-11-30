@@ -72,6 +72,12 @@ def _mmdd(value) -> tuple[int, int]:
     return mm, dd
 
 
+def _check_unique(section: str, ids: list[str]) -> None:
+    dupes = sorted({i for i in ids if ids.count(i) > 1})
+    if dupes:
+        raise ValueError(f"duplicate id(s) in {section}: {', '.join(dupes)} (each id must be unique)")
+
+
 def load_config(path: str | Path) -> Config:
     path = Path(path).resolve()
     raw = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -90,6 +96,8 @@ def load_config(path: str | Path) -> Config:
             )
         )
     anniversaries = []
+    _check_unique("people", [p.id for p in people])
+    _check_unique("anniversaries", [a["id"] for a in raw.get("anniversaries") or []])
     names = {p.id: p.name for p in people}
     for a in raw.get("anniversaries") or []:
         mm, dd = _mmdd(a["date"])
@@ -98,6 +106,6 @@ def load_config(path: str | Path) -> Config:
         if unknown:
             raise ValueError(f"anniversary {a['id']!r}: unknown people {unknown}")
         label = a.get("label") or " ir ".join(names[i] for i in ids) or a["id"]
-        photo = find_image(root / "photos" / "anniversaries" / a["id"])
+        photo = find_image(root / "photos" / "anniversaries" / a["id"] / "portrait")
         anniversaries.append(FamilyDay("anniversary", a["id"], mm, dd, label, photo, ids))
     return Config(root=root, raw=raw, people=people, anniversaries=anniversaries)

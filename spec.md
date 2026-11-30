@@ -44,7 +44,7 @@ calendar-gen/
 │   │   │   └── *.jpg        # any extra face references (e.g. different ages)
 │   │   └── ona/
 │   │       └── portrait.jpg
-│   ├── anniversaries/       # one chosen photo per anniversary: <id>.jpg
+│   ├── anniversaries/       # one folder per anniversary id: <id>/portrait.jpg
 │   └── pool/                # family photos for the collages (JPG/PNG/HEIC)
 └── output/
     ├── calendar_2027_A2_print.pdf
@@ -94,7 +94,7 @@ people:
     weight: 1.5
 
 anniversaries:                    # optional; work like birthdays
-  - id: "wedding"                 # photo: photos/anniversaries/wedding.jpg (or .png/.heic)
+  - id: "wedding"                 # photo: photos/anniversaries/wedding/portrait.jpg (or .png/.heic)
     date: "06-18"                 # MM-DD
     label: "Vestuvių metinės"     # optional; default = people's names joined with " ir "
     people: ["jonas", "ona"]      # optional: who is in the photo
@@ -213,7 +213,7 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
   * **Right 28% — `ŠEIMOS DIENOS` sidebar**: for each birthday and anniversary this month, by date: circular
     portrait (34 mm) from `photos/people/<id>/portrait.jpg`
     (a square-ish, face-centred photo; the circle is cut from its centre). Anniversaries use
-    `photos/anniversaries/<id>.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
+    `photos/anniversaries/<id>/portrait.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
   * **No birthdays or anniversaries this month**: the grid takes 100% width.
 
 ### 5.3 Photo packing (any mix of portrait / landscape)
