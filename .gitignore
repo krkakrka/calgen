@@ -6,3 +6,5 @@ output/
 manifest.json
 needs_tagging.txt
 .DS_Store
+2027 photos/
+*.swp

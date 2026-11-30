@@ -44,6 +44,7 @@ calendar-gen/
 │   │   │   └── *.jpg        # any extra face references (e.g. different ages)
 │   │   └── ona/
 │   │       └── portrait.jpg
+│   ├── anniversaries/       # one chosen photo per anniversary: <id>.jpg
 │   └── pool/                # family photos for the collages (JPG/PNG/HEIC)
 └── output/
     ├── calendar_2027_A2_print.pdf
@@ -51,7 +52,8 @@ calendar-gen/
     └── allocation_report.txt
 ```
 
-Nothing in `photos/people/` is ever used in a collage.
+Nothing in `photos/people/` or `photos/anniversaries/` is ever used in a collage.
+Portrait/anniversary photos may be .jpg, .jpeg, .png or .heic.
 
 ### CLI
 * `calgen scan --config config.yaml [--force]`
@@ -90,6 +92,12 @@ people:
     name: "Ona"
     birthday: "09-22"
     weight: 1.5
+
+anniversaries:                    # optional; work like birthdays
+  - id: "wedding"                 # photo: photos/anniversaries/wedding.jpg (or .png/.heic)
+    date: "06-18"                 # MM-DD
+    label: "Vestuvių metinės"     # optional; default = people's names joined with " ir "
+    people: ["jonas", "ona"]      # optional: who is in the photo
 
 face_matching:
   match_threshold: 0.45           # cosine similarity ≥ this → auto-tag
@@ -200,11 +208,13 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
 * **Lower section (~48%)**:
   * **Left 72% — calendar grid**: month name in Lithuanian (`SAUSIS` … `GRUODIS`) + `2027`;
     columns `Pr An Tr Kt Pn Št Sk` (Monday first); 5–6 week rows.
-    Public holidays: red date + holiday name in the cell. Birthdays: the person's name in the cell.
-  * **Right 28% — `ŠEIMOS DIENOS` sidebar**: for each person born this month, by date: circular
+    Public holidays: red date + holiday name in the cell. Birthdays (yellow) and anniversaries (pink):
+    a name/label pill in the cell.
+  * **Right 28% — `ŠEIMOS DIENOS` sidebar**: for each birthday and anniversary this month, by date: circular
     portrait (34 mm) from `photos/people/<id>/portrait.jpg`
-    (a square-ish, face-centred photo; the circle is cut from its centre) + pill `"14 · Jonas"`.
-  * **No birthdays this month**: the grid takes 100% width.
+    (a square-ish, face-centred photo; the circle is cut from its centre). Anniversaries use
+    `photos/anniversaries/<id>.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
+  * **No birthdays or anniversaries this month**: the grid takes 100% width.
 
 ### 5.3 Photo packing (any mix of portrait / landscape)
 The solver ignores orientation; layout makes whatever set it gets fit. With ≤ 9 photos per page,
@@ -257,7 +267,8 @@ Unzip the files into `photos/pool/`. At least 41 photos are required. Expected s
 1. `calgen scan` writes `manifest.json` + `needs_tagging.txt`; a second run keeps manual edits unless `--force`.
 2. `calgen build` writes a 13-page 420 × 594 mm PDF under 50 MB with embedded fonts and vector grid.
 3. No pool photo appears more than once.
-4. Every person appears on the cover and in their birthday month's sidebar.
+4. Every person appears on the cover and in their birthday month's sidebar; every anniversary appears
+   in its month's grid and sidebar.
 5. The report shows appearances roughly proportional to weights and few solo photos.
 6. Nothing is printed in the top 32 mm or within 14 mm of the other edges.
 

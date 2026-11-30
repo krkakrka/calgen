@@ -84,10 +84,9 @@ def _collage(cfg: Config, photos: list[Path], x0: float, y0: float, w: float, h:
 def _grid(cfg: Config, month: int, x0: float, y0: float, w: float, h: float) -> str:
     year = cfg.year
     hol = holidays(year)
-    bdays: dict[int, list[str]] = {}
-    for p in cfg.people:
-        if p.month == month:
-            bdays.setdefault(p.day, []).append(p.name)
+    fdays: dict[int, list] = {}
+    for fd in cfg.family_days(month):
+        fdays.setdefault(fd.day, []).append(fd)
     weeks = calendar_lt.weeks(year, month)
     header_h, wd_h = 30.0, 9.0
     row_h = (h - header_h - wd_h) / len(weeks)
@@ -110,8 +109,8 @@ def _grid(cfg: Config, month: int, x0: float, y0: float, w: float, h: float) -> 
             else:
                 inner.append(f'<div class="num">{d.day}</div>')
             inner.append('<div class="spacer"></div>')
-            for nm in bdays.get(d.day, []):
-                inner.append(f'<div class="bday">{html.escape(nm)}</div>')
+            for fd in fdays.get(d.day, []):
+                inner.append(f'<div class="bday {fd.kind}">{html.escape(fd.label)}</div>')
             if d in hol:
                 inner.append(f'<div class="hol">{html.escape(hol[d])}</div>')
             cells.append(f'<div class="{" ".join(cls)}">{"".join(inner)}</div>')
@@ -128,22 +127,21 @@ def _grid(cfg: Config, month: int, x0: float, y0: float, w: float, h: float) -> 
 def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
              work: Path) -> RenderResult:
     res = RenderResult("")
-    people = sorted((p for p in cfg.people if p.month == month), key=lambda p: p.day)
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
     entries = []
-    for p in people:
-        if p.portrait.exists():
-            out = work / f"portrait_{p.id}.jpg"
-            eff = prepare_portrait(p.portrait, PORTRAIT_MM, dpi, q, out)
+    for fd in cfg.family_days(month):
+        if fd.photo.exists():
+            out = work / f"circle_{fd.kind}_{fd.key}.jpg"
+            eff = prepare_portrait(fd.photo, PORTRAIT_MM, dpi, q, out)
             if eff < LOW_DPI:
-                res.warnings.append(f"low resolution: portrait of {p.name} prints at {eff:.0f} DPI")
+                res.warnings.append(f"low resolution: photo for {fd.label} prints at {eff:.0f} DPI")
             face = f'<img class="portrait" src="{out.name}">'
         else:
-            res.warnings.append(f"missing portrait: {p.portrait}")
-            face = f'<div class="portrait placeholder">{html.escape(p.name[:1])}</div>'
+            res.warnings.append(f"missing photo for {fd.label}: {fd.photo}")
+            face = f'<div class="portrait placeholder">{html.escape(fd.label[:1])}</div>'
         entries.append(
             f'<div class="person">{face}'
-            f'<div class="pill">{p.day} · {html.escape(p.name)}</div></div>'
+            f'<div class="pill {fd.kind}">{fd.day} · {html.escape(fd.label)}</div></div>'
         )
     res.html = (
         f'<div class="sidebar" style="left:{_mm(x0)};top:{_mm(y0)};width:{_mm(w)};height:{_mm(h)}">'
@@ -163,10 +161,10 @@ def month_page(cfg: Config, month: int, photos: list[Path], work: Path) -> Rende
                    cfg.seed * 100 + month, f"m{month:02d}", work)
     res.warnings += col.warnings
 
-    has_bdays = any(p.month == month for p in cfg.people)
-    grid_w = g.usable_w * (0.72 if has_bdays else 1.0)
+    has_days = bool(cfg.family_days(month))
+    grid_w = g.usable_w * (0.72 if has_days else 1.0)
     parts = [col.html, _grid(cfg, month, g.margin, lower_y, grid_w, lower_h)]
-    if has_bdays:
+    if has_days:
         gap = 8.0
         sb = _sidebar(cfg, month, g.margin + grid_w + gap, lower_y,
                       g.usable_w - grid_w - gap, lower_h, work)
@@ -184,7 +182,7 @@ CSS = """
 @page { size: {pw}mm {ph}mm; margin: 0; }
 :root {
   --ink: #2b2d42; --muted: #8d8f9e; --line: #d9d9e0; --red: #d62839;
-  --weekend-bg: #fbf6ef; --pill: #ffd166; --accent: #ff7a59;
+  --weekend-bg: #fbf6ef; --pill: #ffd166; --anniv: #ffc8dd; --accent: #ff7a59;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { background: #fff; color: var(--ink); font-family: "Nunito", sans-serif; }
@@ -227,7 +225,8 @@ html, body { background: #fff; color: var(--ink); font-family: "Nunito", sans-se
                         justify-content: center; font-family: "Baloo 2"; font-weight: 800;
                         font-size: 14mm; color: var(--muted); }
 .pill { font-weight: 800; font-size: 5mm; background: var(--pill); border-radius: 4mm;
-        padding: 0.6mm 4mm; white-space: nowrap; }
+        padding: 0.6mm 4mm; text-align: center; max-width: 100%; }
+.bday.anniversary, .pill.anniversary { background: var(--anniv); }
 """
 
 
