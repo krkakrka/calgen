@@ -2,7 +2,7 @@
 
 A horizontal photo takes 2 cells of a row, a vertical (or square) photo takes 1 cell.
 Each photo is shown whole (no crop), as large as fits its slot, centred in it.
-Each card gets a random tilt (up to ±max_tilt°) that does not change the layout.
+Each card gets a random tilt (up to ±max_tilt°, default 5) that does not change the layout.
 
 All units are millimetres.
 """
@@ -78,7 +78,7 @@ def _overflow(w: float, h: float, deg: float) -> tuple[float, float]:
 
 
 def build_grid(ars: list[float], box_w: float, max_h: float, *, border: float = 3.0,
-               gap: float = 6.0, max_tilt: float = 10.0, seed: int = 0) -> Grid:
+               gap: float = 6.0, max_tilt: float = 5.0, seed: int = 0) -> Grid:
     rows_idx = assign_rows(ars)
     rng = random.Random(seed)
     tilts = [round(rng.uniform(-max_tilt, max_tilt), 1) for _ in ars]

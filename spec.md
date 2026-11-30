@@ -81,7 +81,7 @@ calendar:
   color_mode: rgb                 # rgb (default) | cmyk
   cmyk_icc_profile: null          # path to the .icc the print shop asks for (e.g. ISO Coated v2 / FOGRA39)
   max_crop: 0                     # v1: photos are never cropped (face-centred cropping is in improvements.md)
-  max_tilt_deg: 10                # random card tilt, ± degrees (does not affect layout)
+  max_tilt_deg: 5                 # random card tilt, ± degrees (does not affect layout)
   seed: 42
 
 people:
@@ -207,26 +207,27 @@ All percentages below are of the 548 mm usable height. The top 32 mm stays empty
 * **Body (~78%)**: cover photos in the same kind of grid as 5.3, with up to 3 rows (12 cells).
 
 ### 5.2 Month pages
-* **Collage (≤ 49%)**: photo grid (5.3). The calendar section takes all remaining height.
-* **Lower section (~48%)**:
-  * **Left 72% — calendar grid**: month name in Lithuanian (`SAUSIS` … `GRUODIS`) + `2027`;
+Top to bottom: calendar section, then the photo grid.
+* **Calendar section (top)**: takes all height the photo grid doesn't use.
+  * **Left 78% — calendar grid**: month name in Lithuanian (`SAUSIS` … `GRUODIS`) + `2027`;
     columns `Pr An Tr Kt Pn Št Sk` (Monday first); 5–6 week rows.
     Public holidays: red date + holiday name in the cell. Birthdays (yellow) and anniversaries (pink):
     a name/label pill in the cell.
-  * **Right 28% — `ŠEIMOS DIENOS` sidebar**: for each birthday and anniversary this month, by date: circular
+  * **Right 22% — `ŠEIMOS DIENOS` sidebar**: for each birthday and anniversary this month, by date: circular
     portrait (34 mm) from `photos/people/<id>/portrait.jpg`
     (a square-ish, face-centred photo; the circle is cut from its centre). Anniversaries use
     `photos/anniversaries/<id>/portrait.jpg` the same way. A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
   * **No birthdays or anniversaries this month**: the grid takes 100% width.
+* **Photo grid (bottom, ≤ 49%)**: see 5.3; sits on the bottom margin.
 
 ### 5.3 Photo grid (month collage)
 * Grid of 4 columns × up to 2 rows = 8 cells, spanning the usable width. One cell is shaped 3:4.
 * Horizontal photo (width > height, after EXIF rotation) = 2 cells; vertical or square = 1 cell.
   Any mix fits as long as it needs ≤ 8 cells (e.g. 4H, 8V, 3H+2V, 2H+4V).
 * Photos are placed in input order into the first row with room. A short row is centred.
-  If everything fits in 1 row, the collage is 1 row tall and the calendar gets the rest.
+  If everything fits in 1 row, the grid is 1 row tall and the calendar gets the rest.
 * Each photo is shown whole (no crop), as large as fits its slot, centred in it, with a white border.
-* Each card gets a seeded random tilt up to ±`max_tilt_deg` (default 10°). Tilt does not change the
+* Each card gets a seeded random tilt between −`max_tilt_deg` and +`max_tilt_deg` (default 5°). Tilt does not change the
   grid; the grid is inset just enough that tilted cards never reach the margins or binding zone.
   Neighbouring cards may overlap slightly.
 * Rendered as CSS grid rows; card sizes are computed in Python (needed for print-size resizing anyway).

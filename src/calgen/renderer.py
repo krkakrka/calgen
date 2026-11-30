@@ -58,13 +58,14 @@ def _mm(v: float) -> str:
     return f"{v:.2f}mm"
 
 
-def _collage(cfg: Config, photos: list[Path], x0: float, y0: float, w: float, max_h: float,
+def _collage(cfg: Config, photos: list[Path], x0: float, bottom: float, w: float, max_h: float,
              seed: int, prefix: str, work: Path) -> RenderResult:
-    """Photo grid at the top of the box. res.height = height actually used (≤ max_h)."""
+    """Photo grid anchored `bottom` mm above the page's bottom edge.
+    res.height = height actually used (≤ max_h)."""
     res = RenderResult("")
     ars = [sw / sh for sw, sh in (oriented_size(p) for p in photos)]
     grid = build_grid(ars, w, max_h, border=CARD_BORDER_MM, gap=COLLAGE_GAP_MM,
-                      max_tilt=float(cfg.cal.get("max_tilt_deg", 10)), seed=seed)
+                      max_tilt=float(cfg.cal.get("max_tilt_deg", 5)), seed=seed)
     dpi, q = int(cfg.cal["print_dpi"]), int(cfg.cal["jpeg_quality"])
     rows_html = []
     for row in grid.rows:
@@ -89,7 +90,7 @@ def _collage(cfg: Config, photos: list[Path], x0: float, y0: float, w: float, ma
         )
     res.height = grid.height
     res.html = (
-        f'<div class="collage" style="left:{_mm(x0)};top:{_mm(y0)};width:{_mm(w)};'
+        f'<div class="collage" style="left:{_mm(x0)};bottom:{_mm(bottom)};width:{_mm(w)};'
         f'height:{_mm(grid.height)};padding:{_mm(grid.pad_y)} {_mm(grid.pad_x)};row-gap:{_mm(grid.gap)}">'
         + "".join(rows_html) + "</div>"
     )
@@ -174,12 +175,12 @@ def month_page(cfg: Config, month: int, photos: list[Path], work: Path) -> Rende
     g = Geometry.from_config(cfg)
     res = RenderResult("")
     collage_max_h = 0.49 * g.usable_h
-    col = _collage(cfg, photos, g.margin, g.top, g.usable_w, collage_max_h,
+    # Photo grid at the bottom of the page; the calendar + sidebar take everything above it.
+    col = _collage(cfg, photos, g.margin, g.margin, g.usable_w, collage_max_h,
                    cfg.seed * 100 + month, f"m{month:02d}", work)
     res.warnings += col.warnings
-    # The calendar takes everything below the collage.
-    lower_y = g.top + col.height + SECTION_GAP_MM
-    lower_h = g.page_h - g.margin - lower_y
+    lower_y = g.top
+    lower_h = g.usable_h - col.height - SECTION_GAP_MM
 
     has_days = bool(cfg.family_days(month))
     grid_w = g.usable_w * ((1 - SIDEBAR_SHARE) if has_days else 1.0)
