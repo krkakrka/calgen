@@ -1,6 +1,6 @@
 # family-calendar (`calgen`)
 
-Generator for a 13-page A2 family wall calendar for 2027. Spec: `spec.md`. Status: `STATUS.md`.
+Generator for a 13-page A2 family wall calendar for 2027. Spec: `spec.md`.
 
 ## Setup (once)
 ```sh
@@ -8,7 +8,7 @@ python3 -m venv .venv
 .venv/bin/pip install -e .
 .venv/bin/playwright install chromium
 ```
-Edit `config.yaml` (people, birthdays). Put photos of each person in `photos/people/<id>/` (the sidebar uses
+Copy `config.example.yaml` to `config.yaml` and edit it (people, birthdays; it is gitignored). Put photos of each person in `photos/people/<id>/` (the sidebar uses
 `portrait.*` if present, else the first image by name) and one photo per anniversary in `photos/anniversaries/<id>/`.
 
 ## Render one month page (milestone 1)

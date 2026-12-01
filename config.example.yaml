@@ -1,0 +1,58 @@
+# Paths are relative to this file.
+calendar:
+  year: 2027
+  title: "Our family 2027"
+  page_width_mm: 420
+  page_height_mm: 594
+  top_binding_margin_mm: 32       # clear zone for 3 Chicago screws
+  margin_mm: 14                   # white margin on left, right, bottom
+  photos_per_month: {min: 4, max: 8}   # 8 cells per page: horizontal = 2, vertical = 1
+  cover_photos: {min: 8, max: 16}      # cover grid: 16 cells (4 rows)
+  print_dpi: 300
+  jpeg_quality: 90
+  color_mode: rgb                 # rgb (default) | cmyk
+  cmyk_icc_profile: null
+  max_crop: 0                     # v1: photos are never cropped
+  max_tilt_deg: 5                 # random card tilt, ± degrees (does not affect layout)
+  seed: 42
+
+# `id` must match the folder photos/people/<id>/. Sidebar photo = portrait.* if present, else the first
+# image there by name. Every image in the folder is used as a face reference.
+# weight: relative share of photos (1.0 normal, 0.5 half, 0 = birthday sidebar only).
+people:
+  - id: "jonas"
+    name: "Jonas"
+    birthday: "04-14"
+    weight: 1.0
+  - id: "ona"
+    name: "Ona"
+    birthday: "09-22"
+    weight: 1.0
+  - id: "rex"
+    name: "Rex"
+    birthday: "05-02"
+    weight: 0.0
+
+# Anniversaries work like birthdays: one photo (any name) in photos/anniversaries/<id>/,
+# shown in the sidebar + a pill in the date cell. `label` defaults to the people's names.
+anniversaries:
+  - id: "jonas-ona-vestuves"
+    date: "06-18"               # MM-DD
+    # label: "Vestuvių metinės"   # optional
+    people: ["jonas", "ona"]    # optional: who is in the photo
+
+face_matching:
+  match_threshold: 0.45
+  uncertain_threshold: 0.30
+  min_face_area: 0.005
+
+solver_weights:
+  month_match_bonus: 3.0
+  adjacent_month_bonus: 1.0
+  per_extra_person_bonus: 2.0
+  solo_penalty: 3.0
+  no_people_penalty: 5.0         # photo with no recognised family member
+  per_photo_bonus: 2.0           # per photo on a page: more photos is better
+  high_priority_bonus: 5.0       # manifest "priority": "high" (cool photos)
+  low_priority_penalty: 6.0      # "priority": "low" (outdated; used only as a fallback)
+  quota_weight: 2.0

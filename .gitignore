@@ -9,3 +9,8 @@ needs_tagging.txt
 2027 photos/
 *.swp
 *.json.tmp
+
+# Personal data: kept locally, never committed (see config.example.yaml)
+config.yaml
+todos.md
+STATUS.md
