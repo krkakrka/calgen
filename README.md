@@ -13,6 +13,13 @@ months) with a hand-drawn look.
 - **Print-ready PDF** at 300 dpi, A2 (420 × 594 mm), with a clear zone at the top for binding screws.
   It is RGB by default and can be converted to CMYK.
 
+<p align="center">
+  <img src="docs/demo-march.jpg" width="32%" alt="March page">
+  <img src="docs/demo-july.jpg" width="32%" alt="July page">
+  <img src="docs/demo-october.jpg" width="32%" alt="October page">
+</p>
+<p align="center"><sub>Demo pages built from random placeholder images and invented people, shown with English labels.</sub></p>
+
 The calendar text is in Lithuanian (month and weekday names, weeks starting on Monday, Lithuanian public
 holidays for 2027). The holidays are a data file, and the language strings live in
 `src/calgen/calendar_lt.py`.

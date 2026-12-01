@@ -82,7 +82,7 @@
     const svg = document.createElementNS(ns, "svg");
     const pr = page.getBoundingClientRect();
     svg.setAttribute("width", pr.width); svg.setAttribute("height", pr.height);
-    svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4";
+    svg.style.cssText = "position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4;opacity:0.2";
     page.appendChild(svg);
     const rc = rough.svg(svg);
     froms.forEach((el, i) => {
