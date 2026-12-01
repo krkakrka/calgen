@@ -1,60 +1,148 @@
-# family-calendar (`calgen`)
+# calgen — family wall calendar generator
 
-Generator for a 13-page A2 family wall calendar for 2027. Spec: `spec.md`.
+`calgen` turns a folder of family photos into a print-ready, 13-page **A2 wall calendar** (cover + 12
+months) with a hand-drawn look.
 
-## Setup (once)
+- **Face recognition** works out who is in each photo, using a few reference photos per person.
+- **A single optimisation (MILP)** picks photos for all 13 pages at once. It prefers photos taken in that
+  month and photos with several family members, and it spreads people fairly across the year.
+- **Birthdays and anniversaries** appear in each month's sidebar as portraits, with hand-drawn arrows to
+  their date.
+- **Hand-drawn style:** Shantell Sans font, rough.js outlines, tilted photo "cards" and a doodle
+  background for each month.
+- **Print-ready PDF** at 300 dpi, A2 (420 × 594 mm), with a clear zone at the top for binding screws.
+  It is RGB by default and can be converted to CMYK.
+
+The calendar text is in Lithuanian (month and weekday names, weeks starting on Monday, Lithuanian public
+holidays for 2027). The holidays are a data file, and the language strings live in
+`src/calgen/calendar_lt.py`.
+
+The full design is in [`spec.md`](spec.md), and ideas for later are in [`improvements.md`](improvements.md).
+
+## How it works
+
+```
+photos/pool/ ──scan──▶ manifest.json ──(tag / priority / hand edits)──▶ build ──▶ output/calendar.pdf
+                 ▲                                                        ▲
+   photos/people/<id>/ (face references)                     config.yaml, data/holidays_2027.yaml, themes/
+```
+
+1. **`scan`** reads every photo in `photos/pool/` and records its date (EXIF, Google Takeout sidecar or
+   file name), size and orientation. It also records who is in it (face matching) and flags duplicates.
+   Everything goes into `manifest.json`. Photos it isn't sure about are listed in `needs_tagging.txt`.
+2. **You** can fix tags (`calgen tag`), mark favourite or outdated photos (`calgen priority`), or edit
+   `manifest.json` by hand. This step is optional.
+3. **`build`** solves the photo allocation, renders every page as HTML and prints it to PDF with headless
+   Chromium. It also writes a report explaining the points each page earned and any warnings.
+
+## Requirements
+
+- Python ≥ 3.11
+- Chromium, installed through Playwright (used to render the PDF)
+- Optional: Ghostscript and your print shop's ICC profile, only for CMYK output
+
+## Setup
+
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -e .
+.venv/bin/pip install -e ".[scan,solve]"
 .venv/bin/playwright install chromium
+cp config.example.yaml config.yaml
 ```
-Copy `config.example.yaml` to `config.yaml` and edit it (people, birthdays; it is gitignored). Put photos of each person in `photos/people/<id>/` (the sidebar uses
-`portrait.*` if present, else the first image by name) and one photo per anniversary in `photos/anniversaries/<id>/`.
 
-## Render one month page (milestone 1)
+The first `scan` downloads the insightface face model (~280 MB) to `~/.insightface/`.
+
+## Prepare your data
+
+```
+config.yaml                      # your family: names, birthdays, anniversaries (gitignored)
+photos/
+├── people/<id>/                 # 1+ reference photos per person; portrait.* is used in the sidebar
+├── anniversaries/<id>/          # one photo per anniversary (any file name)
+└── pool/                        # all candidate photos: JPG, PNG, HEIC (iPhone), EXIF rotation is handled
+```
+
+Your config, photos, `manifest.json` and `output/` are all gitignored, so personal data stays on your
+machine.
+
+### `config.yaml`
+
+```yaml
+calendar:
+  year: 2027
+  title: "Our family 2027"           # shown on the cover
+  photos_per_month: {min: 4, max: 8}
+  max_tilt_deg: 5                    # random card tilt, ± degrees
+  color_mode: rgb                    # rgb | cmyk (needs cmyk_icc_profile)
+  seed: 42                           # same seed → same layout
+
+people:
+  - id: "jonas"                      # must match photos/people/jonas/
+    name: "Jonas"                    # label shown in the calendar
+    birthday: "04-14"                # MM-DD
+    weight: 1.0                      # share of photos: 1 normal, 0.5 half, 0 = sidebar only
+
+anniversaries:
+  - id: "jonas-ona-vestuves"         # photo in photos/anniversaries/jonas-ona-vestuves/
+    date: "06-18"
+    people: ["jonas", "ona"]
+    # label: "Vestuvių metinės"      # optional; defaults to the people's names
+```
+
+[`config.example.yaml`](config.example.yaml) lists every option, including face-matching thresholds and
+solver weights.
+
+## Usage
+
 ```sh
-.venv/bin/calgen page --month 4 path/to/a.jpg path/to/b.heic path/to/c.jpg
+calgen scan                         # index photos/pool → manifest.json + needs_tagging.txt (incremental)
+calgen tag                          # step through needs_tagging.txt and type who is in each photo
+calgen priority high IMG_1234.JPG   # strongly prefer a photo (also: low = fallback only, normal)
+calgen dates                        # print all month grids + holidays + family days → output/dates_2027.txt
+calgen build                        # → output/calendar_2027_A2_print.pdf + _report.txt + _allocation.json
+calgen build --out v2               # → output/v2.pdf (keeps earlier versions)
 ```
-Writes `output/page_04.pdf`. The HTML used to make it is in `output/.work/page_04.html`
-(open it in a browser for a quick look). Photos are shown whole (never cropped), 1–9 per page.
 
-Font: Shantell Sans (SIL Open Font License, see `fonts/`), static instances made from the
-Google Fonts variable font (Chromium turns variable fonts into Type3 outlines in PDFs).
-Hand-drawn lines: rough.js (MIT, `src/calgen/vendor/`).
+Every command except `themes` takes `--config path/to/config.yaml` (default: `./config.yaml`). Run them as
+`.venv/bin/calgen …` or activate the venv first.
 
-## Scan the photo pool (milestone 2)
-```sh
-.venv/bin/pip install -e ".[scan]"      # once
-.venv/bin/calgen scan                   # incremental; --force rebuilds and drops manual edits
+| Command | What it does |
+|---|---|
+| `scan [--force]` | Index `photos/pool/`: dates, faces, duplicates. Incremental; `--force` rebuilds from scratch and discards hand edits. |
+| `tag` | Open each photo listed in `needs_tagging.txt` and type person ids (`jonas, ona`), `-` for nobody, Enter to skip, `q` to quit. |
+| `priority {high,normal,low} FILES…` | Set a photo's priority in the manifest. `high` = cool photos, `low` = outdated, used only when needed. |
+| `build [--out NAME] [--seed N]` | Pick photos for the cover and 12 months and render the full PDF and report. Takes ~40 s for 300 photos. |
+| `page --month N FILES…` | Render a single month page from photos you choose (quick layout test). |
+| `dates` | Print the month grids with holidays, birthdays and anniversaries, so you can check them before printing. |
+| `themes` | Re-render the month doodle backgrounds from `themes/months.js` into `themes/NN.svg`. |
+
+### Fixing tags by hand
+
+Each photo in `manifest.json` can be edited directly:
+
+```json
+"photos/pool/IMG_20250914_153022.jpg": {
+  "people": ["jonas", "ona"],
+  "needs_review": false,
+  "priority": "normal",
+  "exclude": false
+}
 ```
-Reads `photos/pool/`, matches faces against every image in `photos/people/<id>/`, writes
-`manifest.json` and `needs_tagging.txt`. First run downloads the face model (~280 MB) to `~/.insightface/`.
 
-## Build the whole calendar (milestone 3)
-```sh
-.venv/bin/pip install -e ".[solve]"     # once
-.venv/bin/calgen build                  # → output/calendar_2027_A2_print.pdf + ..._report.txt
-.venv/bin/calgen build --out v2          # → output/v2.pdf + output/v2_report.txt (keeps older versions)
-```
-Picks photos for the cover + 12 months, renders all 13 pages and prints warnings (people with few
-photos, cover fallbacks, low resolution, missing sidebar photos). Tagging all photos is not required.
+Re-running `scan` without `--force` keeps these edits.
 
-## Check dates & holidays
-```sh
-.venv/bin/calgen dates                  # all 12 month grids + holidays + family days → output/dates_2027.txt
-```
-Holidays live in `data/holidays_2027.yaml` (edit names/dates there).
+## Customising
 
-## Backgrounds (month doodles)
-Scenes are defined in `themes/months.js` using shapes from `themes/doodles.js`. After editing:
-```sh
-.venv/bin/calgen themes                 # → themes/00.svg (cover), themes/01.svg … 12.svg
-```
-Any `themes/NN.svg` can also be replaced by your own drawing (420 × 594 mm page).
+- **Holidays:** `data/holidays_2027.yaml`.
+- **Backgrounds:** each month's doodle scene is defined in `themes/months.js` using shapes from
+  `themes/doodles.js`. After editing, run `calgen themes`. Any `themes/NN.svg` (`00` = cover) can also be
+  replaced by your own 420 × 594 mm drawing.
+- **Solver behaviour:** the `solver_weights` in `config.yaml`. Only their ratios matter, and the build
+  report shows how many points each rule contributed.
 
-## Photo priority
-```sh
-.venv/bin/calgen priority high IMG_1234.JPG IMG_2000.HEIC   # cool photos: strongly preferred
-.venv/bin/calgen priority low  IMG_0042.JPG                 # outdated: only used if needed
-.venv/bin/calgen priority normal IMG_0042.JPG               # back to normal
-```
+## Credits
+
+- Font: [Shantell Sans](https://github.com/arrowtype/shantell-sans), SIL Open Font License (`fonts/`).
+- Hand-drawn lines: [rough.js](https://roughjs.com), MIT (`src/calgen/vendor/`).
+- Face recognition: [insightface](https://github.com/deepinsight/insightface). PDF rendering:
+  [Playwright](https://playwright.dev). Solver: SciPy / HiGHS.
