@@ -108,6 +108,8 @@ calgen priority high IMG_1234.JPG   # strongly prefer a photo (also: low = fallb
 calgen dates                        # print all month grids + holidays + family days → output/dates_2027.txt
 calgen build                        # → output/calendar_2027_A2_print.pdf + _report.txt + _allocation.json
 calgen build --out v2               # → output/v2.pdf (keeps earlier versions)
+calgen build --from v2 --out v3     # same photos as v2; re-renders portraits, anniversaries, labels, backgrounds
+calgen build --from v3 --redo 11 --out v4   # new photos for November only; all other pages stay as in v3
 ```
 
 Every command except `themes` takes `--config path/to/config.yaml` (default: `./config.yaml`). Run them as
@@ -119,6 +121,7 @@ Every command except `themes` takes `--config path/to/config.yaml` (default: `./
 | `tag` | Open each photo listed in `needs_tagging.txt` and type person ids (`jonas, ona`), `-` for nobody, Enter to skip, `q` to quit. |
 | `priority {high,normal,low} FILES…` | Set a photo's priority in the manifest. `high` = cool photos, `low` = outdated, used only when needed. |
 | `build [--out NAME] [--seed N]` | Pick photos for the cover and 12 months and render the full PDF and report. Takes ~40 s for 300 photos. |
+| `build --from BUILD [--redo PAGES]` | Start from an earlier build: keep its photos and tilt seed and re-render everything else. `--redo 11` (or `3,11`, `cover`) picks new photos only for those pages, around the kept ones. |
 | `page --month N FILES…` | Render a single month page from photos you choose (quick layout test). |
 | `dates` | Print the month grids with holidays, birthdays and anniversaries, so you can check them before printing. |
 | `themes` | Re-render the month doodle backgrounds from `themes/months.js` into `themes/NN.svg`. |

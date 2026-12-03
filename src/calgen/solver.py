@@ -10,7 +10,9 @@ penalty so it's a last resort.
 """
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass, field
+from pathlib import Path
 
 import numpy as np
 from scipy.optimize import Bounds, LinearConstraint, milp
@@ -101,12 +103,53 @@ def rule_points(ph: Photo, page: int, known: set[str], w: dict) -> dict[str, flo
     return pts
 
 
-def solve(cfg: Config, manifest: dict, time_limit: float = 120.0) -> Allocation:
+def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
+    """Reuse the photo choice of an earlier build (`<name>_allocation.json`) instead of solving.
+    Photos whose file is gone are dropped; photos excluded since then are kept, with a warning."""
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    w = cfg.raw.get("solver_weights", {})
+    known = {p.id for p in cfg.people}
+    qset = {p.id for p in cfg.people if p.weight > 0}
+    weights = {p.id: p.weight for p in cfg.people}
+    W = sum(weights[u] for u in qset) or 1.0
+    pages: dict[int, list[str]] = {}
+    scores: dict[str, dict[str, float]] = {}
+    warnings: list[str] = []
+    total = 0
+    for p in PAGES:
+        pages[p] = []
+        for key in raw.get(str(p), []):
+            e = manifest.get(key)
+            if e is None:
+                warnings.append(f"{Path(key).name}: file no longer in the pool → dropped from page {p}")
+                continue
+            if e.get("exclude"):
+                warnings.append(f"{Path(key).name}: excluded since the earlier build, but kept (--from)")
+            ph = Photo(key, e["width"] / e["height"], e.get("taken_month"), list(e.get("people") or []),
+                       priority_of(e), bool(e.get("needs_review")))
+            pages[p].append(key)
+            scores[key] = rule_points(ph, p, known, w)
+            total += sum(1 for u in ph.people if u in qset)
+    fallbacks = [u for u in raw.get("cover_fallbacks", []) if u in known]
+    targets = {u: total * weights[u] / W for u in qset}
+    return Allocation(pages, fallbacks, scores, targets, warnings)
+
+
+def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
+          fixed: dict[int, list[str]] | None = None) -> Allocation:
+    """fixed: page -> photo keys that must stay exactly as given (from an earlier build); the other
+    pages are solved around them, so quotas and "each photo once" still hold for the whole calendar."""
     w = cfg.raw.get("solver_weights", {})
     cal = cfg.cal
     m_min, m_max = int(cal["photos_per_month"]["min"]), int(cal["photos_per_month"]["max"])
     c_min, c_max = int(cal["cover_photos"]["min"]), int(cal["cover_photos"]["max"])
     photos = load_photos(manifest)
+    fixed = fixed or {}
+    have = {ph.key for ph in photos}
+    for key in sorted({k for ks in fixed.values() for k in ks} - have):  # excluded since: still kept
+        e = manifest[key]
+        photos.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
+                            list(e.get("people") or []), priority_of(e), bool(e.get("needs_review"))))
     known = {p.id for p in cfg.people}
     weights = {p.id: p.weight for p in cfg.people}
     quota_people = [p.id for p in cfg.people if p.weight > 0]
@@ -186,13 +229,17 @@ def solve(cfg: Config, manifest: dict, time_limit: float = 120.0) -> Allocation:
     A = coo_matrix((vals, (ri, ci)), shape=(len(rows), nvar))
     integrality = np.ones(nvar)
     integrality[i_dev:i_dev + nU] = 0
-    ub = np.ones(nvar)
+    lb, ub = np.zeros(nvar), np.ones(nvar)
     ub[i_dev:i_dev + nU] = np.inf
+    for p, keys in fixed.items():  # pin kept pages: exactly their photos, nothing else
+        for i, ph in enumerate(photos):
+            lb[xi(i, p)] = ub[xi(i, p)] = 1.0 if ph.key in keys else 0.0
     res = milp(c, constraints=LinearConstraint(A.tocsr(), lo, hi), integrality=integrality,
-               bounds=Bounds(np.zeros(nvar), ub),
+               bounds=Bounds(lb, ub),
                options={"time_limit": time_limit, "mip_rel_gap": 0.005, "disp": False})
     if res.x is None:
-        raise RuntimeError(f"Solver found no allocation: {res.message}")
+        raise RuntimeError(f"Solver found no allocation: {res.message}" +
+                           (" (the kept pages may no longer fit the rules; try without --redo)" if fixed else ""))
 
     x = res.x
     pages: dict[int, list[str]] = {p: [] for p in PAGES}

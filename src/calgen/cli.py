@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import shutil
 import sys
 from pathlib import Path
@@ -60,10 +61,44 @@ def cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
+def _allocation_file(root: Path, name: str) -> Path | None:
+    """`--from` accepts a bare build name (v4), a PDF path, or the _allocation.json itself."""
+    p = Path(name)
+    stem = p.stem.removesuffix("_allocation")
+    for c in (p if p.suffix == ".json" else None, p.with_name(f"{stem}_allocation.json"),
+              root / "output" / f"{stem}_allocation.json"):
+        if c is not None and c.is_file():
+            return c.resolve()
+    return None
+
+
 def cmd_build(args: argparse.Namespace) -> int:
     from .build import build, report_path
 
     cfg = load_config(args.config)
+    redo = None
+    if args.redo:
+        if not args.from_build:
+            print("error: --redo needs --from (the build whose other pages to keep)", file=sys.stderr)
+            return 2
+        try:
+            redo = sorted({0 if t.strip().lower() == "cover" else int(t) for t in args.redo.split(",")})
+        except ValueError:
+            redo = [-1]
+        if not all(0 <= p <= 12 for p in redo):
+            print("error: --redo takes months 1–12 and/or 'cover', comma-separated (e.g. 11 or 3,11)",
+                  file=sys.stderr)
+            return 2
+    reuse = None
+    if args.from_build:
+        reuse = _allocation_file(cfg.root, args.from_build)
+        if reuse is None:
+            print(f"error: no allocation file for {args.from_build!r} "
+                  f"(expected output/{Path(args.from_build).stem}_allocation.json)", file=sys.stderr)
+            return 1
+        prev_seed = json.loads(reuse.read_text(encoding="utf-8")).get("seed")
+        if args.seed is None and prev_seed is not None:
+            cfg.raw["calendar"]["seed"] = prev_seed
     if args.seed is not None:
         cfg.raw["calendar"]["seed"] = args.seed
     if args.out:
@@ -76,12 +111,15 @@ def cmd_build(args: argparse.Namespace) -> int:
     else:
         out = cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
     try:
-        pdf, warnings = build(cfg, out)
+        pdf, warnings = build(cfg, out, reuse, redo)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 1
     print(f"wrote {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
     print(f"report: {report_path(pdf)}")
+    if reuse:
+        kept = "all pages" if not redo else "all pages except " + ", ".join("cover" if p == 0 else str(p) for p in redo)
+        print(f"photos reused from {reuse.name} for {kept} (seed {cfg.seed})")
     if warnings:
         print(f"\n{len(warnings)} warning(s):")
         for w in warnings:
@@ -187,6 +225,11 @@ def main(argv: list[str] | None = None) -> int:
     bd.add_argument("--out", help="output PDF name or path; a bare name like 'v2' → output/v2.pdf "
                                   "(default: output/calendar_<year>_A2_print.pdf)")
     bd.add_argument("--seed", type=int, help="override the tilt seed")
+    bd.add_argument("--from", dest="from_build", metavar="BUILD",
+                    help="reuse the photo choice (and seed) of an earlier build, e.g. 'v4'; "
+                         "portraits, anniversaries, labels and backgrounds are re-rendered")
+    bd.add_argument("--redo", metavar="PAGES",
+                    help="with --from: pick new photos only for these pages, e.g. '11', '3,11' or 'cover'")
     bd.set_defaults(func=cmd_build)
 
     dt = sub.add_parser("dates", help="print all month grids + holidays + family days to check them")
