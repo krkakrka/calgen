@@ -234,7 +234,8 @@ def _background(name: str) -> str:
 
 
 def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: Path) -> RenderResult:
-    """Title sticker in a band at the top, photo grid centred in the space below it.
+    """Title sticker in a band across the vertical middle; the photos are split into a grid above
+    and a grid below it (both hugging the title), so the title never covers a photo.
     People who are in no cover photo get their portrait added as a normal photo card."""
     g = Geometry.from_config(cfg)
     res = RenderResult("")
@@ -246,21 +247,36 @@ def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: P
             cards.append(p.portrait)
         elif p:
             res.warnings.append(f"{p.name}: no portrait to show on the cover either")
-    cells = cells_needed([w / h for w, h in (oriented_size(c) for c in cards)])
-    rows = max(4, -(-cells // 4))  # 4 rows fill the A2 page; more only if needed
-    # Title sticker in its own band at the top, so it never covers a photo.
+    ars = [w / h for w, h in (oriented_size(c) for c in cards)]
+    rows = max(4, -(-cells_needed(ars) // 4))  # 4 rows fill the A2 page; more only if needed
+    top_rows = rows // 2
+    # Split point: the top part must fit its rows; otherwise keep the two parts as even as possible.
+    spans = [cells_needed([a]) for a in ars]
+    k = min(range(len(cards) + 1),
+            key=lambda i: (sum(spans[:i]) > top_rows * 4 or sum(spans[i:]) > (rows - top_rows) * 4,
+                           abs(sum(spans[:i]) - sum(spans[i:]))))
+
     title = str(cfg.cal.get("title", f"{cfg.year}"))
     title_mm = min(34.0, (g.usable_w * 0.8) / (0.6 * max(len(title), 1)))
     text_w = min(g.usable_w * 0.8, 0.6 * len(title) * title_mm + 24)  # + sticker padding
-    band = title_mm * 1.05 + 10 + text_w * math.sin(math.radians(TITLE_TILT_DEG)) + COLLAGE_GAP_MM
+    title_h = title_mm * 1.05 + 10 + text_w * math.sin(math.radians(TITLE_TILT_DEG))
+    half = (g.usable_h - title_h - 2 * COLLAGE_GAP_MM) / 2
     parts = [_background("00")]
-    if cards:
-        col = _collage(cfg, cards, g.margin, g.margin, g.usable_w, g.usable_h - band, cfg.seed * 100,
-                       "cover", work, max_rows=rows, center=True)
+    if cards[:k]:  # top part: anchored just above the title
+        col = _collage(cfg, cards[:k], g.margin, g.margin + half + title_h + 2 * COLLAGE_GAP_MM,
+                       g.usable_w, half, cfg.seed * 100, "cover", work, max_rows=rows)
         res.warnings += col.warnings
         parts.append(col.html)
-    parts.append(f'<div class="ctitle-wrap" style="top:{_mm(g.top)};height:{_mm(band - COLLAGE_GAP_MM)};'
-                 f'left:{_mm(g.margin)};right:{_mm(g.margin)}">'
+    if cards[k:]:  # bottom part: anchored just below the title (measure first, then place)
+        args = (cfg, cards[k:], g.margin)
+        col = _collage(*args, g.margin, g.usable_w, half, cfg.seed * 100 + 50, "cover_b", work, max_rows=rows)
+        if col.height < half - 0.5:
+            col = _collage(*args, g.margin + half - col.height, g.usable_w, half, cfg.seed * 100 + 50,
+                           "cover_b", work, max_rows=rows)
+        res.warnings += col.warnings
+        parts.append(col.html)
+    parts.append(f'<div class="ctitle-wrap" style="top:{_mm(g.top + half + COLLAGE_GAP_MM)};'
+                 f'height:{_mm(title_h)};left:{_mm(g.margin)};right:{_mm(g.margin)}">'
                  f'<div class="ctitle" data-sketch="tag" data-fill="#ffffff" '
                  f'style="font-size:{_mm(title_mm)};transform:rotate(-{TITLE_TILT_DEG}deg)">'
                  f'{html.escape(title)}</div></div>')
