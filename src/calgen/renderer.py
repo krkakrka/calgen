@@ -5,6 +5,7 @@ Everything is positioned in millimetres on a fixed A2 page.
 from __future__ import annotations
 
 import html
+import math
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -233,7 +234,7 @@ def _background(name: str) -> str:
 
 
 def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: Path) -> RenderResult:
-    """Photo grid over the whole page, title sticker in the very centre (on top of the photos).
+    """Title sticker in a band at the top, photo grid centred in the space below it.
     People who are in no cover photo get their portrait added as a normal photo card."""
     g = Geometry.from_config(cfg)
     res = RenderResult("")
@@ -247,19 +248,27 @@ def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: P
             res.warnings.append(f"{p.name}: no portrait to show on the cover either")
     cells = cells_needed([w / h for w, h in (oriented_size(c) for c in cards)])
     rows = max(4, -(-cells // 4))  # 4 rows fill the A2 page; more only if needed
+    # Title sticker in its own band at the top, so it never covers a photo.
+    title = str(cfg.cal.get("title", f"{cfg.year}"))
+    title_mm = min(34.0, (g.usable_w * 0.8) / (0.6 * max(len(title), 1)))
+    text_w = min(g.usable_w * 0.8, 0.6 * len(title) * title_mm + 24)  # + sticker padding
+    band = title_mm * 1.05 + 10 + text_w * math.sin(math.radians(TITLE_TILT_DEG)) + COLLAGE_GAP_MM
     parts = [_background("00")]
     if cards:
-        col = _collage(cfg, cards, g.margin, g.margin, g.usable_w, g.usable_h, cfg.seed * 100,
+        col = _collage(cfg, cards, g.margin, g.margin, g.usable_w, g.usable_h - band, cfg.seed * 100,
                        "cover", work, max_rows=rows, center=True)
         res.warnings += col.warnings
         parts.append(col.html)
-    title = str(cfg.cal.get("title", f"{cfg.year}"))
-    title_mm = min(34.0, (g.usable_w * 0.8) / (0.6 * max(len(title), 1)))
-    parts.append(f'<div class="ctitle-wrap"><div class="ctitle" data-sketch="tag" data-fill="#ffffff" '
-                 f'style="font-size:{_mm(title_mm)}">{html.escape(title)}</div></div>')
+    parts.append(f'<div class="ctitle-wrap" style="top:{_mm(g.top)};height:{_mm(band - COLLAGE_GAP_MM)};'
+                 f'left:{_mm(g.margin)};right:{_mm(g.margin)}">'
+                 f'<div class="ctitle" data-sketch="tag" data-fill="#ffffff" '
+                 f'style="font-size:{_mm(title_mm)};transform:rotate(-{TITLE_TILT_DEG}deg)">'
+                 f'{html.escape(title)}</div></div>')
     res.html = f'<section class="page">{"".join(parts)}</section>'
     return res
 
+
+TITLE_TILT_DEG = 3
 
 CSS = """
 /* Static (non-variable) fonts: Chromium turns variable fonts into Type3 outlines in PDFs. */
@@ -310,10 +319,10 @@ html, body { background: #fff; color: var(--ink); font-family: "Body", sans-seri
 .ring.placeholder { background: #eee; display: flex; align-items: center; justify-content: center;
                     font-family: "Display"; font-size: 14mm; color: var(--muted); }
 .pill { font-weight: 800; font-size: 5.2mm; padding: 0.8mm 4mm; text-align: center; max-width: 100%; }
-.ctitle-wrap { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center;
+.ctitle-wrap { position: absolute; z-index: 3; display: flex; align-items: center;
                justify-content: center; pointer-events: none; }
-.ctitle { font-family: "Display"; line-height: 1.05; text-align: center; padding: 6mm 12mm 4mm;
-          transform: rotate(-3deg); max-width: 80%; }
+.ctitle { font-family: "Display"; line-height: 1.05; text-align: center; padding: 6mm 12mm 4mm; white-space: nowrap;
+          max-width: 80%; }
 """
 
 
