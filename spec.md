@@ -44,7 +44,7 @@ calendar-gen/
 │   │   │   └── *.jpg        # any extra face references (e.g. different ages); all images are references
 │   │   └── ona/
 │   │       └── portrait.jpg
-│   ├── anniversaries/       # one folder per anniversary id holding one photo (any file name)
+│   ├── anniversaries/       # one folder per anniversary id holding its photo (portrait.* preferred, else first by name)
 │   └── pool/                # family photos for the collages (JPG/PNG/HEIC)
 └── output/
     ├── calendar_2027_A2_print.pdf
@@ -95,7 +95,7 @@ people:
     weight: 1.5
 
 anniversaries:                    # optional; work like birthdays
-  - id: "wedding"                 # photo: the image in photos/anniversaries/wedding/ (any name)
+  - id: "wedding"                 # photo: portrait.* in photos/anniversaries/wedding/, else first image by name
     date: "06-18"                 # MM-DD
     label: "Vestuvių metinės"     # optional; default = people's names joined with " ir "
     people: ["jonas", "ona"]      # optional: who is in the photo
@@ -235,7 +235,7 @@ Top to bottom: calendar section, then the photo grid.
   * **Right 22% — family days sidebar** (no title): for each birthday and anniversary this month, by date: circular
     portrait (34 mm) from `photos/people/<id>/portrait.jpg`
     (a square-ish, face-centred photo; the circle is cut from its centre). Anniversaries use
-    the photo in `photos/anniversaries/<id>/` (any file name; first by name if several). A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
+    the photo in `photos/anniversaries/<id>/` (`portrait.*` if present, else the first image by name). A missing photo shows a letter placeholder + warning. + pill `"14 · Jonas"`.
   * **No birthdays or anniversaries this month**: the grid takes 100% width.
 * **Photo grid (bottom, ≤ 49%)**: see 5.3; sits on the bottom margin.
 

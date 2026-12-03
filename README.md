@@ -65,7 +65,7 @@ The first `scan` downloads the insightface face model (~280 MB) to `~/.insightfa
 config.yaml                      # your family: names, birthdays, anniversaries (gitignored)
 photos/
 ├── people/<id>/                 # 1+ reference photos per person; portrait.* is used in the sidebar
-├── anniversaries/<id>/          # one photo per anniversary (any file name)
+├── anniversaries/<id>/          # photo per anniversary: portrait.* if present, else the first image by name
 └── pool/                        # all candidate photos: JPG, PNG, HEIC (iPhone), EXIF rotation is handled
 ```
 

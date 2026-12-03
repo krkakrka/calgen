@@ -33,7 +33,7 @@ people:
     birthday: "05-02"
     weight: 0.0
 
-# Anniversaries work like birthdays: one photo (any name) in photos/anniversaries/<id>/,
+# Anniversaries work like birthdays: photo = portrait.* in photos/anniversaries/<id>/, else the first image by name;
 # shown in the sidebar + a pill in the date cell. `label` defaults to the people's names.
 anniversaries:
   - id: "jonas-ona-vestuves"

@@ -117,6 +117,6 @@ def load_config(path: str | Path) -> Config:
         if unknown:
             raise ValueError(f"anniversary {a['id']!r}: unknown people {unknown}")
         label = a.get("label") or " ir ".join(names[i] for i in ids) or a["id"]
-        photo = pick_image(root / "photos" / "anniversaries" / a["id"])
+        photo = pick_image(root / "photos" / "anniversaries" / a["id"], prefer="portrait")
         anniversaries.append(FamilyDay("anniversary", a["id"], mm, dd, label, photo, ids))
     return Config(root=root, raw=raw, people=people, anniversaries=anniversaries)
