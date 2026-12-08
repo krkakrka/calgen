@@ -6,6 +6,9 @@ from pathlib import Path
 
 import yaml
 
+from .paths import images_in as images_in  # re-exported: part of the config API
+from .paths import pick_image
+
 
 @dataclass
 class Person:
@@ -53,29 +56,6 @@ class Config:
                 for p in self.people if p.month == month]
         days += [a for a in self.anniversaries if a.month == month]
         return sorted(days, key=lambda d: d.day)
-
-
-IMAGE_EXTS = (".jpg", ".jpeg", ".png", ".heic")
-
-
-def images_in(folder: Path) -> list[Path]:
-    """Image files directly in `folder`, sorted by name (empty if the folder doesn't exist)."""
-    if not folder.is_dir():
-        return []
-    return sorted((f for f in folder.iterdir()
-                   if f.is_file() and not f.name.startswith(".") and f.suffix.lower() in IMAGE_EXTS),
-                  key=lambda f: f.name.lower())
-
-
-def pick_image(folder: Path, prefer: str | None = None) -> Path:
-    """The folder's photo: a file named `prefer` (any image extension) if present, else the
-    first image by name. If the folder has no image, returns a placeholder path that doesn't exist."""
-    files = images_in(folder)
-    if prefer:
-        for f in files:
-            if f.stem.lower() == prefer:
-                return f
-    return files[0] if files else folder / "(no photo)"
 
 
 def _mmdd(value) -> tuple[int, int]:

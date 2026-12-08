@@ -20,8 +20,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .config import IMAGE_EXTS, Config, images_in
+from .config import Config
 from .images import load_srgb, oriented_size
+from .paths import IMAGE_EXTS, images_in
 
 DETECT_MAX_SIDE = 1600      # photos are downscaled to this before face detection
 PHASH_MAX_DIST = 4          # perceptual-hash distance that still counts as "same picture"

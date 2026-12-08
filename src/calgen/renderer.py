@@ -14,12 +14,7 @@ from .config import Config
 from .holidays_lt import holidays
 from .images import oriented_size, prepare_photo, prepare_portrait
 from .layout import build_grid, cells_needed
-
-ROOT_DIR = Path(__file__).resolve().parents[2]
-FONTS_DIR = ROOT_DIR / "fonts"
-THEMES_DIR = ROOT_DIR / "themes"
-STATIC_DIR = Path(__file__).resolve().parent / "static"
-VENDOR_DIR = Path(__file__).resolve().parent / "vendor"
+from .paths import FONTS_DIR, STATIC_DIR, THEMES_DIR, VENDOR_DIR
 
 CARD_BORDER_MM = 3.0
 COLLAGE_GAP_MM = 6.0
