@@ -20,7 +20,7 @@ from scipy.sparse import coo_matrix
 
 from .config import Config
 from .layout import span_for
-from .manifest import Manifest, is_excluded
+from .manifest import Entry, Manifest, aspect_ratio, is_excluded, people_of
 from .priority import priority_of as priority_of  # re-exported: part of the solver API
 
 COVER = 0
@@ -53,15 +53,14 @@ class Allocation:
     warnings: list[str] = field(default_factory=list)
 
 
+def _photo(key: str, e: Entry) -> Photo:
+    return Photo(key, aspect_ratio(e), e.get("taken_month"), people_of(e), priority_of(e),
+                 bool(e.get("needs_review")))
+
+
 def load_photos(manifest: Manifest) -> list[Photo]:
-    out = []
-    for key, e in manifest.items():
-        if is_excluded(e):
-            continue
-        out.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
-                         list(e.get("people") or []), priority_of(e),
-                         bool(e.get("needs_review"))))
-    return out
+    """The usable (not excluded) photos."""
+    return [_photo(key, e) for key, e in manifest.items() if not is_excluded(e)]
 
 
 def _month_score(ph: Photo, page: int, w: dict) -> float:
@@ -118,8 +117,7 @@ def load_allocation(cfg: Config, manifest: Manifest, path: Path) -> Allocation:
                 continue
             if is_excluded(e):
                 warnings.append(f"{Path(key).name}: excluded since the earlier build, but kept (--from)")
-            ph = Photo(key, e["width"] / e["height"], e.get("taken_month"), list(e.get("people") or []),
-                       priority_of(e), bool(e.get("needs_review")))
+            ph = _photo(key, e)
             pages[p].append(key)
             scores[key] = rule_points(ph, p, known, w)
             total += sum(1 for u in ph.people if u in qset)
@@ -140,9 +138,7 @@ def solve(cfg: Config, manifest: Manifest, time_limit: float = 120.0,
     fixed = fixed or {}
     have = {ph.key for ph in photos}
     for key in sorted({k for ks in fixed.values() for k in ks} - have):  # excluded since: still kept
-        e = manifest[key]
-        photos.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
-                            list(e.get("people") or []), priority_of(e), bool(e.get("needs_review"))))
+        photos.append(_photo(key, manifest[key]))
     known = {p.id for p in cfg.people}
     weights = {p.id: p.weight for p in cfg.people}
     quota_people = [p.id for p in cfg.people if p.weight > 0]
