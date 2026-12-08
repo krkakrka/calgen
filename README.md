@@ -11,7 +11,7 @@ months) with a hand-drawn look.
 - **Hand-drawn style:** Shantell Sans font, rough.js outlines, tilted photo "cards" and a doodle
   background for each month.
 - **Print-ready PDF** at 300 dpi, A2 (420 × 594 mm), with a clear zone at the top for binding screws.
-  It is RGB by default and can be converted to CMYK.
+  The PDF is sRGB. CMYK output is designed in the spec but not implemented yet.
 
 <p align="center">
   <img src="docs/demo-march.jpg" width="32%" alt="March page">
@@ -24,7 +24,25 @@ The calendar text is in Lithuanian (month and weekday names, weeks starting on M
 holidays for 2027). The holidays are a data file, and the language strings live in
 `src/calgen/calendar_lt.py`.
 
-The full design is in [`spec.md`](spec.md), and ideas for later are in [`improvements.md`](improvements.md).
+The full design is in [`spec.md`](spec.md). Ideas for later and known issues are in
+[`improvements.md`](improvements.md).
+
+## Quick start (demo, no personal photos)
+
+```sh
+git clone <this repo> calgen && cd calgen
+python3 -m venv .venv
+.venv/bin/pip install -e .
+.venv/bin/playwright install chromium
+.venv/bin/python scripts/make_demo.py demo
+.venv/bin/calgen build --config demo/config.yaml
+```
+
+`make_demo.py` writes a project with an invented family, generated placeholder images (gradients and
+blobs, no faces) and a `manifest.json` that already lists who is in each photo and when it was taken,
+so `scan` and the face model are not needed. It prints the exact build command. The build writes a
+13-page PDF, its report and its allocation file to `demo/output/`; it took about 7 s on an arm64 Mac.
+`demo/` is gitignored, and the script refuses a folder that already has a `config.yaml`.
 
 ## How it works
 
@@ -42,22 +60,67 @@ photos/pool/ ──scan──▶ manifest.json ──(tag / priority / hand edit
 3. **`build`** solves the photo allocation, renders every page as HTML and prints it to PDF with headless
    Chromium. It also writes a report explaining the points each page earned and any warnings.
 
+## Architecture
+
+```
+ config.yaml ──▶ config.py ──▶ Config (used by every command except themes)
+
+ photos/pool/ ──▶ scanner.py ──▶ manifest.json ◀── tagger.py (tag), priority.py (priority), hand edits
+                  (images.py,        │            (all reads and writes go through manifest.py)
+                   insightface)      ▼
+                                 build.py ──▶ solver.py (MILP) ──▶ photos per page
+                                     │ ◀─────────────────────────────┘   (or --from: a saved allocation)
+                                     ▼
+ layout.py, images.py, ───────▶ renderer.py ──▶ HTML ──▶ Chromium + sketch.js/rough.js ──▶ <name>.pdf
+ calendar_lt.py, holidays_lt.py,     ▲
+ themes/NN.svg ──────────────────────┘
+                                 build.py ──▶ <name>_allocation.json, and report.py ──▶ <name>_report.txt
+
+ page:   cli.py ──▶ renderer.month_page_pdf (one month from hand-picked photos, no solver)
+ dates:  dates.py ──▶ output/dates_<year>.txt          themes: themes.py ──▶ themes/NN.svg
+```
+
+| Module | Role |
+|---|---|
+| `cli.py` | `calgen` entry point; parses arguments and calls the module that does the work. |
+| `config.py` | Loads `config.yaml` into `Config` (people, anniversaries, calendar settings). |
+| `paths.py` | Locations of `data/`, `fonts/`, `themes/` and the bundled scripts; picks `portrait.*` from a folder. |
+| `manifest.py` | Reads and writes `manifest.json` (atomic, sorted) and reads fields from its entries. |
+| `scanner.py` | `scan`: dates (EXIF, Takeout sidecar, file name), sizes, face matching, duplicate detection. |
+| `tagger.py` | `tag`: asks who is in each flagged photo and saves the answer. |
+| `priority.py` | `priority`: high / normal / low per photo, matched by file name or path. |
+| `solver.py` | One MILP (SciPy / HiGHS) that assigns photos to the 13 pages; points per rule; loads a saved allocation. |
+| `build.py` | `build`: output names, `--from` / `--redo`, solve or reuse, render, write PDF and allocation file. |
+| `report.py` | The text report next to each PDF: appearances vs target, month match, points per photo. |
+| `layout.py` | Packs photos into the collage grid (4 columns, horizontal = 2 cells), sizes and seeded tilts. |
+| `renderer.py` | HTML/CSS for the cover and month pages, and the PDF export through headless Chromium. |
+| `images.py` | EXIF rotation, sRGB conversion, resizing to print size, JPEG output. |
+| `calendar_lt.py` | Lithuanian month and weekday names; Monday-first weeks. |
+| `holidays_lt.py` | Reads `data/holidays_<year>.yaml`. |
+| `dates.py` | `dates`: text listing of all month grids with holidays and family days. |
+| `themes.py` | `themes`: renders `themes/months.js` into the `themes/NN.svg` backgrounds. |
+
+`static/sketch.js` draws the hand-drawn outlines and arrows with rough.js after the browser has laid
+out the page.
+
 ## Requirements
 
 - Python ≥ 3.11
 - Chromium, installed through Playwright (used to render the PDF)
-- Optional: Ghostscript and your print shop's ICC profile, only for CMYK output
+- macOS for `calgen tag`, which opens each photo with the `open` command
 
 ## Setup
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -e ".[scan]"
+.venv/bin/pip install -e ".[scan]"      # the scan extra adds insightface, onnxruntime, imagehash
 .venv/bin/playwright install chromium
 cp config.example.yaml config.yaml
 ```
 
-The first `scan` downloads the insightface face model (~280 MB) to `~/.insightface/`.
+The first `scan` downloads the insightface face model (`buffalo_l`, a ~290 MB zip) to
+`~/.insightface/`. Install with `-e` from a checkout: the code finds `data/`, `fonts/` and `themes/`
+next to `src/`.
 
 ## Prepare your data
 
@@ -80,7 +143,7 @@ calendar:
   title: "Our family 2027"           # shown on the cover
   photos_per_month: {min: 4, max: 8}
   max_tilt_deg: 5                    # random card tilt, ± degrees
-  color_mode: rgb                    # rgb | cmyk (needs cmyk_icc_profile)
+  color_mode: rgb                    # only rgb is implemented; cmyk is planned (see spec.md §5.5)
   seed: 42                           # same seed → same layout
 
 people:
@@ -97,7 +160,8 @@ anniversaries:
 ```
 
 [`config.example.yaml`](config.example.yaml) lists every option, including face-matching thresholds and
-solver weights.
+solver weights. Dates are not checked when the config loads (see Known issues in `improvements.md`), so
+run `calgen dates` to see them on the grid.
 
 ## Usage
 
@@ -118,11 +182,11 @@ Every command except `themes` takes `--config path/to/config.yaml` (default: `./
 | Command | What it does |
 |---|---|
 | `scan [--force]` | Index `photos/pool/`: dates, faces, duplicates. Incremental; `--force` rebuilds from scratch and discards hand edits. |
-| `tag` | Open each photo listed in `needs_tagging.txt` and type person ids (`jonas, ona`), `-` for nobody, Enter to skip, `q` to quit. |
+| `tag` | Open each photo listed in `needs_tagging.txt` (macOS `open`) and type person ids (`jonas, ona`), `-` for nobody, Enter to skip, `q` to quit. |
 | `priority {high,normal,low} FILES…` | Set a photo's priority in the manifest. `high` = cool photos, `low` = outdated, used only when needed. |
-| `build [--out NAME] [--seed N]` | Pick photos for the cover and 12 months and render the full PDF and report. Takes ~40 s for 300 photos. |
+| `build [--out NAME] [--seed N]` | Pick photos for the cover and 12 months and render the full PDF and report. Needs at least 12 × `photos_per_month.min` + `cover_photos.min` usable photos (56 with the defaults). |
 | `build --from BUILD [--redo PAGES]` | Start from an earlier build: keep its photos and tilt seed and re-render everything else. `--redo 11` (or `3,11`, `cover`) picks new photos only for those pages, around the kept ones. |
-| `page --month N FILES…` | Render a single month page from photos you choose (quick layout test). |
+| `page --month N [--out FILE] FILES…` | Render a single month page from photos you choose (quick layout test). Default output `output/page_MM.pdf`. |
 | `dates` | Print the month grids with holidays, birthdays and anniversaries, so you can check them before printing. |
 | `themes` | Re-render the month doodle backgrounds from `themes/months.js` into `themes/NN.svg`. |
 
@@ -174,9 +238,31 @@ per-photo and month bonuses make the solver fill pages with more photos, some of
 Details, the full tables and the limits (synthetic data; face matching is not evaluated) are in
 [`evals/README.md`](evals/README.md) and [`evals/results/`](evals/results/).
 
+## Development
+
+```sh
+.venv/bin/pip install -e ".[scan,dev]"
+pytest                          # fast tests (Chromium tests are deselected)
+pytest -m slow                  # Chromium end-to-end tests
+ruff check .                    # lint
+mypy src                        # types
+python evals/solver_eval.py     # solver vs greedy and random baselines, ~1.5 min
+python evals/layout_eval.py     # layout geometry and golden pages, a few seconds
+```
+
+Tests and evals use invented people and generated images only. [`AGENTS.md`](AGENTS.md) has the
+module map, the rules for coding agents and the agent workflow (test-writer, implementer, held-out
+tests, reviewer, human merge). Results of each step are in [`docs/agent-log.md`](docs/agent-log.md).
+
 ## Credits
 
 - Font: [Shantell Sans](https://github.com/arrowtype/shantell-sans), SIL Open Font License (`fonts/`).
 - Hand-drawn lines: [rough.js](https://roughjs.com), MIT (`src/calgen/vendor/`).
 - Face recognition: [insightface](https://github.com/deepinsight/insightface). PDF rendering:
   [Playwright](https://playwright.dev). Solver: SciPy / HiGHS.
+
+## License
+
+MIT, see [`LICENSE`](LICENSE). The bundled font is under the SIL Open Font License
+([`fonts/OFL-ShantellSans.txt`](fonts/OFL-ShantellSans.txt)) and rough.js under MIT
+([`src/calgen/vendor/LICENSE-roughjs.txt`](src/calgen/vendor/LICENSE-roughjs.txt)).
