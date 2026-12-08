@@ -20,7 +20,7 @@ from scipy.sparse import coo_matrix
 
 from .config import Config
 from .layout import span_for
-from .manifest import Entry, Manifest, aspect_ratio, is_excluded, people_of
+from .manifest import Entry, Manifest, is_excluded, people_of, width_to_height
 from .priority import priority_of as priority_of  # re-exported: part of the solver API
 
 COVER = 0
@@ -54,7 +54,7 @@ class Allocation:
 
 
 def _photo(key: str, e: Entry) -> Photo:
-    return Photo(key, aspect_ratio(e), e.get("taken_month"), people_of(e), priority_of(e),
+    return Photo(key, width_to_height(e), e.get("taken_month"), people_of(e), priority_of(e),
                  bool(e.get("needs_review")))
 
 

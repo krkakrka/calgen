@@ -64,5 +64,6 @@ def people_of(e: Entry) -> list[str]:
     return list(e.get("people") or [])
 
 
-def aspect_ratio(e: Entry) -> float:
+def width_to_height(e: Entry) -> float:
+    """Computed from width/height (not the rounded "aspect_ratio" field, which older entries lack)."""
     return e["width"] / e["height"]
