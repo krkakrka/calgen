@@ -1,7 +1,9 @@
 """Command line entry point: `calgen page | scan | build | dates | tag | themes | priority`.
 
-Only argument checks, printing and exit codes live here (2 = usage error, 1 = build failure);
-each command's work is in the module it imports.
+Only argument checks, printing and exit codes live here; each command's work is in the module it
+imports. Exit codes: 2 = usage error (bad arguments, `page` photos missing or too many, `--redo`
+without `--from` or malformed); 1 = the command could not do its job (`build` failed, the `--from`
+build has no allocation file, `priority` names photos not in the manifest).
 """
 from __future__ import annotations
 
