@@ -47,7 +47,7 @@ so `scan` and the face model are not needed. It prints the exact build command. 
 ## How it works
 
 ```
-photos/pool/ ──scan──▶ manifest.json ──(tag / priority / hand edits)──▶ build ──▶ output/calendar.pdf
+photos/pool/ ──scan──▶ manifest.json ──(tag / priority / hand edits)──▶ build ──▶ output/<name>.pdf
                  ▲                                                        ▲
    photos/people/<id>/ (face references)                     config.yaml, data/holidays_2027.yaml, themes/
 ```
