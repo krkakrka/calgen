@@ -10,6 +10,11 @@ needs_tagging.txt
 *.swp
 *.json.tmp
 
+# Generated: agent worktrees, failed golden compares, the demo project (scripts/make_demo.py demo)
+.claude/worktrees/
+evals/results/layout_failures/
+/demo/
+
 # Personal data: kept locally, never committed (see config.example.yaml)
 config.yaml
 todos.md
