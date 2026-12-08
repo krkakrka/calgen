@@ -1,19 +1,19 @@
 [project]
 name = "calgen"
 version = "0.1.0"
-description = "A2 family wall calendar generator (2027)"
+description = "A2 family wall calendar generator"
 requires-python = ">=3.11"
 dependencies = [
   "pillow>=10",
   "pillow-heif>=0.16",
   "pyyaml>=6",
   "playwright>=1.40",
+  "numpy",
+  "scipy",          # photo allocation (MILP) in `build`
 ]
 
 [project.optional-dependencies]
-# needed from milestone 2 (scan) and 3 (solver)
-scan = ["numpy", "insightface", "onnxruntime", "imagehash"]
-solve = ["numpy", "scipy"]
+scan = ["insightface", "onnxruntime", "imagehash"]  # face recognition + duplicate hashes for `scan`
 dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
 
 [project.scripts]

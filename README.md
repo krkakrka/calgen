@@ -52,7 +52,7 @@ photos/pool/ ──scan──▶ manifest.json ──(tag / priority / hand edit
 
 ```sh
 python3 -m venv .venv
-.venv/bin/pip install -e ".[scan,solve]"
+.venv/bin/pip install -e ".[scan]"
 .venv/bin/playwright install chromium
 cp config.example.yaml config.yaml
 ```
