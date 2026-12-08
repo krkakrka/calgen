@@ -1,4 +1,5 @@
-"""Collage grid: 4 columns × up to 2 rows (8 cells) on month pages, 3 rows (12 cells) on the cover.
+"""Collage grid: 4 columns × up to 2 rows (8 cells) on month pages; on the cover 4 rows (16 cells),
+more only if fallback portraits need room (split above and below the title).
 
 A horizontal photo takes 2 cells of a row, a vertical (or square) photo takes 1 cell.
 Each photo is shown whole (no crop), as large as fits its slot, centred in it.
