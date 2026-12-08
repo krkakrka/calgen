@@ -118,7 +118,8 @@ def cmd_build(args: argparse.Namespace) -> int:
     print(f"wrote {pdf} ({pdf.stat().st_size / 1e6:.1f} MB)")
     print(f"report: {report_path(pdf)}")
     if reuse:
-        kept = "all pages" if not redo else "all pages except " + ", ".join("cover" if p == 0 else str(p) for p in redo)
+        kept = "all pages" if not redo else "all pages except " + ", ".join(
+            "cover" if p == 0 else str(p) for p in redo)
         print(f"photos reused from {reuse.name} for {kept} (seed {cfg.seed})")
     if warnings:
         print(f"\n{len(warnings)} warning(s):")

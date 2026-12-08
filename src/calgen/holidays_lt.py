@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from datetime import date
-from functools import lru_cache
+from functools import cache
 from pathlib import Path
 
 import yaml
@@ -10,7 +10,7 @@ import yaml
 DATA_DIR = Path(__file__).resolve().parents[2] / "data"
 
 
-@lru_cache(maxsize=None)
+@cache
 def holidays(year: int) -> dict[date, str]:
     path = DATA_DIR / f"holidays_{year}.yaml"
     if not path.exists():

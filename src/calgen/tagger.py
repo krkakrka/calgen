@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import json
 import subprocess
-from pathlib import Path
 
 from .config import Config
 from .scanner import _save
@@ -85,7 +84,7 @@ def tag(cfg: Config) -> int:
         entry["review_reasons"] = []
         _save(manifest, manifest_path)
         done_lines.add(idx)
-        tagging_path.write_text("".join(l for i, l in enumerate(lines) if i not in done_lines),
+        tagging_path.write_text("".join(line for i, line in enumerate(lines) if i not in done_lines),
                                 encoding="utf-8")
         tagged += 1
         print(f"  saved: {answer or '(nobody)'}\n")
