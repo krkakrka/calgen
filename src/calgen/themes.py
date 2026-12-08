@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import json
 
-from .renderer import ROOT_DIR, THEMES_DIR, VENDOR_DIR
+from .paths import ROOT_DIR, THEMES_DIR, VENDOR_DIR
 
 
 def make_themes() -> list[str]:

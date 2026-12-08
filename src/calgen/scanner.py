@@ -20,8 +20,10 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from .config import IMAGE_EXTS, Config, images_in
+from .config import Config
 from .images import load_srgb, oriented_size
+from .manifest import Manifest, is_excluded, load_manifest, save_manifest
+from .paths import IMAGE_EXTS, images_in
 
 DETECT_MAX_SIDE = 1600      # photos are downscaled to this before face detection
 PHASH_MAX_DIST = 4          # perceptual-hash distance that still counts as "same picture"
@@ -172,14 +174,14 @@ def _rel(cfg: Config, p: Path) -> str:
     return p.resolve().relative_to(cfg.root).as_posix()
 
 
-def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
+def scan(cfg: Config, manifest_path: Path, force: bool = False) -> Manifest:
     pool = cfg.root / "photos" / "pool"
     files = sorted(f for f in pool.rglob("*") if f.is_file() and f.suffix.lower() in IMAGE_EXTS)
-    old = {}
+    old: Manifest = {}
     if manifest_path.exists() and not force:
-        old = json.loads(manifest_path.read_text(encoding="utf-8"))
+        old = load_manifest(manifest_path)
     current = {_rel(cfg, f) for f in files}
-    manifest = {k: v for k, v in old.items() if k in current}
+    manifest: Manifest = {k: v for k, v in old.items() if k in current}
     dropped = len(old) - len(manifest)
     new_files = [f for f in files if _rel(cfg, f) not in manifest]
 
@@ -223,7 +225,7 @@ def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
         }
         print(f"\r  scanned {n}/{len(new_files)}", end="", flush=True)
         if n % 25 == 0:  # save progress so an interrupted scan can resume
-            _save(manifest, manifest_path)
+            save_manifest(manifest, manifest_path)
     if new_files:
         print()
     if skipped:
@@ -231,18 +233,11 @@ def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
 
     _mark_duplicates(cfg, manifest)
     manifest = dict(sorted(manifest.items()))
-    _save(manifest, manifest_path)
+    save_manifest(manifest, manifest_path)
     return manifest
 
 
-def _save(manifest: dict, path: Path) -> None:
-    tmp = path.with_suffix(".json.tmp")
-    tmp.write_text(json.dumps(dict(sorted(manifest.items())), indent=2, ensure_ascii=False) + "\n",
-                   encoding="utf-8")
-    tmp.replace(path)
-
-
-def _mark_duplicates(cfg: Config, manifest: dict) -> None:
+def _mark_duplicates(cfg: Config, manifest: Manifest) -> None:
     """Exclude pool photos that are the same picture as a portrait/anniversary photo, or as an
     earlier (alphabetically) pool photo. Entries that already have an exclude_reason are left
     alone, so a user who sets exclude back to false keeps it that way."""
@@ -277,9 +272,9 @@ def _mark_duplicates(cfg: Config, manifest: dict) -> None:
             kept.append((key, e["sha256"], e["phash"]))
 
 
-def write_needs_tagging(manifest: dict, path: Path) -> int:
+def write_needs_tagging(manifest: Manifest, path: Path) -> int:
     rows = [(k, e.get("review_reasons") or []) for k, e in manifest.items()
-            if e.get("needs_review") and not e.get("exclude")]
+            if e.get("needs_review") and not is_excluded(e)]
     lines = ["# Photos to check. Fix `people` / `taken_month` in manifest.json,",
              "# then set \"needs_review\": false. Re-run `calgen scan` to refresh this list.", ""]
     lines += [f"{k}\t{'; '.join(r)}" for k, r in rows]
@@ -287,10 +282,10 @@ def write_needs_tagging(manifest: dict, path: Path) -> int:
     return len(rows)
 
 
-def summary(manifest: dict, cfg: Config) -> str:
+def summary(manifest: Manifest, cfg: Config) -> str:
     n = len(manifest)
-    excluded = [e for e in manifest.values() if e.get("exclude")]
-    active = [e for e in manifest.values() if not e.get("exclude")]
+    excluded = [e for e in manifest.values() if is_excluded(e)]
+    active = [e for e in manifest.values() if not is_excluded(e)]
     review = sum(1 for e in active if e.get("needs_review"))
     no_date = sum(1 for e in active if e.get("taken_month") is None)
     counts = {p.id: 0 for p in cfg.people}

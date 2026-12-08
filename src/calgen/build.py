@@ -1,24 +1,65 @@
-"""`calgen build`: solve the allocation, render 13 pages, write the report."""
+"""`calgen build`: solve the allocation, render 13 pages, write the allocation file and report."""
 from __future__ import annotations
 
 import json
-import shutil
 from collections import Counter
 from pathlib import Path
 
 from .config import Config
-from .renderer import cover_page, month_page, write_pdf
-from .solver import Allocation, load_allocation, solve
+from .manifest import Manifest, load_manifest, manifest_path, usable
+from .renderer import cover_page, fresh_work_dir, month_page, write_pdf
+from .report import report_path
+from .report import write_report as _report  # build._report: older name
+from .solver import load_allocation, solve
 
 FEW_PHOTOS = 3   # warn when a person (weight > 0) has fewer usable pool photos than this
 
 
-def report_path(out_pdf: Path) -> Path:
-    """Report sits next to the PDF and shares its name, so every version keeps its own report."""
-    return out_pdf.with_name(f"{out_pdf.stem}_report.txt")
+def pdf_path(cfg: Config, out: str | None) -> Path:
+    """`build --out`: a bare name like 'v2' → output/v2.pdf; a path is taken as is (relative to the
+    current directory); '.pdf' is appended unless present. Default: output/calendar_<year>_A2_print.pdf."""
+    if not out:
+        return cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
+    p = Path(out)
+    if p.suffix.lower() != ".pdf":
+        p = p.with_name(p.name + ".pdf")
+    if not p.is_absolute() and p.parent == Path("."):
+        p = cfg.root / "output" / p  # a bare name goes into output/
+    return p.resolve()
 
 
-def _order(keys: list[str], manifest: dict) -> list[str]:
+def allocation_path(out_pdf: Path) -> Path:
+    """The photo choice of a build, next to its PDF: reused by a later `build --from`."""
+    return out_pdf.with_name(f"{out_pdf.stem}_allocation.json")
+
+
+def find_allocation(root: Path, name: str) -> Path | None:
+    """`--from` accepts a bare build name (v4), a PDF path, or the _allocation.json itself."""
+    p = Path(name)
+    stem = p.stem.removesuffix("_allocation")
+    for c in (p if p.suffix == ".json" else None, p.with_name(f"{stem}_allocation.json"),
+              root / "output" / f"{stem}_allocation.json"):
+        if c is not None and c.is_file():
+            return c.resolve()
+    return None
+
+
+def previous_seed(allocation: Path) -> int | None:
+    """The tilt seed an earlier build recorded in its allocation file (None in older files)."""
+    seed: int | None = json.loads(allocation.read_text(encoding="utf-8")).get("seed")
+    return seed
+
+
+def parse_redo(spec: str) -> list[int] | None:
+    """`--redo 3,11,cover` → [0, 3, 11] (0 = cover); None if any item is not cover or 1–12."""
+    try:
+        pages = sorted({0 if t.strip().lower() == "cover" else int(t) for t in spec.split(",")})
+    except ValueError:
+        return None
+    return pages if all(0 <= p <= 12 for p in pages) else None
+
+
+def _order(keys: list[str], manifest: Manifest) -> list[str]:
     """Chronological on the page; undated photos last."""
     return sorted(keys, key=lambda k: (manifest[k].get("taken_date") or "9999", k))
 
@@ -27,16 +68,15 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
           redo: list[int] | None = None) -> tuple[Path, list[str]]:
     """reuse: an earlier `<name>_allocation.json` → same photos on the same pages, no solving.
     redo: with reuse, pages (0 = cover, 1–12) that get freshly picked photos; the rest stay as they were."""
-    manifest_path = cfg.root / "manifest.json"
-    if not manifest_path.exists():
+    path = manifest_path(cfg.root)
+    if not path.exists():
         raise FileNotFoundError("manifest.json not found: run `calgen scan` first.")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = load_manifest(path)
     # Files deleted since the last scan can't be used.
     manifest = {k: v for k, v in manifest.items() if (cfg.root / k).exists()}
 
     warnings: list[str] = []
-    usable = {k: e for k, e in manifest.items() if not e.get("exclude")}
-    per_person = Counter(u for e in usable.values() for u in e.get("people", []))
+    per_person = Counter(u for e in usable(manifest).values() for u in e.get("people", []))
     for p in cfg.people:
         n = per_person.get(p.id, 0)
         if p.weight > 0 and n < FEW_PHOTOS:
@@ -57,11 +97,7 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
         name = next(p.name for p in cfg.people if p.id == u)
         warnings.append(f"{name}: not in any cover photo → portrait shown on the cover instead")
 
-    out_dir = out_pdf.parent
-    work = out_dir / ".work" / out_pdf.stem
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
+    work = fresh_work_dir(out_pdf.parent, out_pdf.stem)
 
     pages = []
     cov = cover_page(cfg, [cfg.root / k for k in _order(alloc.pages[0], manifest)], alloc.fallbacks, work)
@@ -76,51 +112,10 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
     size_mb = out_pdf.stat().st_size / 1e6
     if size_mb > 50:
         warnings.append(f"PDF is {size_mb:.1f} MB (> 50 MB upload limit): lower print_dpi or jpeg_quality")
-    (out_dir / f"{out_pdf.stem}_allocation.json").write_text(
+    allocation_path(out_pdf).write_text(
         json.dumps({str(p): ks for p, ks in alloc.pages.items()}
                    | {"cover_fallbacks": alloc.fallbacks, "seed": cfg.seed},
                    indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _report(cfg, manifest, alloc, warnings, size_mb, report_path(out_pdf))
     return out_pdf, warnings
 
-
-def _report(cfg: Config, manifest: dict, alloc: Allocation, warnings: list[str], size_mb: float,
-            path: Path) -> None:
-    names = {p.id: p.name for p in cfg.people}
-    used = {k for ks in alloc.pages.values() for k in ks}
-    usable = [k for k, e in manifest.items() if not e.get("exclude")]
-    L = [f"Calendar {cfg.year} — allocation report", "",
-         f"PDF size: {size_mb:.1f} MB", f"Photos used: {len(used)} of {len(usable)} usable "
-         f"({len(usable) - len(used)} unused, {len(manifest) - len(usable)} excluded)", ""]
-
-    if warnings:
-        L += ["WARNINGS"] + [f"  - {w}" for w in warnings] + [""]
-
-    L += ["APPEARANCES PER PERSON (months / cover / total vs target)"]
-    for p in cfg.people:
-        months = sum(1 for m in range(1, 13) for k in alloc.pages[m] if p.id in manifest[k]["people"])
-        cover = sum(1 for k in alloc.pages[0] if p.id in manifest[k]["people"])
-        extra = " + portrait on cover" if p.id in alloc.fallbacks else ""
-        tgt = alloc.targets.get(p.id)
-        tgt_s = f"{tgt:5.1f}" if tgt is not None else "  — (weight 0)"
-        L.append(f"  {p.name:12} {months:3d} / {cover:2d} / {months + cover:3d}  target {tgt_s}{extra}")
-    L.append("")
-
-    dated = [k for m in range(1, 13) for k in alloc.pages[m] if manifest[k].get("taken_month")]
-    hits = [k for m in range(1, 13) for k in alloc.pages[m] if manifest[k].get("taken_month") == m]
-    month_total = sum(len(alloc.pages[m]) for m in range(1, 13))
-    L += [f"MONTH MATCH: {len(hits)} of {month_total} month photos were taken in that month "
-          f"({len(dated)} have a date at all)", ""]
-    review = [k for k in used if manifest[k].get("needs_review")]
-    L += [f"Used photos still flagged needs_review: {len(review)}", ""]
-
-    L += ["PAGES (photo: points per rule)"]
-    for page in range(13):
-        title = "Cover" if page == 0 else f"Month {page:02d}"
-        L.append(f"  {title}:")
-        for k in alloc.pages[page]:
-            pts = alloc.scores[k]
-            who = ", ".join(names.get(u, u) for u in manifest[k]["people"]) or "—"
-            detail = " ".join(f"{r}={v:+g}" for r, v in pts.items() if v)
-            L.append(f"    {Path(k).name:40} [{who}]  {detail}  = {sum(pts.values()):+g}")
-    path.write_text("\n".join(L) + "\n", encoding="utf-8")

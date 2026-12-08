@@ -1,26 +1,28 @@
 [project]
 name = "calgen"
 version = "0.1.0"
-description = "A2 family wall calendar generator (2027)"
+description = "A2 family wall calendar generator"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = [
   "pillow>=10",
   "pillow-heif>=0.16",
   "pyyaml>=6",
   "playwright>=1.40",
+  "numpy",
+  "scipy",          # photo allocation (MILP) in `build`
 ]
 
 [project.optional-dependencies]
-# needed from milestone 2 (scan) and 3 (solver)
-scan = ["numpy", "insightface", "onnxruntime", "imagehash"]
-solve = ["numpy", "scipy"]
+scan = ["insightface", "onnxruntime", "imagehash"]  # face recognition + duplicate hashes for `scan`
 dev = ["pytest", "ruff", "mypy", "types-PyYAML"]
 
 [project.scripts]
 calgen = "calgen.cli:main"
 
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]  # 77: SPDX `license` string
 build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
@@ -35,7 +37,7 @@ markers = ["slow: renders a page through headless Chromium (run with -m slow)"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["src/calgen/vendor"]
+extend-exclude = ["src/calgen/vendor", "heldout"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]

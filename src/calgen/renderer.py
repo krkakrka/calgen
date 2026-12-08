@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import math
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -13,13 +14,8 @@ from . import calendar_lt
 from .config import Config
 from .holidays_lt import holidays
 from .images import oriented_size, prepare_photo, prepare_portrait
-from .layout import build_grid, cells_needed
-
-ROOT_DIR = Path(__file__).resolve().parents[2]
-FONTS_DIR = ROOT_DIR / "fonts"
-THEMES_DIR = ROOT_DIR / "themes"
-STATIC_DIR = Path(__file__).resolve().parent / "static"
-VENDOR_DIR = Path(__file__).resolve().parent / "vendor"
+from .layout import COLS, build_grid, cells_needed
+from .paths import FONTS_DIR, STATIC_DIR, THEMES_DIR, VENDOR_DIR
 
 CARD_BORDER_MM = 3.0
 COLLAGE_GAP_MM = 6.0
@@ -28,6 +24,7 @@ PORTRAIT_MAX_MM = 60.0
 SIDEBAR_SHARE = 0.22       # of usable width, when a month has birthdays/anniversaries
 SECTION_GAP_MM = 10.0      # between collage and calendar
 LOW_DPI = 180
+TITLE_TILT_DEG = 3         # cover title sticker
 
 
 @dataclass
@@ -241,52 +238,81 @@ def cover_page(cfg: Config, photos: list[Path], fallback_ids: list[str], work: P
     People who are in no cover photo get their portrait added as a normal photo card."""
     g = Geometry.from_config(cfg)
     res = RenderResult("")
-    people = {p.id: p for p in cfg.people}
-    cards = list(photos)
-    for u in fallback_ids:
-        p = people.get(u)
-        if p and p.portrait.exists():
-            cards.append(p.portrait)
-        elif p:
-            res.warnings.append(f"{p.name}: no portrait to show on the cover either")
+    portraits, res.warnings = _fallback_portraits(cfg, fallback_ids)
+    cards = list(photos) + portraits
     ars = [w / h for w, h in (oriented_size(c) for c in cards)]
-    rows = max(4, -(-cells_needed(ars) // 4))  # 4 rows fill the A2 page; more only if needed
-    top_rows = rows // 2
-    # Split point: the top part must fit its rows; otherwise keep the two parts as even as possible.
-    spans = [cells_needed([a]) for a in ars]
-    k = min(range(len(cards) + 1),
-            key=lambda i: (sum(spans[:i]) > top_rows * 4 or sum(spans[i:]) > (rows - top_rows) * 4,
-                           abs(sum(spans[:i]) - sum(spans[i:]))))
+    rows = max(4, -(-cells_needed(ars) // COLS))  # 4 rows fill the A2 page; more only if needed
+    k = _split_above_title([cells_needed([a]) for a in ars], rows)
 
     title = str(cfg.cal.get("title", f"{cfg.year}"))
-    title_mm = min(34.0, (g.usable_w * 0.8) / (0.6 * max(len(title), 1)))
-    text_w = min(g.usable_w * 0.8, 0.6 * len(title) * title_mm + 24)  # + sticker padding
-    title_h = title_mm * 1.05 + 10 + text_w * math.sin(math.radians(TITLE_TILT_DEG))
-    half = (g.usable_h - title_h - 2 * COLLAGE_GAP_MM) / 2
+    title_mm, title_h = _title_size(title, g.usable_w)
+    half = (g.usable_h - title_h - 2 * COLLAGE_GAP_MM) / 2  # height of each photo part
     parts = [_background("00")]
     if cards[:k]:  # top part: anchored just above the title
         col = _collage(cfg, cards[:k], g.margin, g.margin + half + title_h + 2 * COLLAGE_GAP_MM,
                        g.usable_w, half, cfg.seed * 100, "cover", work, max_rows=rows)
         res.warnings += col.warnings
         parts.append(col.html)
-    if cards[k:]:  # bottom part: anchored just below the title (measure first, then place)
-        args = (cfg, cards[k:], g.margin)
-        col = _collage(*args, g.margin, g.usable_w, half, cfg.seed * 100 + 50, "cover_b", work, max_rows=rows)
-        if col.height < half - 0.5:
-            col = _collage(*args, g.margin + half - col.height, g.usable_w, half, cfg.seed * 100 + 50,
-                           "cover_b", work, max_rows=rows)
+    if cards[k:]:  # bottom part: anchored just below the title
+        col = _photos_below_title(cfg, cards[k:], g, half, rows, work)
         res.warnings += col.warnings
         parts.append(col.html)
-    parts.append(f'<div class="ctitle-wrap" style="top:{_mm(g.top + half + COLLAGE_GAP_MM)};'
-                 f'height:{_mm(title_h)};left:{_mm(g.margin)};right:{_mm(g.margin)}">'
-                 f'<div class="ctitle" data-sketch="tag" data-fill="#ffffff" '
-                 f'style="font-size:{_mm(title_mm)};transform:rotate(-{TITLE_TILT_DEG}deg)">'
-                 f'{html.escape(title)}</div></div>')
+    parts.append(_title_sticker(title, title_mm, g.top + half + COLLAGE_GAP_MM, title_h, g.margin))
     res.html = f'<section class="page">{"".join(parts)}</section>'
     return res
 
 
-TITLE_TILT_DEG = 3
+def _fallback_portraits(cfg: Config, fallback_ids: list[str]) -> tuple[list[Path], list[str]]:
+    """Portrait files of the people the solver could not put on the cover with a pool photo."""
+    people = {p.id: p for p in cfg.people}
+    cards, warnings = [], []
+    for u in fallback_ids:
+        p = people.get(u)
+        if p and p.portrait.exists():
+            cards.append(p.portrait)
+        elif p:
+            warnings.append(f"{p.name}: no portrait to show on the cover either")
+    return cards, warnings
+
+
+def _split_above_title(spans: list[int], rows: int) -> int:
+    """How many cards (in order) go above the title. The top part gets rows // 2 rows: both parts
+    must fit their rows; otherwise keep the two parts as even as possible (in cells)."""
+    top_rows = rows // 2
+    return min(range(len(spans) + 1),
+               key=lambda i: (sum(spans[:i]) > top_rows * COLS or sum(spans[i:]) > (rows - top_rows) * COLS,
+                              abs(sum(spans[:i]) - sum(spans[i:]))))
+
+
+def _title_size(title: str, usable_w: float) -> tuple[float, float]:
+    """(font size, band height) in mm: as large as fits 80% of the width, at most 34 mm; the band
+    also leaves room for the sticker padding and its tilt."""
+    title_mm = min(34.0, (usable_w * 0.8) / (0.6 * max(len(title), 1)))
+    text_w = min(usable_w * 0.8, 0.6 * len(title) * title_mm + 24)  # + sticker padding
+    title_h = title_mm * 1.05 + 10 + text_w * math.sin(math.radians(TITLE_TILT_DEG))
+    return title_mm, title_h
+
+
+def _photos_below_title(cfg: Config, cards: list[Path], g: Geometry, half: float, rows: int,
+                        work: Path) -> RenderResult:
+    """The grid is anchored at its bottom edge, so measure it first, then lift it to touch the title."""
+    def place(bottom: float) -> RenderResult:
+        return _collage(cfg, cards, g.margin, bottom, g.usable_w, half, cfg.seed * 100 + 50, "cover_b", work,
+                        max_rows=rows)
+
+    col = place(g.margin)
+    if col.height < half - 0.5:
+        col = place(g.margin + half - col.height)
+    return col
+
+
+def _title_sticker(title: str, title_mm: float, top: float, height: float, margin: float) -> str:
+    return (f'<div class="ctitle-wrap" style="top:{_mm(top)};'
+            f'height:{_mm(height)};left:{_mm(margin)};right:{_mm(margin)}">'
+            f'<div class="ctitle" data-sketch="tag" data-fill="#ffffff" '
+            f'style="font-size:{_mm(title_mm)};transform:rotate(-{TITLE_TILT_DEG}deg)">'
+            f'{html.escape(title)}</div></div>')
+
 
 CSS = """
 /* Static (non-variable) fonts: Chromium turns variable fonts into Type3 outlines in PDFs. */
@@ -342,6 +368,25 @@ html, body { background: #fff; color: var(--ink); font-family: "Body", sans-seri
 .ctitle { font-family: "Display"; line-height: 1.05; text-align: center; padding: 6mm 12mm 4mm; white-space: nowrap;
           max-width: 80%; }
 """  # noqa: E501  (CSS text: one long declaration line, kept as is)
+
+
+def fresh_work_dir(out_dir: Path, name: str) -> Path:
+    """Empty out_dir/.work/<name>/ for the prepared images and HTML. One work folder per output,
+    so runs never overwrite each other's images."""
+    work = out_dir / ".work" / name
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    return work
+
+
+def month_page_pdf(cfg: Config, month: int, photos: list[Path], out_pdf: Path) -> tuple[Path, list[str]]:
+    """`calgen page`: one month page from photos picked by hand, straight to PDF (no solving).
+    The work folder is always under the project's output/. Returns (preview HTML, warnings)."""
+    work = fresh_work_dir(cfg.root / "output", out_pdf.stem)
+    res = month_page(cfg, month, photos, work)
+    html_path = write_pdf(cfg, [res.html], work, out_pdf)
+    return html_path, res.warnings
 
 
 def write_pdf(cfg: Config, pages: list[str], work: Path, out_pdf: Path) -> Path:

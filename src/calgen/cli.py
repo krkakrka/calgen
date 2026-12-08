@@ -1,9 +1,13 @@
-"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`, `calgen dates`, `calgen tag`."""
+"""Command line entry point: `calgen page | scan | build | dates | tag | themes | priority`.
+
+Only argument checks, printing and exit codes live here; each command's work is in the module it
+imports. Exit codes: 2 = usage error (bad arguments, `page` photos missing or too many, `--redo`
+without `--from` or malformed); 1 = the command could not do its job (`build` failed, the `--from`
+build has no allocation file, `priority` names photos not in the manifest).
+"""
 from __future__ import annotations
 
 import argparse
-import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -11,7 +15,9 @@ from .config import load_config
 
 
 def cmd_page(args: argparse.Namespace) -> int:
-    from .renderer import month_page, write_pdf
+    from .images import oriented_size
+    from .layout import CELLS, cells_needed
+    from .renderer import month_page_pdf
 
     cfg = load_config(args.config)
     if not 1 <= args.month <= 12:
@@ -22,25 +28,15 @@ def cmd_page(args: argparse.Namespace) -> int:
     if missing:
         print("Photo(s) not found:\n  " + "\n  ".join(map(str, missing)), file=sys.stderr)
         return 2
-    from .images import oriented_size
-    from .layout import CELLS, cells_needed
-
     need = cells_needed([w / h for w, h in (oriented_size(p) for p in photos)])
     if need > CELLS:
         print(f"Photos need {need} cells, a page has {CELLS} "
               "(horizontal photo = 2 cells, vertical = 1).", file=sys.stderr)
         return 2
 
-    out_dir = cfg.root / "output"
-    out_pdf = Path(args.out).resolve() if args.out else out_dir / f"page_{args.month:02d}.pdf"
-    # One work folder per output, so runs never overwrite each other's images.
-    work = out_dir / ".work" / out_pdf.stem
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-    res = month_page(cfg, args.month, photos, work)
-    html_path = write_pdf(cfg, [res.html], work, out_pdf)
-    for w in res.warnings:
+    out_pdf = Path(args.out).resolve() if args.out else cfg.root / "output" / f"page_{args.month:02d}.pdf"
+    html_path, warnings = month_page_pdf(cfg, args.month, photos, out_pdf)
+    for w in warnings:
         print(f"warning: {w}")
     size_mb = out_pdf.stat().st_size / 1e6
     print(f"wrote {out_pdf} ({size_mb:.1f} MB); preview HTML: {html_path}")
@@ -48,32 +44,22 @@ def cmd_page(args: argparse.Namespace) -> int:
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
+    from .manifest import manifest_path
     from .scanner import scan, summary, write_needs_tagging
 
     cfg = load_config(args.config)
-    manifest_path = cfg.root / "manifest.json"
-    if args.force and manifest_path.exists():
+    path = manifest_path(cfg.root)
+    if args.force and path.exists():
         print("--force: rebuilding manifest.json from scratch (manual edits are discarded)")
-    manifest = scan(cfg, manifest_path, force=args.force)
+    manifest = scan(cfg, path, force=args.force)
     n = write_needs_tagging(manifest, cfg.root / "needs_tagging.txt")
     print(summary(manifest, cfg))
     print(f"wrote manifest.json and needs_tagging.txt ({n} to check)")
     return 0
 
 
-def _allocation_file(root: Path, name: str) -> Path | None:
-    """`--from` accepts a bare build name (v4), a PDF path, or the _allocation.json itself."""
-    p = Path(name)
-    stem = p.stem.removesuffix("_allocation")
-    for c in (p if p.suffix == ".json" else None, p.with_name(f"{stem}_allocation.json"),
-              root / "output" / f"{stem}_allocation.json"):
-        if c is not None and c.is_file():
-            return c.resolve()
-    return None
-
-
 def cmd_build(args: argparse.Namespace) -> int:
-    from .build import build, report_path
+    from .build import build, find_allocation, parse_redo, pdf_path, previous_seed, report_path
 
     cfg = load_config(args.config)
     redo = None
@@ -81,35 +67,24 @@ def cmd_build(args: argparse.Namespace) -> int:
         if not args.from_build:
             print("error: --redo needs --from (the build whose other pages to keep)", file=sys.stderr)
             return 2
-        try:
-            redo = sorted({0 if t.strip().lower() == "cover" else int(t) for t in args.redo.split(",")})
-        except ValueError:
-            redo = [-1]
-        if not all(0 <= p <= 12 for p in redo):
+        redo = parse_redo(args.redo)
+        if redo is None:
             print("error: --redo takes months 1–12 and/or 'cover', comma-separated (e.g. 11 or 3,11)",
                   file=sys.stderr)
             return 2
     reuse = None
     if args.from_build:
-        reuse = _allocation_file(cfg.root, args.from_build)
+        reuse = find_allocation(cfg.root, args.from_build)
         if reuse is None:
             print(f"error: no allocation file for {args.from_build!r} "
                   f"(expected output/{Path(args.from_build).stem}_allocation.json)", file=sys.stderr)
             return 1
-        prev_seed = json.loads(reuse.read_text(encoding="utf-8")).get("seed")
+        prev_seed = previous_seed(reuse)
         if args.seed is None and prev_seed is not None:
             cfg.raw["calendar"]["seed"] = prev_seed
     if args.seed is not None:
         cfg.raw["calendar"]["seed"] = args.seed
-    if args.out:
-        out = Path(args.out)
-        if out.suffix.lower() != ".pdf":
-            out = out.with_name(out.name + ".pdf")
-        if not out.is_absolute() and out.parent == Path("."):
-            out = cfg.root / "output" / out  # a bare name goes into output/
-        out = out.resolve()
-    else:
-        out = cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
+    out = pdf_path(cfg, args.out)
     try:
         pdf, warnings = build(cfg, out, reuse, redo)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:
@@ -130,31 +105,11 @@ def cmd_build(args: argparse.Namespace) -> int:
 
 def cmd_dates(args: argparse.Namespace) -> int:
     """Print every month grid with weekdays, holidays and family days, for checking."""
-    from datetime import date
-
-    from . import calendar_lt
-    from .holidays_lt import holidays
+    from .dates import dates_text, write_dates
 
     cfg = load_config(args.config)
-    hol = holidays(cfg.year)
-    lines = []
-    for m in range(1, 13):
-        lines.append(f"{calendar_lt.MONTHS[m - 1]} {cfg.year}")
-        lines.append("  " + "  ".join(f"{d:>2}" for d in calendar_lt.WEEKDAYS))
-        for week in calendar_lt.weeks(cfg.year, m):
-            lines.append("  " + "  ".join(f"{d.day:>2}" if d else "  " for d in week))
-        for d, name in sorted(hol.items()):
-            if d.month == m:
-                lines.append(f"  * {d.day:>2} {calendar_lt.WEEKDAYS[d.weekday()]}  {name}")
-        for fd in cfg.family_days(m):
-            wd = calendar_lt.WEEKDAYS[date(cfg.year, m, fd.day).weekday()]
-            kind = "gimtadienis" if fd.kind == "birthday" else "metinės"
-            lines.append(f"  ♥ {fd.day:>2} {wd}  {fd.label} ({kind})")
-        lines.append("")
-    text = "\n".join(lines)
-    out = cfg.root / "output" / f"dates_{cfg.year}.txt"
-    out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(text + "\n", encoding="utf-8")
+    text = dates_text(cfg)
+    out = write_dates(cfg, text)
     print(text)
     print(f"(also written to {out})")
     return 0
@@ -176,29 +131,16 @@ def cmd_tag(args: argparse.Namespace) -> int:
 
 def cmd_priority(args: argparse.Namespace) -> int:
     """Set "priority" on photos, matched by file name (IMG_1234.JPG) or path."""
-    import json
-
-    from .scanner import _save
+    from .manifest import load_manifest, manifest_path, save_manifest
+    from .priority import set_priority
 
     cfg = load_config(args.config)
-    path = cfg.root / "manifest.json"
-    manifest = json.loads(path.read_text(encoding="utf-8"))
-    by_name: dict[str, list[str]] = {}
-    for key in manifest:
-        by_name.setdefault(Path(key).name.lower(), []).append(key)
-    missing = []
-    for item in args.photos:
-        keys = by_name.get(Path(item).name.lower(), [])
-        if "/" in item:  # a path: only the photo at that path
-            keys = [k for k in keys if k.endswith(item.lstrip("./"))]
-        if not keys:
-            missing.append(item)
-            continue
-        for k in keys:
-            manifest[k]["priority"] = args.level
-            manifest[k].pop("favorite", None)
-            print(f"{args.level:6}  {k}")
-    _save(manifest, path)
+    path = manifest_path(cfg.root)
+    manifest = load_manifest(path)
+    changed, missing = set_priority(manifest, args.photos, args.level)
+    for k in changed:
+        print(f"{args.level:6}  {k}")
+    save_manifest(manifest, path)
     if missing:
         print("not in manifest.json (run `calgen scan` first?): " + ", ".join(missing), file=sys.stderr)
         return 1

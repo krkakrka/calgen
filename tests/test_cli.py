@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 import json
+import os
+import subprocess
+import sys
 from pathlib import Path
 
 import pytest
@@ -155,25 +158,6 @@ def test_build_error_is_reported(project, monkeypatch, capsys):
     assert capsys.readouterr().err == "error: Only 3 usable photos\n"
 
 
-def test_allocation_file(tmp_path, monkeypatch):
-    root = tmp_path / "root"
-    (root / "output").mkdir(parents=True)
-    in_output = root / "output" / "v4_allocation.json"
-    in_output.write_text("{}")
-    elsewhere = tmp_path / "else"
-    elsewhere.mkdir()
-    (elsewhere / "v5_allocation.json").write_text("{}")
-    (elsewhere / "custom.json").write_text("{}")
-    monkeypatch.chdir(tmp_path)
-    assert cli._allocation_file(root, "v4") == in_output.resolve()
-    assert cli._allocation_file(root, "v4.pdf") == in_output.resolve()
-    assert cli._allocation_file(root, "v4_allocation.json") == in_output.resolve()
-    v5 = (elsewhere / "v5_allocation.json").resolve()
-    assert cli._allocation_file(root, str(elsewhere / "v5.pdf")) == v5
-    assert cli._allocation_file(root, "else/custom.json") == (elsewhere / "custom.json").resolve()
-    assert cli._allocation_file(root, "v6") is None
-
-
 # ---------------------------------------------------------------- page (argument checks only)
 
 def test_page_bad_month(project, capsys):
@@ -251,3 +235,31 @@ def test_tag_delegates(project, monkeypatch):
     monkeypatch.setattr(tagger, "tag", lambda cfg: seen.append(cfg.root) or 0)
     assert run("tag", "--config", str(project / "config.yaml")) == 0
     assert seen == [Path(project).resolve()]
+
+
+# ---------------------------------------------------------------- import cost
+
+def test_light_commands_do_not_import_scipy(project):
+    """Only `build` (the MILP) needs scipy/numpy; the other commands must stay quick to start.
+    Runs in a fresh interpreter, since this test process has imported the solver already."""
+    (project / "manifest.json").write_text(json.dumps({"photos/pool/a.jpg": {"priority": "normal"}}))
+    (project / "needs_tagging.txt").write_text("# nothing to tag\n")
+    conf = str(project / "config.yaml")
+    code = f"""
+import contextlib, io, sys
+from calgen import cli
+runs = [["page", "--config", {conf!r}, "--month", "13", "x.jpg"], ["dates", "--config", {conf!r}],
+        ["priority", "--config", {conf!r}, "high", "a.jpg"], ["tag", "--config", {conf!r}], ["--help"]]
+for argv in runs:
+    with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+        try:
+            cli.main(argv)
+        except SystemExit:
+            pass
+import calgen.themes
+print(sorted(m for m in ("scipy", "numpy", "calgen.solver") if m in sys.modules))
+"""
+    src = str(Path(cli.__file__).resolve().parents[1])
+    res = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=True,
+                         env={**os.environ, "PYTHONPATH": src})
+    assert res.stdout.strip() == "[]"

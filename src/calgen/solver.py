@@ -20,6 +20,8 @@ from scipy.sparse import coo_matrix
 
 from .config import Config
 from .layout import span_for
+from .manifest import Entry, Manifest, is_excluded, people_of, width_to_height
+from .priority import priority_of as priority_of  # re-exported: part of the solver API
 
 COVER = 0
 PAGES = list(range(13))          # 0 = cover, 1..12 = months
@@ -51,24 +53,14 @@ class Allocation:
     warnings: list[str] = field(default_factory=list)
 
 
-PRIORITIES = {"high": 1, "normal": 0, "low": -1}
+def _photo(key: str, e: Entry) -> Photo:
+    return Photo(key, width_to_height(e), e.get("taken_month"), people_of(e), priority_of(e),
+                 bool(e.get("needs_review")))
 
 
-def priority_of(e: dict) -> int:
-    """manifest "priority": "high" | "normal" | "low" (older manifests: "favorite": true = high)."""
-    p = PRIORITIES.get(str(e.get("priority", "normal")).lower(), 0)
-    return 1 if (p == 0 and e.get("favorite")) else p
-
-
-def load_photos(manifest: dict) -> list[Photo]:
-    out = []
-    for key, e in manifest.items():
-        if e.get("exclude"):
-            continue
-        out.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
-                         list(e.get("people") or []), priority_of(e),
-                         bool(e.get("needs_review"))))
-    return out
+def load_photos(manifest: Manifest) -> list[Photo]:
+    """The usable (not excluded) photos."""
+    return [_photo(key, e) for key, e in manifest.items() if not is_excluded(e)]
 
 
 def _month_score(ph: Photo, page: int, w: dict) -> float:
@@ -103,7 +95,7 @@ def rule_points(ph: Photo, page: int, known: set[str], w: dict) -> dict[str, flo
     return pts
 
 
-def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
+def load_allocation(cfg: Config, manifest: Manifest, path: Path) -> Allocation:
     """Reuse the photo choice of an earlier build (`<name>_allocation.json`) instead of solving.
     Photos whose file is gone are dropped; photos excluded since then are kept, with a warning."""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -123,10 +115,9 @@ def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
             if e is None:
                 warnings.append(f"{Path(key).name}: file no longer in the pool → dropped from page {p}")
                 continue
-            if e.get("exclude"):
+            if is_excluded(e):
                 warnings.append(f"{Path(key).name}: excluded since the earlier build, but kept (--from)")
-            ph = Photo(key, e["width"] / e["height"], e.get("taken_month"), list(e.get("people") or []),
-                       priority_of(e), bool(e.get("needs_review")))
+            ph = _photo(key, e)
             pages[p].append(key)
             scores[key] = rule_points(ph, p, known, w)
             total += sum(1 for u in ph.people if u in qset)
@@ -135,7 +126,7 @@ def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
     return Allocation(pages, fallbacks, scores, targets, warnings)
 
 
-def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
+def solve(cfg: Config, manifest: Manifest, time_limit: float = 120.0,
           fixed: dict[int, list[str]] | None = None) -> Allocation:
     """fixed: page -> photo keys that must stay exactly as given (from an earlier build); the other
     pages are solved around them, so quotas and "each photo once" still hold for the whole calendar."""
@@ -147,9 +138,7 @@ def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
     fixed = fixed or {}
     have = {ph.key for ph in photos}
     for key in sorted({k for ks in fixed.values() for k in ks} - have):  # excluded since: still kept
-        e = manifest[key]
-        photos.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
-                            list(e.get("people") or []), priority_of(e), bool(e.get("needs_review"))))
+        photos.append(_photo(key, manifest[key]))
     known = {p.id for p in cfg.people}
     weights = {p.id: p.weight for p in cfg.people}
     quota_people = [p.id for p in cfg.people if p.weight > 0]

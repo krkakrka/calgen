@@ -3,11 +3,10 @@ from __future__ import annotations
 
 from datetime import date
 from functools import cache
-from pathlib import Path
 
 import yaml
 
-DATA_DIR = Path(__file__).resolve().parents[2] / "data"
+from .paths import DATA_DIR
 
 
 @cache
