@@ -1,9 +1,11 @@
-"""Command line entry point: `calgen page`, `calgen scan`, `calgen build`, `calgen dates`, `calgen tag`."""
+"""Command line entry point: `calgen page | scan | build | dates | tag | themes | priority`.
+
+Only argument checks, printing and exit codes live here (2 = usage error, 1 = build failure);
+each command's work is in the module it imports.
+"""
 from __future__ import annotations
 
 import argparse
-import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -11,7 +13,7 @@ from .config import load_config
 
 
 def cmd_page(args: argparse.Namespace) -> int:
-    from .renderer import month_page, write_pdf
+    from .build import build_page
 
     cfg = load_config(args.config)
     if not 1 <= args.month <= 12:
@@ -31,16 +33,9 @@ def cmd_page(args: argparse.Namespace) -> int:
               "(horizontal photo = 2 cells, vertical = 1).", file=sys.stderr)
         return 2
 
-    out_dir = cfg.root / "output"
-    out_pdf = Path(args.out).resolve() if args.out else out_dir / f"page_{args.month:02d}.pdf"
-    # One work folder per output, so runs never overwrite each other's images.
-    work = out_dir / ".work" / out_pdf.stem
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-    res = month_page(cfg, args.month, photos, work)
-    html_path = write_pdf(cfg, [res.html], work, out_pdf)
-    for w in res.warnings:
+    out_pdf = Path(args.out).resolve() if args.out else cfg.root / "output" / f"page_{args.month:02d}.pdf"
+    html_path, warnings = build_page(cfg, args.month, photos, out_pdf)
+    for w in warnings:
         print(f"warning: {w}")
     size_mb = out_pdf.stat().st_size / 1e6
     print(f"wrote {out_pdf} ({size_mb:.1f} MB); preview HTML: {html_path}")
@@ -62,19 +57,8 @@ def cmd_scan(args: argparse.Namespace) -> int:
     return 0
 
 
-def _allocation_file(root: Path, name: str) -> Path | None:
-    """`--from` accepts a bare build name (v4), a PDF path, or the _allocation.json itself."""
-    p = Path(name)
-    stem = p.stem.removesuffix("_allocation")
-    for c in (p if p.suffix == ".json" else None, p.with_name(f"{stem}_allocation.json"),
-              root / "output" / f"{stem}_allocation.json"):
-        if c is not None and c.is_file():
-            return c.resolve()
-    return None
-
-
 def cmd_build(args: argparse.Namespace) -> int:
-    from .build import build, report_path
+    from .build import build, find_allocation, parse_redo, pdf_path, previous_seed, report_path
 
     cfg = load_config(args.config)
     redo = None
@@ -82,35 +66,24 @@ def cmd_build(args: argparse.Namespace) -> int:
         if not args.from_build:
             print("error: --redo needs --from (the build whose other pages to keep)", file=sys.stderr)
             return 2
-        try:
-            redo = sorted({0 if t.strip().lower() == "cover" else int(t) for t in args.redo.split(",")})
-        except ValueError:
-            redo = [-1]
-        if not all(0 <= p <= 12 for p in redo):
+        redo = parse_redo(args.redo)
+        if redo is None:
             print("error: --redo takes months 1–12 and/or 'cover', comma-separated (e.g. 11 or 3,11)",
                   file=sys.stderr)
             return 2
     reuse = None
     if args.from_build:
-        reuse = _allocation_file(cfg.root, args.from_build)
+        reuse = find_allocation(cfg.root, args.from_build)
         if reuse is None:
             print(f"error: no allocation file for {args.from_build!r} "
                   f"(expected output/{Path(args.from_build).stem}_allocation.json)", file=sys.stderr)
             return 1
-        prev_seed = json.loads(reuse.read_text(encoding="utf-8")).get("seed")
+        prev_seed = previous_seed(reuse)
         if args.seed is None and prev_seed is not None:
             cfg.raw["calendar"]["seed"] = prev_seed
     if args.seed is not None:
         cfg.raw["calendar"]["seed"] = args.seed
-    if args.out:
-        out = Path(args.out)
-        if out.suffix.lower() != ".pdf":
-            out = out.with_name(out.name + ".pdf")
-        if not out.is_absolute() and out.parent == Path("."):
-            out = cfg.root / "output" / out  # a bare name goes into output/
-        out = out.resolve()
-    else:
-        out = cfg.root / "output" / f"calendar_{cfg.year}_A2_print.pdf"
+    out = pdf_path(cfg, args.out)
     try:
         pdf, warnings = build(cfg, out, reuse, redo)
     except (FileNotFoundError, ValueError, RuntimeError) as exc:

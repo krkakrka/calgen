@@ -165,13 +165,13 @@ def test_allocation_file(tmp_path, monkeypatch):
     (elsewhere / "v5_allocation.json").write_text("{}")
     (elsewhere / "custom.json").write_text("{}")
     monkeypatch.chdir(tmp_path)
-    assert cli._allocation_file(root, "v4") == in_output.resolve()
-    assert cli._allocation_file(root, "v4.pdf") == in_output.resolve()
-    assert cli._allocation_file(root, "v4_allocation.json") == in_output.resolve()
+    assert build_mod.find_allocation(root, "v4") == in_output.resolve()
+    assert build_mod.find_allocation(root, "v4.pdf") == in_output.resolve()
+    assert build_mod.find_allocation(root, "v4_allocation.json") == in_output.resolve()
     v5 = (elsewhere / "v5_allocation.json").resolve()
-    assert cli._allocation_file(root, str(elsewhere / "v5.pdf")) == v5
-    assert cli._allocation_file(root, "else/custom.json") == (elsewhere / "custom.json").resolve()
-    assert cli._allocation_file(root, "v6") is None
+    assert build_mod.find_allocation(root, str(elsewhere / "v5.pdf")) == v5
+    assert build_mod.find_allocation(root, "else/custom.json") == (elsewhere / "custom.json").resolve()
+    assert build_mod.find_allocation(root, "v6") is None
 
 
 # ---------------------------------------------------------------- page (argument checks only)
