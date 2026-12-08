@@ -248,6 +248,7 @@ ruff check .                    # lint
 mypy src                        # types
 python evals/solver_eval.py     # solver vs greedy and random baselines, ~1.5 min
 python evals/layout_eval.py     # layout geometry and golden pages, a few seconds
+scripts/heldout.sh              # held-out tests: prints counts and failing names only
 ```
 
 Tests and evals use invented people and generated images only. [`AGENTS.md`](AGENTS.md) has the

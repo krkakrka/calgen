@@ -15,7 +15,8 @@ Inputs you may read:
 Rules:
 - Do not read function bodies to copy their behaviour. Test what the spec says, not what the code does.
   You may look at a body only to learn how to call it (for example, which file it reads).
-- Write files only inside the held-out directory named in your brief. Never write inside the repo.
+- Write files only inside the held-out directory named in your brief (normally `heldout/`).
+  Touch nothing else in the repo.
 - Use pytest. Keep tests fast and offline: no face model downloads, no Chromium, no network.
   Skip with a clear reason if a test truly needs one of these.
 - Use invented people and generated placeholder images (for example, solid-colour images made with

@@ -37,7 +37,7 @@ markers = ["slow: renders a page through headless Chromium (run with -m slow)"]
 [tool.ruff]
 line-length = 110
 target-version = "py311"
-extend-exclude = ["src/calgen/vendor"]
+extend-exclude = ["src/calgen/vendor", "heldout"]
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "B", "UP", "SIM"]
