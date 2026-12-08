@@ -48,13 +48,14 @@ def cmd_page(args: argparse.Namespace) -> int:
 
 
 def cmd_scan(args: argparse.Namespace) -> int:
+    from .manifest import manifest_path
     from .scanner import scan, summary, write_needs_tagging
 
     cfg = load_config(args.config)
-    manifest_path = cfg.root / "manifest.json"
-    if args.force and manifest_path.exists():
+    path = manifest_path(cfg.root)
+    if args.force and path.exists():
         print("--force: rebuilding manifest.json from scratch (manual edits are discarded)")
-    manifest = scan(cfg, manifest_path, force=args.force)
+    manifest = scan(cfg, path, force=args.force)
     n = write_needs_tagging(manifest, cfg.root / "needs_tagging.txt")
     print(summary(manifest, cfg))
     print(f"wrote manifest.json and needs_tagging.txt ({n} to check)")
@@ -176,13 +177,11 @@ def cmd_tag(args: argparse.Namespace) -> int:
 
 def cmd_priority(args: argparse.Namespace) -> int:
     """Set "priority" on photos, matched by file name (IMG_1234.JPG) or path."""
-    import json
-
-    from .scanner import _save
+    from .manifest import load_manifest, manifest_path, save_manifest
 
     cfg = load_config(args.config)
-    path = cfg.root / "manifest.json"
-    manifest = json.loads(path.read_text(encoding="utf-8"))
+    path = manifest_path(cfg.root)
+    manifest = load_manifest(path)
     by_name: dict[str, list[str]] = {}
     for key in manifest:
         by_name.setdefault(Path(key).name.lower(), []).append(key)
@@ -198,7 +197,7 @@ def cmd_priority(args: argparse.Namespace) -> int:
             manifest[k]["priority"] = args.level
             manifest[k].pop("favorite", None)
             print(f"{args.level:6}  {k}")
-    _save(manifest, path)
+    save_manifest(manifest, path)
     if missing:
         print("not in manifest.json (run `calgen scan` first?): " + ", ".join(missing), file=sys.stderr)
         return 1

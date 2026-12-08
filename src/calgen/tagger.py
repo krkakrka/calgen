@@ -3,11 +3,10 @@ then write `people` into manifest.json, clear the review flag and drop the line 
 needs_tagging.txt. Both files are saved after every photo, so you can quit at any point."""
 from __future__ import annotations
 
-import json
 import subprocess
 
 from .config import Config
-from .scanner import _save
+from .manifest import load_manifest, manifest_path, save_manifest
 
 HELP = ("Type person ids separated by commas (e.g. jonas, ona), then press Enter.\n"
         "  -        nobody from the family is in it\n"
@@ -48,9 +47,9 @@ def _ask(known: set[str]) -> list[str] | str:
 
 
 def tag(cfg: Config) -> int:
-    manifest_path = cfg.root / "manifest.json"
+    path = manifest_path(cfg.root)
     tagging_path = cfg.root / "needs_tagging.txt"
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = load_manifest(path)
     lines = tagging_path.read_text(encoding="utf-8").splitlines(keepends=True)
     entries = _entries(lines)
     known = {p.id for p in cfg.people}
@@ -75,14 +74,14 @@ def tag(cfg: Config) -> int:
         answer = _ask(known)
         if answer == "quit":
             break
-        if answer == "skip":
+        if isinstance(answer, str):  # "skip"
             print("  skipped\n")
             continue
 
         entry["people"] = answer
         entry["needs_review"] = False
         entry["review_reasons"] = []
-        _save(manifest, manifest_path)
+        save_manifest(manifest, path)
         done_lines.add(idx)
         tagging_path.write_text("".join(line for i, line in enumerate(lines) if i not in done_lines),
                                 encoding="utf-8")

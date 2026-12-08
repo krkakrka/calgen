@@ -7,6 +7,7 @@ from collections import Counter
 from pathlib import Path
 
 from .config import Config
+from .manifest import Manifest, load_manifest, manifest_path, usable
 from .renderer import cover_page, month_page, write_pdf
 from .solver import Allocation, load_allocation, solve
 
@@ -18,7 +19,7 @@ def report_path(out_pdf: Path) -> Path:
     return out_pdf.with_name(f"{out_pdf.stem}_report.txt")
 
 
-def _order(keys: list[str], manifest: dict) -> list[str]:
+def _order(keys: list[str], manifest: Manifest) -> list[str]:
     """Chronological on the page; undated photos last."""
     return sorted(keys, key=lambda k: (manifest[k].get("taken_date") or "9999", k))
 
@@ -27,16 +28,15 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
           redo: list[int] | None = None) -> tuple[Path, list[str]]:
     """reuse: an earlier `<name>_allocation.json` → same photos on the same pages, no solving.
     redo: with reuse, pages (0 = cover, 1–12) that get freshly picked photos; the rest stay as they were."""
-    manifest_path = cfg.root / "manifest.json"
-    if not manifest_path.exists():
+    path = manifest_path(cfg.root)
+    if not path.exists():
         raise FileNotFoundError("manifest.json not found: run `calgen scan` first.")
-    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    manifest = load_manifest(path)
     # Files deleted since the last scan can't be used.
     manifest = {k: v for k, v in manifest.items() if (cfg.root / k).exists()}
 
     warnings: list[str] = []
-    usable = {k: e for k, e in manifest.items() if not e.get("exclude")}
-    per_person = Counter(u for e in usable.values() for u in e.get("people", []))
+    per_person = Counter(u for e in usable(manifest).values() for u in e.get("people", []))
     for p in cfg.people:
         n = per_person.get(p.id, 0)
         if p.weight > 0 and n < FEW_PHOTOS:
@@ -84,14 +84,14 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
     return out_pdf, warnings
 
 
-def _report(cfg: Config, manifest: dict, alloc: Allocation, warnings: list[str], size_mb: float,
+def _report(cfg: Config, manifest: Manifest, alloc: Allocation, warnings: list[str], size_mb: float,
             path: Path) -> None:
     names = {p.id: p.name for p in cfg.people}
     used = {k for ks in alloc.pages.values() for k in ks}
-    usable = [k for k, e in manifest.items() if not e.get("exclude")]
+    usable_keys = list(usable(manifest))
     L = [f"Calendar {cfg.year} — allocation report", "",
-         f"PDF size: {size_mb:.1f} MB", f"Photos used: {len(used)} of {len(usable)} usable "
-         f"({len(usable) - len(used)} unused, {len(manifest) - len(usable)} excluded)", ""]
+         f"PDF size: {size_mb:.1f} MB", f"Photos used: {len(used)} of {len(usable_keys)} usable "
+         f"({len(usable_keys) - len(used)} unused, {len(manifest) - len(usable_keys)} excluded)", ""]
 
     if warnings:
         L += ["WARNINGS"] + [f"  - {w}" for w in warnings] + [""]

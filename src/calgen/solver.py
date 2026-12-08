@@ -20,6 +20,7 @@ from scipy.sparse import coo_matrix
 
 from .config import Config
 from .layout import span_for
+from .manifest import Entry, Manifest, is_excluded
 
 COVER = 0
 PAGES = list(range(13))          # 0 = cover, 1..12 = months
@@ -54,16 +55,16 @@ class Allocation:
 PRIORITIES = {"high": 1, "normal": 0, "low": -1}
 
 
-def priority_of(e: dict) -> int:
+def priority_of(e: Entry) -> int:
     """manifest "priority": "high" | "normal" | "low" (older manifests: "favorite": true = high)."""
     p = PRIORITIES.get(str(e.get("priority", "normal")).lower(), 0)
     return 1 if (p == 0 and e.get("favorite")) else p
 
 
-def load_photos(manifest: dict) -> list[Photo]:
+def load_photos(manifest: Manifest) -> list[Photo]:
     out = []
     for key, e in manifest.items():
-        if e.get("exclude"):
+        if is_excluded(e):
             continue
         out.append(Photo(key, e["width"] / e["height"], e.get("taken_month"),
                          list(e.get("people") or []), priority_of(e),
@@ -103,7 +104,7 @@ def rule_points(ph: Photo, page: int, known: set[str], w: dict) -> dict[str, flo
     return pts
 
 
-def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
+def load_allocation(cfg: Config, manifest: Manifest, path: Path) -> Allocation:
     """Reuse the photo choice of an earlier build (`<name>_allocation.json`) instead of solving.
     Photos whose file is gone are dropped; photos excluded since then are kept, with a warning."""
     raw = json.loads(path.read_text(encoding="utf-8"))
@@ -123,7 +124,7 @@ def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
             if e is None:
                 warnings.append(f"{Path(key).name}: file no longer in the pool → dropped from page {p}")
                 continue
-            if e.get("exclude"):
+            if is_excluded(e):
                 warnings.append(f"{Path(key).name}: excluded since the earlier build, but kept (--from)")
             ph = Photo(key, e["width"] / e["height"], e.get("taken_month"), list(e.get("people") or []),
                        priority_of(e), bool(e.get("needs_review")))
@@ -135,7 +136,7 @@ def load_allocation(cfg: Config, manifest: dict, path: Path) -> Allocation:
     return Allocation(pages, fallbacks, scores, targets, warnings)
 
 
-def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
+def solve(cfg: Config, manifest: Manifest, time_limit: float = 120.0,
           fixed: dict[int, list[str]] | None = None) -> Allocation:
     """fixed: page -> photo keys that must stay exactly as given (from an earlier build); the other
     pages are solved around them, so quotas and "each photo once" still hold for the whole calendar."""

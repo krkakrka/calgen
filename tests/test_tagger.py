@@ -100,5 +100,5 @@ def test_tag_saves_after_each_photo(tag_project, monkeypatch):
     assert manifest["photos/pool/c.jpg"]["needs_review"] is True
     assert "photos/pool/a.jpg" not in tagging
     assert "photos/pool/c.jpg" in tagging
-    # the manifest is written sorted, with a trailing newline (scanner._save)
+    # the manifest is written sorted, with a trailing newline (manifest.save_manifest)
     assert (cfg.root / "manifest.json").read_text(encoding="utf-8").endswith("}\n")
