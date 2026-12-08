@@ -1,0 +1,5 @@
+# Same settings as the project, plus: `common` is the evals' own helper module.
+extend = "../pyproject.toml"
+
+[lint.isort]
+known-local-folder = ["common"]
