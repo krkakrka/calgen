@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import html
 import math
+import shutil
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -367,6 +368,25 @@ html, body { background: #fff; color: var(--ink); font-family: "Body", sans-seri
 .ctitle { font-family: "Display"; line-height: 1.05; text-align: center; padding: 6mm 12mm 4mm; white-space: nowrap;
           max-width: 80%; }
 """  # noqa: E501  (CSS text: one long declaration line, kept as is)
+
+
+def fresh_work_dir(out_dir: Path, name: str) -> Path:
+    """Empty out_dir/.work/<name>/ for the prepared images and HTML. One work folder per output,
+    so runs never overwrite each other's images."""
+    work = out_dir / ".work" / name
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    return work
+
+
+def month_page_pdf(cfg: Config, month: int, photos: list[Path], out_pdf: Path) -> tuple[Path, list[str]]:
+    """`calgen page`: one month page from photos picked by hand, straight to PDF (no solving).
+    The work folder is always under the project's output/. Returns (preview HTML, warnings)."""
+    work = fresh_work_dir(cfg.root / "output", out_pdf.stem)
+    res = month_page(cfg, month, photos, work)
+    html_path = write_pdf(cfg, [res.html], work, out_pdf)
+    return html_path, res.warnings
 
 
 def write_pdf(cfg: Config, pages: list[str], work: Path, out_pdf: Path) -> Path:

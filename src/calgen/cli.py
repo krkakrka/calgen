@@ -13,9 +13,9 @@ from .config import load_config
 
 
 def cmd_page(args: argparse.Namespace) -> int:
-    from .build import build_page
     from .images import oriented_size
     from .layout import CELLS, cells_needed
+    from .renderer import month_page_pdf
 
     cfg = load_config(args.config)
     if not 1 <= args.month <= 12:
@@ -33,7 +33,7 @@ def cmd_page(args: argparse.Namespace) -> int:
         return 2
 
     out_pdf = Path(args.out).resolve() if args.out else cfg.root / "output" / f"page_{args.month:02d}.pdf"
-    html_path, warnings = build_page(cfg, args.month, photos, out_pdf)
+    html_path, warnings = month_page_pdf(cfg, args.month, photos, out_pdf)
     for w in warnings:
         print(f"warning: {w}")
     size_mb = out_pdf.stat().st_size / 1e6

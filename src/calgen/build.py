@@ -2,13 +2,12 @@
 from __future__ import annotations
 
 import json
-import shutil
 from collections import Counter
 from pathlib import Path
 
 from .config import Config
 from .manifest import Manifest, load_manifest, manifest_path, usable
-from .renderer import cover_page, month_page, write_pdf
+from .renderer import cover_page, fresh_work_dir, month_page, write_pdf
 from .report import report_path
 from .report import write_report as _report  # build._report: older name
 from .solver import load_allocation, solve
@@ -58,16 +57,6 @@ def parse_redo(spec: str) -> list[int] | None:
     except ValueError:
         return None
     return pages if all(0 <= p <= 12 for p in pages) else None
-
-
-def fresh_work_dir(out_dir: Path, name: str) -> Path:
-    """Empty out_dir/.work/<name>/ for the prepared images and HTML. One work folder per output,
-    so runs never overwrite each other's images."""
-    work = out_dir / ".work" / name
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-    return work
 
 
 def _order(keys: list[str], manifest: Manifest) -> list[str]:
@@ -129,13 +118,4 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
                    indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _report(cfg, manifest, alloc, warnings, size_mb, report_path(out_pdf))
     return out_pdf, warnings
-
-
-def build_page(cfg: Config, month: int, photos: list[Path], out_pdf: Path) -> tuple[Path, list[str]]:
-    """`calgen page`: one month page from photos picked by hand (no solving, no report).
-    The work folder is always under the project's output/. Returns (preview HTML, warnings)."""
-    work = fresh_work_dir(cfg.root / "output", out_pdf.stem)
-    res = month_page(cfg, month, photos, work)
-    html_path = write_pdf(cfg, [res.html], work, out_pdf)
-    return html_path, res.warnings
 

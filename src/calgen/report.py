@@ -2,10 +2,13 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 from .config import Config
 from .manifest import Manifest, usable
-from .solver import Allocation
+
+if TYPE_CHECKING:  # solver pulls in scipy; the report only needs the type
+    from .solver import Allocation
 
 
 def report_path(out_pdf: Path) -> Path:
