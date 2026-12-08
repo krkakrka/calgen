@@ -14,7 +14,7 @@ import io
 import json
 import re
 import warnings
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 from pathlib import Path
 
 import numpy as np
@@ -36,7 +36,7 @@ def _takeout_date(path: Path) -> date | None:
     for side in sorted(path.parent.glob(glob_escape(path.name) + ".*json")):
         try:
             ts = json.loads(side.read_text(encoding="utf-8"))["photoTakenTime"]["timestamp"]
-            return datetime.fromtimestamp(int(ts), tz=timezone.utc).date()
+            return datetime.fromtimestamp(int(ts), tz=UTC).date()
         except (OSError, ValueError, KeyError, TypeError):
             continue
     return None
@@ -54,8 +54,8 @@ def taken_date(path: Path) -> date | None:
             for tag in (0x9003, 0x9004):
                 v = exif.get(tag)
                 if v and str(v)[:4].isdigit():
-                    y, m, d = (int(x) for x in str(v)[:10].split(":"))
-                    return date(y, m, d)
+                    yy, mm, dd = (int(x) for x in str(v)[:10].split(":"))
+                    return date(yy, mm, dd)
     except (ValueError, OSError):
         pass
     d = _takeout_date(path)
@@ -153,7 +153,7 @@ def match_faces(faces, refs, cfg: Config) -> tuple[list[dict], list[str], list[s
         used.add(pid)
     boxes, people, reasons = [], [], []
     for fi, (box, _, _) in enumerate(big):
-        pid, sim = assigned.get(fi, (None, None))
+        pid, sim = assigned.get(fi, (None, None))  # type: ignore[assignment]
         entry = {"person": pid, "bbox": box}
         if sim is not None:
             entry["similarity"] = round(sim, 3)
@@ -163,7 +163,7 @@ def match_faces(faces, refs, cfg: Config) -> tuple[list[dict], list[str], list[s
         else:
             reasons.append("unknown face")
         boxes.append(entry)
-    return boxes, sorted(set(people)), sorted(set(reasons))
+    return boxes, sorted(set(people)), sorted(set(reasons))  # type: ignore[arg-type]
 
 
 # ---------------------------------------------------------------- scan
@@ -205,7 +205,7 @@ def scan(cfg: Config, manifest_path: Path, force: bool = False) -> dict:
             skipped.append(key)
             continue
         d = taken_date(f)
-        boxes, people, reasons = match_faces(engine.faces(im), refs, cfg)
+        boxes, people, reasons = match_faces(engine.faces(im), refs, cfg)  # type: ignore[union-attr]
         # No date is fine: the photo just has no month preference (see improvements.md).
         manifest[key] = {
             "width": w, "height": h, "aspect_ratio": round(w / h, 3),
@@ -299,5 +299,6 @@ def summary(manifest: dict, cfg: Config) -> str:
             counts[pid] = counts.get(pid, 0) + 1
     lines = [f"{n} photos: {len(active)} usable, {len(excluded)} excluded (duplicates/manual)",
              f"{review} need review (see needs_tagging.txt), {no_date} without a date",
-             "photos per person: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda x: -x[1]))]
+             "photos per person: " + ", ".join(f"{k} {v}"
+                                               for k, v in sorted(counts.items(), key=lambda x: -x[1]))]
     return "\n".join(lines)

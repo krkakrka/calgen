@@ -38,7 +38,7 @@ class Geometry:
     margin: float
 
     @classmethod
-    def from_config(cls, cfg: Config) -> "Geometry":
+    def from_config(cls, cfg: Config) -> Geometry:
         c = cfg.cal
         return cls(float(c["page_width_mm"]), float(c["page_height_mm"]),
                    float(c["top_binding_margin_mm"]), float(c["margin_mm"]))
@@ -87,7 +87,8 @@ def _collage(cfg: Config, photos: list[Path], x0: float, bottom: float, w: float
                 res.warnings.append(f"low resolution: {src.name} prints at {eff:.0f} DPI (< {LOW_DPI})")
             cells.append(
                 f'<div class="cell-slot" style="grid-column:span {c.span}">'
-                f'<div class="card" data-sketch="box" data-width="0.8" style="transform:rotate({c.tilt_deg}deg)">'
+                f'<div class="card" data-sketch="box" data-width="0.8" '
+                f'style="transform:rotate({c.tilt_deg}deg)">'
                 f'<img src="{out.name}" style="width:{_mm(c.photo_w)};height:{_mm(c.photo_h)}">'
                 f"</div></div>"
             )
@@ -179,7 +180,8 @@ def _sidebar(cfg: Config, month: int, x0: float, y0: float, w: float, h: float,
             res.warnings.append(f"missing photo for {fd.label}: no image in "
                                 f"{fd.photo.parent.relative_to(cfg.root)}/")
             face = (f'<div class="ring placeholder" data-sketch="circle" '
-                    f'data-arrow-to="{_tag_id(month, fd)}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">{html.escape(fd.label[:1])}</div>')
+                    f'data-arrow-to="{_tag_id(month, fd)}" style="width:{_mm(d_mm)};height:{_mm(d_mm)}">'
+                    f'{html.escape(fd.label[:1])}</div>')
         entries.append(
             f'<div class="person">{face}'
             f'<div class="pill {fd.kind}" data-sketch="tag" '
@@ -339,7 +341,7 @@ html, body { background: #fff; color: var(--ink); font-family: "Body", sans-seri
                justify-content: center; pointer-events: none; }
 .ctitle { font-family: "Display"; line-height: 1.05; text-align: center; padding: 6mm 12mm 4mm; white-space: nowrap;
           max-width: 80%; }
-"""
+"""  # noqa: E501  (CSS text: one long declaration line, kept as is)
 
 
 def write_pdf(cfg: Config, pages: list[str], work: Path, out_pdf: Path) -> Path:

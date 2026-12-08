@@ -77,7 +77,8 @@ def build(cfg: Config, out_pdf: Path, reuse: Path | None = None,
     if size_mb > 50:
         warnings.append(f"PDF is {size_mb:.1f} MB (> 50 MB upload limit): lower print_dpi or jpeg_quality")
     (out_dir / f"{out_pdf.stem}_allocation.json").write_text(
-        json.dumps({str(p): ks for p, ks in alloc.pages.items()} | {"cover_fallbacks": alloc.fallbacks, "seed": cfg.seed},
+        json.dumps({str(p): ks for p, ks in alloc.pages.items()}
+                   | {"cover_fallbacks": alloc.fallbacks, "seed": cfg.seed},
                    indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     _report(cfg, manifest, alloc, warnings, size_mb, report_path(out_pdf))
     return out_pdf, warnings
@@ -114,10 +115,10 @@ def _report(cfg: Config, manifest: dict, alloc: Allocation, warnings: list[str],
     L += [f"Used photos still flagged needs_review: {len(review)}", ""]
 
     L += ["PAGES (photo: points per rule)"]
-    for p in range(13):
-        title = "Cover" if p == 0 else f"Month {p:02d}"
+    for page in range(13):
+        title = "Cover" if page == 0 else f"Month {page:02d}"
         L.append(f"  {title}:")
-        for k in alloc.pages[p]:
+        for k in alloc.pages[page]:
             pts = alloc.scores[k]
             who = ", ".join(names.get(u, u) for u in manifest[k]["people"]) or "—"
             detail = " ".join(f"{r}={v:+g}" for r, v in pts.items() if v)

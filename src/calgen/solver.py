@@ -239,7 +239,8 @@ def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
                options={"time_limit": time_limit, "mip_rel_gap": 0.005, "disp": False})
     if res.x is None:
         raise RuntimeError(f"Solver found no allocation: {res.message}" +
-                           (" (the kept pages may no longer fit the rules; try without --redo)" if fixed else ""))
+                           (" (the kept pages may no longer fit the rules; try without --redo)"
+                            if fixed else ""))
 
     x = res.x
     pages: dict[int, list[str]] = {p: [] for p in PAGES}
@@ -254,5 +255,6 @@ def solve(cfg: Config, manifest: dict, time_limit: float = 120.0,
     targets = {u: total * weights[u] / W for u in quota_people}
     alloc = Allocation(pages, fallbacks, scores, targets)
     if res.status != 0:
-        alloc.warnings.append(f"solver stopped early ({res.message.strip()}); result is good but may not be optimal")
+        alloc.warnings.append(f"solver stopped early ({res.message.strip()}); "
+                              "result is good but may not be optimal")
     return alloc
