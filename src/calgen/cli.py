@@ -14,6 +14,8 @@ from .config import load_config
 
 def cmd_page(args: argparse.Namespace) -> int:
     from .build import build_page
+    from .images import oriented_size
+    from .layout import CELLS, cells_needed
 
     cfg = load_config(args.config)
     if not 1 <= args.month <= 12:
@@ -24,9 +26,6 @@ def cmd_page(args: argparse.Namespace) -> int:
     if missing:
         print("Photo(s) not found:\n  " + "\n  ".join(map(str, missing)), file=sys.stderr)
         return 2
-    from .images import oriented_size
-    from .layout import CELLS, cells_needed
-
     need = cells_needed([w / h for w, h in (oriented_size(p) for p in photos)])
     if need > CELLS:
         print(f"Photos need {need} cells, a page has {CELLS} "
