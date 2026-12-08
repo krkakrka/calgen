@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./heldout/**)",
+      "Edit(./heldout/**)",
+      "Bash(cat heldout/*)",
+      "Bash(cat ./heldout/*)"
+    ]
+  }
+}

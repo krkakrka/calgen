@@ -12,7 +12,8 @@ Rules:
 - Work on the branch named in your brief. Create it from the current HEAD if it does not exist.
   Never commit to `main`, never merge, never push unless the brief says so.
 - Do only the requested change. No drive-by refactors, no new dependencies without a stated reason.
-- Never read, search for, or ask for the held-out tests. They live outside the repo on purpose.
+- Never read, search, list or quote anything in `heldout/` except `heldout/FROZEN_API.txt`.
+  You may run `scripts/heldout.sh`, which prints only counts and failing test names.
   If you are given their failing test names, fix the behaviour the name describes, using the spec.
 - Keep every public name listed in your brief importable from the same module path.
 - Keep `from __future__ import annotations` at the top of every module.

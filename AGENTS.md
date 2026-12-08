@@ -99,15 +99,25 @@ Changes are made by a small set of agents with separate roles. Definitions are i
 
 1. **Spec.** The change is described in `spec.md` (or a short brief that points to it).
 2. **Test-writer** (`test-writer`). Writes held-out tests from the spec, the README and public
-   signatures. They are stored outside the repo, so implementers never see them.
+   signatures. They live in `heldout/`, which implementers must not read (see below).
 3. **Implementer** (`implementer`). Makes the change on a branch, against the visible `tests/`.
-4. **Held-out run.** The orchestrator runs the held-out suite against the branch. It passes back only
+4. **Held-out run.** `scripts/heldout.sh` runs the held-out suite against the branch. It prints only
    pass/fail counts and the names of failing tests, never the test code.
 5. **Reviewer** (`reviewer`). Reads the diff independently, with read-only tools, and reports findings.
 6. **Human.** Reads the PR and merges, or not.
 
 Why held-out tests: if the implementer can read the tests it is checked against, it can fit the code
 to those tests instead of to the spec. Hidden tests measure whether the change does what the spec says.
+
+### `heldout/` is off limits
+
+Unless your brief says you are the test-writer, do not open, search, list, copy or quote anything in
+`heldout/`, by any tool, including shell commands and `git show`. The one exception is
+`heldout/FROZEN_API.txt`, the list of names that must stay importable. You may run
+`scripts/heldout.sh` and use its output. Never change the script to show more.
+
+This is a rule, backed by `.claude/settings.json` (denies reading and editing the folder in Claude
+Code), `.ignore` and `.cursorignore`. Those files stop accidental reads; they are not a sandbox.
 
 Each step's results (visible tests, held-out pass/total, reviewer findings) are logged in
 `docs/agent-log.md`.
