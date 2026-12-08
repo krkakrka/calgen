@@ -1,0 +1,6220 @@
+{
+ "seeds": 5,
+ "time_limit": 30.0,
+ "wall_seconds": 81.95774487499148,
+ "scenarios": [
+  {
+   "name": "easy",
+   "about": "big pool, mostly dated, mostly group photos, even months",
+   "n_photos": 300,
+   "undated": 0.2,
+   "people_k": [
+    0.05,
+    0.15,
+    0.35,
+    0.3,
+    0.15
+   ],
+   "landscape": 0.4,
+   "months": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rare_photos": 12,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  },
+  {
+   "name": "realistic",
+   "about": "~58% undated (like the real first set), mixed group sizes, seasonal months",
+   "n_photos": 300,
+   "undated": 0.58,
+   "people_k": [
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "landscape": 0.5,
+   "months": [
+    0.5,
+    0.4,
+    0.5,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.5,
+    1.5
+   ],
+   "rare_photos": 6,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  },
+  {
+   "name": "tight",
+   "about": "70 photos for 56-160 slots, so almost everything must be used",
+   "n_photos": 70,
+   "undated": 0.58,
+   "people_k": [
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "landscape": 0.5,
+   "months": [
+    0.5,
+    0.4,
+    0.5,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.5,
+    1.5
+   ],
+   "rare_photos": 2,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  },
+  {
+   "name": "solo-heavy",
+   "about": "half the photos show one person; one child is in most photos",
+   "n_photos": 300,
+   "undated": 0.58,
+   "people_k": [
+    0.15,
+    0.5,
+    0.2,
+    0.1,
+    0.05
+   ],
+   "landscape": 0.5,
+   "months": [
+    0.5,
+    0.4,
+    0.5,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.5,
+    1.5
+   ],
+   "rare_photos": 4,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {
+    "dovile": 3.5
+   }
+  },
+  {
+   "name": "month-gaps",
+   "about": "70% undated and no dated photos at all for Feb, Mar, Nov",
+   "n_photos": 250,
+   "undated": 0.7,
+   "people_k": [
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "landscape": 0.5,
+   "months": [
+    0.5,
+    0.0,
+    0.0,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.0,
+    1.5
+   ],
+   "rare_photos": 4,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  },
+  {
+   "name": "landscape-heavy",
+   "about": "85% horizontal photos, so a month page holds at most 4-5 photos",
+   "n_photos": 300,
+   "undated": 0.58,
+   "people_k": [
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "landscape": 0.85,
+   "months": [
+    0.5,
+    0.4,
+    0.5,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.5,
+    1.5
+   ],
+   "rare_photos": 5,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  },
+  {
+   "name": "large",
+   "about": "600 photos, realistic mix (solver size / time stress)",
+   "n_photos": 600,
+   "undated": 0.58,
+   "people_k": [
+    0.1,
+    0.3,
+    0.3,
+    0.2,
+    0.1
+   ],
+   "landscape": 0.5,
+   "months": [
+    0.5,
+    0.4,
+    0.5,
+    0.7,
+    1.0,
+    1.3,
+    2.0,
+    1.8,
+    1.0,
+    0.7,
+    0.5,
+    1.5
+   ],
+   "rare_photos": 10,
+   "high": 0.05,
+   "low": 0.03,
+   "popularity": {}
+  }
+ ],
+ "runs": [
+  {
+   "scenario": "easy",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9555555555555556,
+    "month_match_slots": 0.945054945054945,
+    "month_hits": 86,
+    "month_hits_ceiling": 94,
+    "month_match_of_ceiling": 0.9148936170212766,
+    "month_slots": 91,
+    "dated_on_month_pages": 90,
+    "fair_max_abs_dev": 19.4,
+    "fair_mean_abs_dev": 7.840000000000002,
+    "fair_share_error": 0.06901408450704227,
+    "per_person": {
+     "aldona": {
+      "appearances": 64,
+      "target": 56.8,
+      "dev": 7.2
+     },
+     "bronius": {
+      "appearances": 57,
+      "target": 56.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 85,
+      "target": 85.2,
+      "dev": -0.2
+     },
+     "eimantas": {
+      "appearances": 69,
+      "target": 56.8,
+      "dev": 12.2
+     },
+     "gene": {
+      "appearances": 9,
+      "target": 28.4,
+      "dev": -19.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.048076923076923,
+    "solo_or_none_share": 0.009615384615384616,
+    "photos_used": 104,
+    "rare_photos_used": 9,
+    "rare_photos_available": 12,
+    "photo_points": 942.0,
+    "objective": 863.6,
+    "seconds": 3.290025749942288,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.676056338028169,
+    "month_match_slots": 0.676056338028169,
+    "month_hits": 48,
+    "month_hits_ceiling": 94,
+    "month_match_of_ceiling": 0.5106382978723404,
+    "month_slots": 71,
+    "dated_on_month_pages": 71,
+    "fair_max_abs_dev": 22.7,
+    "fair_mean_abs_dev": 12.319999999999999,
+    "fair_share_error": 0.11984435797665369,
+    "per_person": {
+     "aldona": {
+      "appearances": 59,
+      "target": 51.4,
+      "dev": 7.6
+     },
+     "bronius": {
+      "appearances": 58,
+      "target": 51.4,
+      "dev": 6.6
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 77.1,
+      "dev": -8.1
+     },
+     "eimantas": {
+      "appearances": 68,
+      "target": 51.4,
+      "dev": 16.6
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 25.7,
+      "dev": -22.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.5185185185185186,
+    "solo_or_none_share": 0.0,
+    "photos_used": 81,
+    "rare_photos_used": 3,
+    "rare_photos_available": 12,
+    "photo_points": 780.0,
+    "objective": 606.8,
+    "seconds": 0.0071330840000882745,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.045454545454545456,
+    "month_match_slots": 0.034482758620689655,
+    "month_hits": 2,
+    "month_hits_ceiling": 94,
+    "month_match_of_ceiling": 0.02127659574468085,
+    "month_slots": 58,
+    "dated_on_month_pages": 44,
+    "fair_max_abs_dev": 9.399999999999999,
+    "fair_mean_abs_dev": 7.44,
+    "fair_share_error": 0.14090909090909093,
+    "per_person": {
+     "aldona": {
+      "appearances": 34,
+      "target": 26.4,
+      "dev": 7.6
+     },
+     "bronius": {
+      "appearances": 17,
+      "target": 26.4,
+      "dev": -9.4
+     },
+     "dovile": {
+      "appearances": 43,
+      "target": 39.6,
+      "dev": 3.4
+     },
+     "eimantas": {
+      "appearances": 34,
+      "target": 26.4,
+      "dev": 7.6
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 13.2,
+      "dev": -9.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.3134328358208953,
+    "solo_or_none_share": 0.22388059701492538,
+    "photos_used": 67,
+    "rare_photos_used": 4,
+    "rare_photos_available": 12,
+    "photo_points": 275.0,
+    "objective": 150.6,
+    "seconds": 0.0005867920117452741,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9891304347826086,
+    "month_match_slots": 0.9680851063829787,
+    "month_hits": 91,
+    "month_hits_ceiling": 95,
+    "month_match_of_ceiling": 0.9578947368421052,
+    "month_slots": 94,
+    "dated_on_month_pages": 92,
+    "fair_max_abs_dev": 19.5,
+    "fair_mean_abs_dev": 7.8,
+    "fair_share_error": 0.06842105263157895,
+    "per_person": {
+     "aldona": {
+      "appearances": 63,
+      "target": 57.0,
+      "dev": 6.0
+     },
+     "bronius": {
+      "appearances": 57,
+      "target": 57.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 86,
+      "target": 85.5,
+      "dev": 0.5
+     },
+     "eimantas": {
+      "appearances": 70,
+      "target": 57.0,
+      "dev": 13.0
+     },
+     "gene": {
+      "appearances": 9,
+      "target": 28.5,
+      "dev": -19.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9,
+    "solo_or_none_share": 0.00909090909090909,
+    "photos_used": 110,
+    "rare_photos_used": 9,
+    "rare_photos_available": 12,
+    "photo_points": 958.0,
+    "objective": 880.0,
+    "seconds": 1.5883813749533147,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6349206349206349,
+    "month_match_slots": 0.6060606060606061,
+    "month_hits": 40,
+    "month_hits_ceiling": 95,
+    "month_match_of_ceiling": 0.42105263157894735,
+    "month_slots": 66,
+    "dated_on_month_pages": 63,
+    "fair_max_abs_dev": 16.7,
+    "fair_mean_abs_dev": 10.719999999999999,
+    "fair_share_error": 0.10850202429149797,
+    "per_person": {
+     "aldona": {
+      "appearances": 60,
+      "target": 49.4,
+      "dev": 10.6
+     },
+     "bronius": {
+      "appearances": 53,
+      "target": 49.4,
+      "dev": 3.6
+     },
+     "dovile": {
+      "appearances": 64,
+      "target": 74.1,
+      "dev": -10.1
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 49.4,
+      "dev": 12.6
+     },
+     "gene": {
+      "appearances": 8,
+      "target": 24.7,
+      "dev": -16.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.4430379746835444,
+    "solo_or_none_share": 0.0,
+    "photos_used": 79,
+    "rare_photos_used": 8,
+    "rare_photos_available": 12,
+    "photo_points": 745.0,
+    "objective": 637.8,
+    "seconds": 0.007207875023595989,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.020833333333333332,
+    "month_match_slots": 0.01639344262295082,
+    "month_hits": 1,
+    "month_hits_ceiling": 95,
+    "month_match_of_ceiling": 0.010526315789473684,
+    "month_slots": 61,
+    "dated_on_month_pages": 48,
+    "fair_max_abs_dev": 13.399999999999999,
+    "fair_mean_abs_dev": 7.119999999999999,
+    "fair_share_error": 0.12027027027027025,
+    "per_person": {
+     "aldona": {
+      "appearances": 43,
+      "target": 29.6,
+      "dev": 13.4
+     },
+     "bronius": {
+      "appearances": 28,
+      "target": 29.6,
+      "dev": -1.6
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 44.4,
+      "dev": -3.4
+     },
+     "eimantas": {
+      "appearances": 34,
+      "target": 29.6,
+      "dev": 4.4
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 14.8,
+      "dev": -12.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.3943661971830985,
+    "solo_or_none_share": 0.16901408450704225,
+    "photos_used": 71,
+    "rare_photos_used": 2,
+    "rare_photos_available": 12,
+    "photo_points": 317.0,
+    "objective": 245.8,
+    "seconds": 0.00064504100009799,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9883720930232558,
+    "month_match_slots": 0.9550561797752809,
+    "month_hits": 85,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.8854166666666666,
+    "month_slots": 89,
+    "dated_on_month_pages": 86,
+    "fair_max_abs_dev": 19.0,
+    "fair_mean_abs_dev": 7.6,
+    "fair_share_error": 0.06551724137931035,
+    "per_person": {
+     "aldona": {
+      "appearances": 69,
+      "target": 58.0,
+      "dev": 11.0
+     },
+     "bronius": {
+      "appearances": 58,
+      "target": 58.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 87,
+      "target": 87.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 66,
+      "target": 58.0,
+      "dev": 8.0
+     },
+     "gene": {
+      "appearances": 10,
+      "target": 29.0,
+      "dev": -19.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.196078431372549,
+    "solo_or_none_share": 0.0,
+    "photos_used": 102,
+    "rare_photos_used": 10,
+    "rare_photos_available": 12,
+    "photo_points": 968.0,
+    "objective": 892.0,
+    "seconds": 3.074306499911472,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6363636363636364,
+    "month_match_slots": 0.6268656716417911,
+    "month_hits": 42,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.4375,
+    "month_slots": 67,
+    "dated_on_month_pages": 66,
+    "fair_max_abs_dev": 19.4,
+    "fair_mean_abs_dev": 11.760000000000002,
+    "fair_share_error": 0.115748031496063,
+    "per_person": {
+     "aldona": {
+      "appearances": 69,
+      "target": 50.8,
+      "dev": 18.2
+     },
+     "bronius": {
+      "appearances": 47,
+      "target": 50.8,
+      "dev": -3.8
+     },
+     "dovile": {
+      "appearances": 70,
+      "target": 76.2,
+      "dev": -6.2
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 50.8,
+      "dev": 11.2
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 25.4,
+      "dev": -19.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.5949367088607596,
+    "solo_or_none_share": 0.0,
+    "photos_used": 79,
+    "rare_photos_used": 6,
+    "rare_photos_available": 12,
+    "photo_points": 784.0,
+    "objective": 616.4,
+    "seconds": 0.007321832934394479,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.11320754716981132,
+    "month_match_slots": 0.0967741935483871,
+    "month_hits": 6,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.0625,
+    "month_slots": 62,
+    "dated_on_month_pages": 53,
+    "fair_max_abs_dev": 17.3,
+    "fair_mean_abs_dev": 11.12,
+    "fair_share_error": 0.1519125683060109,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 36.6,
+      "dev": 14.4
+     },
+     "bronius": {
+      "appearances": 32,
+      "target": 36.6,
+      "dev": -4.6
+     },
+     "dovile": {
+      "appearances": 49,
+      "target": 54.9,
+      "dev": -5.9
+     },
+     "eimantas": {
+      "appearances": 50,
+      "target": 36.6,
+      "dev": 13.4
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 18.3,
+      "dev": -17.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.788732394366197,
+    "solo_or_none_share": 0.16901408450704225,
+    "photos_used": 71,
+    "rare_photos_used": 1,
+    "rare_photos_available": 12,
+    "photo_points": 411.0,
+    "objective": 249.8,
+    "seconds": 0.00047500000800937414,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.989247311827957,
+    "month_match_slots": 0.9787234042553191,
+    "month_hits": 92,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.9583333333333334,
+    "month_slots": 94,
+    "dated_on_month_pages": 93,
+    "fair_max_abs_dev": 21.6,
+    "fair_mean_abs_dev": 8.72,
+    "fair_share_error": 0.07622377622377623,
+    "per_person": {
+     "aldona": {
+      "appearances": 71,
+      "target": 57.2,
+      "dev": 13.8
+     },
+     "bronius": {
+      "appearances": 57,
+      "target": 57.2,
+      "dev": -0.2
+     },
+     "dovile": {
+      "appearances": 86,
+      "target": 85.8,
+      "dev": 0.2
+     },
+     "eimantas": {
+      "appearances": 65,
+      "target": 57.2,
+      "dev": 7.8
+     },
+     "gene": {
+      "appearances": 7,
+      "target": 28.6,
+      "dev": -21.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.926605504587156,
+    "solo_or_none_share": 0.0,
+    "photos_used": 109,
+    "rare_photos_used": 7,
+    "rare_photos_available": 12,
+    "photo_points": 970.0,
+    "objective": 882.8,
+    "seconds": 2.018015000037849,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.7903225806451613,
+    "month_match_slots": 0.6901408450704225,
+    "month_hits": 49,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.5104166666666666,
+    "month_slots": 71,
+    "dated_on_month_pages": 62,
+    "fair_max_abs_dev": 19.3,
+    "fair_mean_abs_dev": 13.120000000000001,
+    "fair_share_error": 0.12964426877470359,
+    "per_person": {
+     "aldona": {
+      "appearances": 67,
+      "target": 50.6,
+      "dev": 16.4
+     },
+     "bronius": {
+      "appearances": 44,
+      "target": 50.6,
+      "dev": -6.6
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 75.9,
+      "dev": -6.9
+     },
+     "eimantas": {
+      "appearances": 67,
+      "target": 50.6,
+      "dev": 16.4
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 25.3,
+      "dev": -19.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.451219512195122,
+    "solo_or_none_share": 0.0,
+    "photos_used": 82,
+    "rare_photos_used": 6,
+    "rare_photos_available": 12,
+    "photo_points": 784.0,
+    "objective": 602.8,
+    "seconds": 0.0069225000916048884,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.05660377358490566,
+    "month_match_slots": 0.047619047619047616,
+    "month_hits": 3,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.03125,
+    "month_slots": 63,
+    "dated_on_month_pages": 53,
+    "fair_max_abs_dev": 13.9,
+    "fair_mean_abs_dev": 6.279999999999999,
+    "fair_share_error": 0.09874213836477987,
+    "per_person": {
+     "aldona": {
+      "appearances": 42,
+      "target": 31.8,
+      "dev": 10.2
+     },
+     "bronius": {
+      "appearances": 30,
+      "target": 31.8,
+      "dev": -1.8
+     },
+     "dovile": {
+      "appearances": 49,
+      "target": 47.7,
+      "dev": 1.3
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 31.8,
+      "dev": 4.2
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 15.9,
+      "dev": -13.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.2666666666666666,
+    "solo_or_none_share": 0.18666666666666668,
+    "photos_used": 75,
+    "rare_photos_used": 2,
+    "rare_photos_available": 12,
+    "photo_points": 340.0,
+    "objective": 227.2,
+    "seconds": 0.0005400419468060136,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.978494623655914,
+    "month_match_slots": 0.978494623655914,
+    "month_hits": 91,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.9479166666666666,
+    "month_slots": 93,
+    "dated_on_month_pages": 93,
+    "fair_max_abs_dev": 21.3,
+    "fair_mean_abs_dev": 8.88,
+    "fair_share_error": 0.07326732673267328,
+    "per_person": {
+     "aldona": {
+      "appearances": 68,
+      "target": 60.6,
+      "dev": 7.4
+     },
+     "bronius": {
+      "appearances": 61,
+      "target": 60.6,
+      "dev": 0.4
+     },
+     "dovile": {
+      "appearances": 90,
+      "target": 90.9,
+      "dev": -0.9
+     },
+     "eimantas": {
+      "appearances": 75,
+      "target": 60.6,
+      "dev": 14.4
+     },
+     "gene": {
+      "appearances": 9,
+      "target": 30.3,
+      "dev": -21.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.0458715596330275,
+    "solo_or_none_share": 0.0,
+    "photos_used": 109,
+    "rare_photos_used": 9,
+    "rare_photos_available": 12,
+    "photo_points": 973.0,
+    "objective": 884.2,
+    "seconds": 1.1107458749320358,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.676923076923077,
+    "month_match_slots": 0.6567164179104478,
+    "month_hits": 44,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.4583333333333333,
+    "month_slots": 67,
+    "dated_on_month_pages": 65,
+    "fair_max_abs_dev": 19.7,
+    "fair_mean_abs_dev": 10.879999999999999,
+    "fair_share_error": 0.10583657587548637,
+    "per_person": {
+     "aldona": {
+      "appearances": 63,
+      "target": 51.4,
+      "dev": 11.6
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 51.4,
+      "dev": -3.4
+     },
+     "dovile": {
+      "appearances": 73,
+      "target": 77.1,
+      "dev": -4.1
+     },
+     "eimantas": {
+      "appearances": 67,
+      "target": 51.4,
+      "dev": 15.6
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 25.7,
+      "dev": -19.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.628205128205128,
+    "solo_or_none_share": 0.0,
+    "photos_used": 78,
+    "rare_photos_used": 6,
+    "rare_photos_available": 12,
+    "photo_points": 759.0,
+    "objective": 600.2,
+    "seconds": 0.007193166995421052,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "easy",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.125,
+    "month_match_slots": 0.09375,
+    "month_hits": 6,
+    "month_hits_ceiling": 96,
+    "month_match_of_ceiling": 0.0625,
+    "month_slots": 64,
+    "dated_on_month_pages": 48,
+    "fair_max_abs_dev": 11.7,
+    "fair_mean_abs_dev": 7.280000000000001,
+    "fair_share_error": 0.10898203592814373,
+    "per_person": {
+     "aldona": {
+      "appearances": 41,
+      "target": 33.4,
+      "dev": 7.6
+     },
+     "bronius": {
+      "appearances": 28,
+      "target": 33.4,
+      "dev": -5.4
+     },
+     "dovile": {
+      "appearances": 49,
+      "target": 50.1,
+      "dev": -1.1
+     },
+     "eimantas": {
+      "appearances": 44,
+      "target": 33.4,
+      "dev": 10.6
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 16.7,
+      "dev": -11.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.493150684931507,
+    "solo_or_none_share": 0.1780821917808219,
+    "photos_used": 73,
+    "rare_photos_used": 5,
+    "rare_photos_available": 12,
+    "photo_points": 357.0,
+    "objective": 234.2,
+    "seconds": 0.000497999950312078,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9615384615384616,
+    "month_match_slots": 0.6329113924050633,
+    "month_hits": 50,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.7352941176470589,
+    "month_slots": 79,
+    "dated_on_month_pages": 52,
+    "fair_max_abs_dev": 17.9,
+    "fair_mean_abs_dev": 7.160000000000001,
+    "fair_share_error": 0.07489539748953976,
+    "per_person": {
+     "aldona": {
+      "appearances": 55,
+      "target": 47.8,
+      "dev": 7.2
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 47.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 74,
+      "target": 71.7,
+      "dev": 2.3
+     },
+     "eimantas": {
+      "appearances": 56,
+      "target": 47.8,
+      "dev": 8.2
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 23.9,
+      "dev": -17.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.891304347826087,
+    "solo_or_none_share": 0.021739130434782608,
+    "photos_used": 92,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 728.0,
+    "objective": 656.4,
+    "seconds": 1.5915722919162363,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5909090909090909,
+    "month_match_slots": 0.4,
+    "month_hits": 26,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.38235294117647056,
+    "month_slots": 65,
+    "dated_on_month_pages": 44,
+    "fair_max_abs_dev": 20.8,
+    "fair_mean_abs_dev": 10.720000000000002,
+    "fair_share_error": 0.11754385964912283,
+    "per_person": {
+     "aldona": {
+      "appearances": 56,
+      "target": 45.6,
+      "dev": 10.4
+     },
+     "bronius": {
+      "appearances": 41,
+      "target": 45.6,
+      "dev": -4.6
+     },
+     "dovile": {
+      "appearances": 67,
+      "target": 68.4,
+      "dev": -1.4
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 45.6,
+      "dev": 16.4
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 22.8,
+      "dev": -20.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.3421052631578947,
+    "solo_or_none_share": 0.0,
+    "photos_used": 76,
+    "rare_photos_used": 2,
+    "rare_photos_available": 6,
+    "photo_points": 638.0,
+    "objective": 480.79999999999995,
+    "seconds": 0.006200416944921017,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0,
+    "month_match_slots": 0.0,
+    "month_hits": 0,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.0,
+    "month_slots": 58,
+    "dated_on_month_pages": 19,
+    "fair_max_abs_dev": 9.5,
+    "fair_mean_abs_dev": 5.4,
+    "fair_share_error": 0.11739130434782609,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 23.0,
+      "dev": 4.0
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 23.0,
+      "dev": -4.0
+     },
+     "dovile": {
+      "appearances": 38,
+      "target": 34.5,
+      "dev": 3.5
+     },
+     "eimantas": {
+      "appearances": 29,
+      "target": 23.0,
+      "dev": 6.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.5,
+      "dev": -9.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.8507462686567164,
+    "solo_or_none_share": 0.44776119402985076,
+    "photos_used": 67,
+    "rare_photos_used": 2,
+    "rare_photos_available": 6,
+    "photo_points": 166.0,
+    "objective": 62.0,
+    "seconds": 0.0005022920668125153,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.7105263157894737,
+    "month_hits": 54,
+    "month_hits_ceiling": 71,
+    "month_match_of_ceiling": 0.7605633802816901,
+    "month_slots": 76,
+    "dated_on_month_pages": 54,
+    "fair_max_abs_dev": 16.5,
+    "fair_mean_abs_dev": 6.6,
+    "fair_share_error": 0.07333333333333333,
+    "per_person": {
+     "aldona": {
+      "appearances": 49,
+      "target": 45.0,
+      "dev": 4.0
+     },
+     "bronius": {
+      "appearances": 45,
+      "target": 45.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 70,
+      "target": 67.5,
+      "dev": 2.5
+     },
+     "eimantas": {
+      "appearances": 55,
+      "target": 45.0,
+      "dev": 10.0
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 22.5,
+      "dev": -16.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.852272727272727,
+    "solo_or_none_share": 0.011363636363636364,
+    "photos_used": 88,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 721.0,
+    "objective": 655.0,
+    "seconds": 1.613463082932867,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.625,
+    "month_match_slots": 0.3787878787878788,
+    "month_hits": 25,
+    "month_hits_ceiling": 71,
+    "month_match_of_ceiling": 0.352112676056338,
+    "month_slots": 66,
+    "dated_on_month_pages": 40,
+    "fair_max_abs_dev": 17.5,
+    "fair_mean_abs_dev": 10.4,
+    "fair_share_error": 0.12093023255813953,
+    "per_person": {
+     "aldona": {
+      "appearances": 53,
+      "target": 43.0,
+      "dev": 10.0
+     },
+     "bronius": {
+      "appearances": 38,
+      "target": 43.0,
+      "dev": -5.0
+     },
+     "dovile": {
+      "appearances": 61,
+      "target": 64.5,
+      "dev": -3.5
+     },
+     "eimantas": {
+      "appearances": 59,
+      "target": 43.0,
+      "dev": 16.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 21.5,
+      "dev": -17.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.1818181818181817,
+    "solo_or_none_share": 0.0,
+    "photos_used": 77,
+    "rare_photos_used": 4,
+    "rare_photos_available": 6,
+    "photo_points": 632.0,
+    "objective": 528.0,
+    "seconds": 0.006098083918914199,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.125,
+    "month_match_slots": 0.05172413793103448,
+    "month_hits": 3,
+    "month_hits_ceiling": 71,
+    "month_match_of_ceiling": 0.04225352112676056,
+    "month_slots": 58,
+    "dated_on_month_pages": 24,
+    "fair_max_abs_dev": 9.8,
+    "fair_mean_abs_dev": 6.959999999999999,
+    "fair_share_error": 0.17755102040816326,
+    "per_person": {
+     "aldona": {
+      "appearances": 26,
+      "target": 19.6,
+      "dev": 6.4
+     },
+     "bronius": {
+      "appearances": 12,
+      "target": 19.6,
+      "dev": -7.6
+     },
+     "dovile": {
+      "appearances": 36,
+      "target": 29.4,
+      "dev": 6.6
+     },
+     "eimantas": {
+      "appearances": 24,
+      "target": 19.6,
+      "dev": 4.4
+     },
+     "gene": {
+      "appearances": 0,
+      "target": 9.8,
+      "dev": -9.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.608695652173913,
+    "solo_or_none_share": 0.5072463768115942,
+    "photos_used": 69,
+    "rare_photos_used": 0,
+    "rare_photos_available": 6,
+    "photo_points": 144.0,
+    "objective": 24.400000000000006,
+    "seconds": 0.000637458055280149,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.631578947368421,
+    "month_hits": 48,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.7058823529411765,
+    "month_slots": 76,
+    "dated_on_month_pages": 48,
+    "fair_max_abs_dev": 17.6,
+    "fair_mean_abs_dev": 7.12,
+    "fair_share_error": 0.07542372881355933,
+    "per_person": {
+     "aldona": {
+      "appearances": 54,
+      "target": 47.2,
+      "dev": 6.8
+     },
+     "bronius": {
+      "appearances": 47,
+      "target": 47.2,
+      "dev": -0.2
+     },
+     "dovile": {
+      "appearances": 71,
+      "target": 70.8,
+      "dev": 0.2
+     },
+     "eimantas": {
+      "appearances": 58,
+      "target": 47.2,
+      "dev": 10.8
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 23.6,
+      "dev": -17.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.8369565217391304,
+    "solo_or_none_share": 0.021739130434782608,
+    "photos_used": 92,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 704.0,
+    "objective": 632.8,
+    "seconds": 2.202789750066586,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5714285714285714,
+    "month_match_slots": 0.3125,
+    "month_hits": 20,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.29411764705882354,
+    "month_slots": 64,
+    "dated_on_month_pages": 35,
+    "fair_max_abs_dev": 20.2,
+    "fair_mean_abs_dev": 9.679999999999998,
+    "fair_share_error": 0.10900900900900899,
+    "per_person": {
+     "aldona": {
+      "appearances": 57,
+      "target": 44.4,
+      "dev": 12.6
+     },
+     "bronius": {
+      "appearances": 43,
+      "target": 44.4,
+      "dev": -1.4
+     },
+     "dovile": {
+      "appearances": 64,
+      "target": 66.6,
+      "dev": -2.6
+     },
+     "eimantas": {
+      "appearances": 56,
+      "target": 44.4,
+      "dev": 11.6
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 22.2,
+      "dev": -20.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.2972972972972974,
+    "solo_or_none_share": 0.0,
+    "photos_used": 74,
+    "rare_photos_used": 2,
+    "rare_photos_available": 6,
+    "photo_points": 597.0,
+    "objective": 450.20000000000005,
+    "seconds": 0.006367958034388721,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.15789473684210525,
+    "month_match_slots": 0.05263157894736842,
+    "month_hits": 3,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.04411764705882353,
+    "month_slots": 57,
+    "dated_on_month_pages": 19,
+    "fair_max_abs_dev": 10.4,
+    "fair_mean_abs_dev": 7.279999999999999,
+    "fair_share_error": 0.15964912280701754,
+    "per_person": {
+     "aldona": {
+      "appearances": 29,
+      "target": 22.8,
+      "dev": 6.2
+     },
+     "bronius": {
+      "appearances": 15,
+      "target": 22.8,
+      "dev": -7.8
+     },
+     "dovile": {
+      "appearances": 37,
+      "target": 34.2,
+      "dev": 2.8
+     },
+     "eimantas": {
+      "appearances": 32,
+      "target": 22.8,
+      "dev": 9.2
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 11.4,
+      "dev": -10.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.8484848484848484,
+    "solo_or_none_share": 0.36363636363636365,
+    "photos_used": 66,
+    "rare_photos_used": 1,
+    "rare_photos_available": 6,
+    "photo_points": 208.0,
+    "objective": 85.19999999999999,
+    "seconds": 0.0005251660477370024,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9565217391304348,
+    "month_match_slots": 0.5569620253164557,
+    "month_hits": 44,
+    "month_hits_ceiling": 65,
+    "month_match_of_ceiling": 0.676923076923077,
+    "month_slots": 79,
+    "dated_on_month_pages": 46,
+    "fair_max_abs_dev": 18.3,
+    "fair_mean_abs_dev": 7.56,
+    "fair_share_error": 0.07777777777777777,
+    "per_person": {
+     "aldona": {
+      "appearances": 54,
+      "target": 48.6,
+      "dev": 5.4
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 48.6,
+      "dev": -0.6
+     },
+     "dovile": {
+      "appearances": 73,
+      "target": 72.9,
+      "dev": 0.1
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 48.6,
+      "dev": 13.4
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 24.3,
+      "dev": -18.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9130434782608696,
+    "solo_or_none_share": 0.021739130434782608,
+    "photos_used": 92,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 749.0,
+    "objective": 673.4,
+    "seconds": 3.8045497920829803,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5757575757575758,
+    "month_match_slots": 0.2923076923076923,
+    "month_hits": 19,
+    "month_hits_ceiling": 65,
+    "month_match_of_ceiling": 0.2923076923076923,
+    "month_slots": 65,
+    "dated_on_month_pages": 33,
+    "fair_max_abs_dev": 18.8,
+    "fair_mean_abs_dev": 9.120000000000001,
+    "fair_share_error": 0.09579831932773111,
+    "per_person": {
+     "aldona": {
+      "appearances": 58,
+      "target": 47.6,
+      "dev": 10.4
+     },
+     "bronius": {
+      "appearances": 46,
+      "target": 47.6,
+      "dev": -1.6
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 71.4,
+      "dev": -2.4
+     },
+     "eimantas": {
+      "appearances": 60,
+      "target": 47.6,
+      "dev": 12.4
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 23.8,
+      "dev": -18.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.4,
+    "solo_or_none_share": 0.0,
+    "photos_used": 75,
+    "rare_photos_used": 5,
+    "rare_photos_available": 6,
+    "photo_points": 649.0,
+    "objective": 507.79999999999995,
+    "seconds": 0.006219375063665211,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.19047619047619047,
+    "month_match_slots": 0.06779661016949153,
+    "month_hits": 4,
+    "month_hits_ceiling": 65,
+    "month_match_of_ceiling": 0.06153846153846154,
+    "month_slots": 59,
+    "dated_on_month_pages": 21,
+    "fair_max_abs_dev": 12.6,
+    "fair_mean_abs_dev": 5.5200000000000005,
+    "fair_share_error": 0.10147058823529412,
+    "per_person": {
+     "aldona": {
+      "appearances": 32,
+      "target": 27.2,
+      "dev": 4.8
+     },
+     "bronius": {
+      "appearances": 26,
+      "target": 27.2,
+      "dev": -1.2
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 40.8,
+      "dev": 3.2
+     },
+     "eimantas": {
+      "appearances": 33,
+      "target": 27.2,
+      "dev": 5.8
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 13.6,
+      "dev": -12.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0428571428571427,
+    "solo_or_none_share": 0.34285714285714286,
+    "photos_used": 70,
+    "rare_photos_used": 1,
+    "rare_photos_available": 6,
+    "photo_points": 222.0,
+    "objective": 116.80000000000001,
+    "seconds": 0.0005913330242037773,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.6233766233766234,
+    "month_hits": 48,
+    "month_hits_ceiling": 75,
+    "month_match_of_ceiling": 0.64,
+    "month_slots": 77,
+    "dated_on_month_pages": 48,
+    "fair_max_abs_dev": 17.0,
+    "fair_mean_abs_dev": 6.8,
+    "fair_share_error": 0.07391304347826087,
+    "per_person": {
+     "aldona": {
+      "appearances": 55,
+      "target": 46.0,
+      "dev": 9.0
+     },
+     "bronius": {
+      "appearances": 46,
+      "target": 46.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 69.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 54,
+      "target": 46.0,
+      "dev": 8.0
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 23.0,
+      "dev": -17.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.8131868131868134,
+    "solo_or_none_share": 0.01098901098901099,
+    "photos_used": 91,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 698.0,
+    "objective": 630.0,
+    "seconds": 1.8791838750476018,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6341463414634146,
+    "month_match_slots": 0.40625,
+    "month_hits": 26,
+    "month_hits_ceiling": 75,
+    "month_match_of_ceiling": 0.3466666666666667,
+    "month_slots": 64,
+    "dated_on_month_pages": 41,
+    "fair_max_abs_dev": 15.2,
+    "fair_mean_abs_dev": 8.48,
+    "fair_share_error": 0.10000000000000002,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 42.4,
+      "dev": 8.6
+     },
+     "bronius": {
+      "appearances": 40,
+      "target": 42.4,
+      "dev": -2.4
+     },
+     "dovile": {
+      "appearances": 60,
+      "target": 63.6,
+      "dev": -3.6
+     },
+     "eimantas": {
+      "appearances": 55,
+      "target": 42.4,
+      "dev": 12.6
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 21.2,
+      "dev": -15.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.1315789473684212,
+    "solo_or_none_share": 0.0,
+    "photos_used": 76,
+    "rare_photos_used": 6,
+    "rare_photos_available": 6,
+    "photo_points": 603.0,
+    "objective": 468.20000000000005,
+    "seconds": 0.006276958039961755,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "realistic",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.1,
+    "month_match_slots": 0.04838709677419355,
+    "month_hits": 3,
+    "month_hits_ceiling": 75,
+    "month_match_of_ceiling": 0.04,
+    "month_slots": 62,
+    "dated_on_month_pages": 30,
+    "fair_max_abs_dev": 11.3,
+    "fair_mean_abs_dev": 7.159999999999999,
+    "fair_share_error": 0.13458646616541353,
+    "per_person": {
+     "aldona": {
+      "appearances": 35,
+      "target": 26.6,
+      "dev": 8.4
+     },
+     "bronius": {
+      "appearances": 20,
+      "target": 26.6,
+      "dev": -6.6
+     },
+     "dovile": {
+      "appearances": 43,
+      "target": 39.9,
+      "dev": 3.1
+     },
+     "eimantas": {
+      "appearances": 33,
+      "target": 26.6,
+      "dev": 6.4
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 13.3,
+      "dev": -11.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0277777777777777,
+    "solo_or_none_share": 0.3611111111111111,
+    "photos_used": 72,
+    "rare_photos_used": 2,
+    "rare_photos_available": 6,
+    "photo_points": 221.0,
+    "objective": 99.4,
+    "seconds": 0.0005346250254660845,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.90625,
+    "month_match_slots": 0.5918367346938775,
+    "month_hits": 29,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 1.0,
+    "month_slots": 49,
+    "dated_on_month_pages": 32,
+    "fair_max_abs_dev": 9.3,
+    "fair_mean_abs_dev": 5.5600000000000005,
+    "fair_share_error": 0.12300884955752213,
+    "per_person": {
+     "aldona": {
+      "appearances": 31,
+      "target": 22.6,
+      "dev": 8.4
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 22.6,
+      "dev": -4.6
+     },
+     "dovile": {
+      "appearances": 34,
+      "target": 33.9,
+      "dev": 0.1
+     },
+     "eimantas": {
+      "appearances": 28,
+      "target": 22.6,
+      "dev": 5.4
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.3,
+      "dev": -9.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.210526315789474,
+    "solo_or_none_share": 0.22807017543859648,
+    "photos_used": 57,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 311.0,
+    "objective": 255.4,
+    "seconds": 0.05782566696871072,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.12903225806451613,
+    "month_match_slots": 0.06896551724137931,
+    "month_hits": 4,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 0.13793103448275862,
+    "month_slots": 58,
+    "dated_on_month_pages": 31,
+    "fair_max_abs_dev": 10.1,
+    "fair_mean_abs_dev": 6.5200000000000005,
+    "fair_share_error": 0.1347107438016529,
+    "per_person": {
+     "aldona": {
+      "appearances": 32,
+      "target": 24.2,
+      "dev": 7.8
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 24.2,
+      "dev": -6.2
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 36.3,
+      "dev": 4.7
+     },
+     "eimantas": {
+      "appearances": 28,
+      "target": 24.2,
+      "dev": 3.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.1,
+      "dev": -10.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 1,
+    "fallbacks": 4,
+    "people_per_photo": 2.0303030303030303,
+    "solo_or_none_share": 0.3333333333333333,
+    "photos_used": 66,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 233.0,
+    "objective": -32.19999999999999,
+    "seconds": 0.0008475000504404306,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.10344827586206896,
+    "month_match_slots": 0.04918032786885246,
+    "month_hits": 3,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 0.10344827586206896,
+    "month_slots": 61,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 10.1,
+    "fair_mean_abs_dev": 6.5200000000000005,
+    "fair_share_error": 0.1347107438016529,
+    "per_person": {
+     "aldona": {
+      "appearances": 32,
+      "target": 24.2,
+      "dev": 7.8
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 24.2,
+      "dev": -6.2
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 36.3,
+      "dev": 4.7
+     },
+     "eimantas": {
+      "appearances": 28,
+      "target": 24.2,
+      "dev": 3.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.1,
+      "dev": -10.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9142857142857144,
+    "solo_or_none_share": 0.37142857142857144,
+    "photos_used": 70,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 215.0,
+    "objective": 99.80000000000001,
+    "seconds": 0.00018462503794580698,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.8888888888888888,
+    "month_match_slots": 0.4897959183673469,
+    "month_hits": 24,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.9230769230769231,
+    "month_slots": 49,
+    "dated_on_month_pages": 27,
+    "fair_max_abs_dev": 9.6,
+    "fair_mean_abs_dev": 5.92,
+    "fair_share_error": 0.12758620689655173,
+    "per_person": {
+     "aldona": {
+      "appearances": 24,
+      "target": 23.2,
+      "dev": 0.8
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 23.2,
+      "dev": -5.2
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 34.8,
+      "dev": 6.2
+     },
+     "eimantas": {
+      "appearances": 31,
+      "target": 23.2,
+      "dev": 7.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.6,
+      "dev": -9.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.192982456140351,
+    "solo_or_none_share": 0.2982456140350877,
+    "photos_used": 57,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 272.0,
+    "objective": 212.8,
+    "seconds": 0.06692483404185623,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.2962962962962963,
+    "month_match_slots": 0.12903225806451613,
+    "month_hits": 8,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.3076923076923077,
+    "month_slots": 62,
+    "dated_on_month_pages": 27,
+    "fair_max_abs_dev": 10.5,
+    "fair_mean_abs_dev": 6.6,
+    "fair_share_error": 0.132,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 25.0,
+      "dev": 2.0
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 25.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 37.5,
+      "dev": 6.5
+     },
+     "eimantas": {
+      "appearances": 33,
+      "target": 25.0,
+      "dev": 8.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.5,
+      "dev": -10.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 3,
+    "fallbacks": 2,
+    "people_per_photo": 1.9142857142857144,
+    "solo_or_none_share": 0.42857142857142855,
+    "photos_used": 70,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 200.0,
+    "objective": 34.0,
+    "seconds": 0.0007668340113013983,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0,
+    "month_match_slots": 0.0,
+    "month_hits": 0,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.0,
+    "month_slots": 62,
+    "dated_on_month_pages": 28,
+    "fair_max_abs_dev": 10.5,
+    "fair_mean_abs_dev": 6.6,
+    "fair_share_error": 0.132,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 25.0,
+      "dev": 2.0
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 25.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 37.5,
+      "dev": 6.5
+     },
+     "eimantas": {
+      "appearances": 33,
+      "target": 25.0,
+      "dev": 8.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.5,
+      "dev": -10.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9142857142857144,
+    "solo_or_none_share": 0.42857142857142855,
+    "photos_used": 70,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 173.0,
+    "objective": 57.0,
+    "seconds": 0.000174832995980978,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.5625,
+    "month_hits": 27,
+    "month_hits_ceiling": 27,
+    "month_match_of_ceiling": 1.0,
+    "month_slots": 48,
+    "dated_on_month_pages": 27,
+    "fair_max_abs_dev": 9.6,
+    "fair_mean_abs_dev": 5.5200000000000005,
+    "fair_share_error": 0.11896551724137931,
+    "per_person": {
+     "aldona": {
+      "appearances": 26,
+      "target": 23.2,
+      "dev": 2.8
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 23.2,
+      "dev": -4.2
+     },
+     "dovile": {
+      "appearances": 38,
+      "target": 34.8,
+      "dev": 3.2
+     },
+     "eimantas": {
+      "appearances": 31,
+      "target": 23.2,
+      "dev": 7.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.6,
+      "dev": -9.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.3214285714285716,
+    "solo_or_none_share": 0.25,
+    "photos_used": 56,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 308.0,
+    "objective": 252.8,
+    "seconds": 0.057666042004711926,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.12,
+    "month_match_slots": 0.05263157894736842,
+    "month_hits": 3,
+    "month_hits_ceiling": 27,
+    "month_match_of_ceiling": 0.1111111111111111,
+    "month_slots": 57,
+    "dated_on_month_pages": 25,
+    "fair_max_abs_dev": 10.5,
+    "fair_mean_abs_dev": 6.6,
+    "fair_share_error": 0.132,
+    "per_person": {
+     "aldona": {
+      "appearances": 32,
+      "target": 25.0,
+      "dev": 7.0
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 25.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 37.5,
+      "dev": 3.5
+     },
+     "eimantas": {
+      "appearances": 31,
+      "target": 25.0,
+      "dev": 6.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.5,
+      "dev": -10.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 3,
+    "fallbacks": 2,
+    "people_per_photo": 2.1384615384615384,
+    "solo_or_none_share": 0.35384615384615387,
+    "photos_used": 65,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 234.0,
+    "objective": 68.0,
+    "seconds": 0.0008498750394210219,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.13043478260869565,
+    "month_match_slots": 0.05172413793103448,
+    "month_hits": 3,
+    "month_hits_ceiling": 27,
+    "month_match_of_ceiling": 0.1111111111111111,
+    "month_slots": 58,
+    "dated_on_month_pages": 23,
+    "fair_max_abs_dev": 10.9,
+    "fair_mean_abs_dev": 7.08,
+    "fair_share_error": 0.1372093023255814,
+    "per_person": {
+     "aldona": {
+      "appearances": 33,
+      "target": 25.8,
+      "dev": 7.2
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 25.8,
+      "dev": -6.8
+     },
+     "dovile": {
+      "appearances": 43,
+      "target": 38.7,
+      "dev": 4.3
+     },
+     "eimantas": {
+      "appearances": 32,
+      "target": 25.8,
+      "dev": 6.2
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.9,
+      "dev": -10.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0428571428571427,
+    "solo_or_none_share": 0.38571428571428573,
+    "photos_used": 70,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 213.0,
+    "objective": 92.19999999999999,
+    "seconds": 0.00018245808314532042,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.5,
+    "month_hits": 26,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 0.896551724137931,
+    "month_slots": 52,
+    "dated_on_month_pages": 26,
+    "fair_max_abs_dev": 10.5,
+    "fair_mean_abs_dev": 4.4,
+    "fair_share_error": 0.088,
+    "per_person": {
+     "aldona": {
+      "appearances": 25,
+      "target": 25.0,
+      "dev": 0.0
+     },
+     "bronius": {
+      "appearances": 27,
+      "target": 25.0,
+      "dev": 2.0
+     },
+     "dovile": {
+      "appearances": 37,
+      "target": 37.5,
+      "dev": -0.5
+     },
+     "eimantas": {
+      "appearances": 34,
+      "target": 25.0,
+      "dev": 9.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.5,
+      "dev": -10.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.3666666666666667,
+    "solo_or_none_share": 0.23333333333333334,
+    "photos_used": 60,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 330.0,
+    "objective": 286.0,
+    "seconds": 0.05725974997039884,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.04,
+    "month_match_slots": 0.016666666666666666,
+    "month_hits": 1,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 0.034482758620689655,
+    "month_slots": 60,
+    "dated_on_month_pages": 25,
+    "fair_max_abs_dev": 11.1,
+    "fair_mean_abs_dev": 5.4399999999999995,
+    "fair_share_error": 0.10381679389312976,
+    "per_person": {
+     "aldona": {
+      "appearances": 26,
+      "target": 26.2,
+      "dev": -0.2
+     },
+     "bronius": {
+      "appearances": 30,
+      "target": 26.2,
+      "dev": 3.8
+     },
+     "dovile": {
+      "appearances": 37,
+      "target": 39.3,
+      "dev": -2.3
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 26.2,
+      "dev": 9.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 13.1,
+      "dev": -11.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 2,
+    "fallbacks": 3,
+    "people_per_photo": 2.176470588235294,
+    "solo_or_none_share": 0.3235294117647059,
+    "photos_used": 68,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 249.0,
+    "objective": 44.60000000000002,
+    "seconds": 0.0009044170146808028,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.045454545454545456,
+    "month_match_slots": 0.017543859649122806,
+    "month_hits": 1,
+    "month_hits_ceiling": 29,
+    "month_match_of_ceiling": 0.034482758620689655,
+    "month_slots": 57,
+    "dated_on_month_pages": 22,
+    "fair_max_abs_dev": 11.1,
+    "fair_mean_abs_dev": 5.4399999999999995,
+    "fair_share_error": 0.10381679389312976,
+    "per_person": {
+     "aldona": {
+      "appearances": 26,
+      "target": 26.2,
+      "dev": -0.2
+     },
+     "bronius": {
+      "appearances": 30,
+      "target": 26.2,
+      "dev": 3.8
+     },
+     "dovile": {
+      "appearances": 37,
+      "target": 39.3,
+      "dev": -2.3
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 26.2,
+      "dev": 9.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 13.1,
+      "dev": -11.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.1449275362318843,
+    "solo_or_none_share": 0.3333333333333333,
+    "photos_used": 69,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 241.0,
+    "objective": 186.60000000000002,
+    "seconds": 0.00019200006499886513,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.8620689655172413,
+    "month_match_slots": 0.49019607843137253,
+    "month_hits": 25,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.9615384615384616,
+    "month_slots": 51,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 9.7,
+    "fair_mean_abs_dev": 4.04,
+    "fair_share_error": 0.08632478632478632,
+    "per_person": {
+     "aldona": {
+      "appearances": 24,
+      "target": 23.4,
+      "dev": 0.6
+     },
+     "bronius": {
+      "appearances": 23,
+      "target": 23.4,
+      "dev": -0.4
+     },
+     "dovile": {
+      "appearances": 36,
+      "target": 35.1,
+      "dev": 0.9
+     },
+     "eimantas": {
+      "appearances": 32,
+      "target": 23.4,
+      "dev": 8.6
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.7,
+      "dev": -9.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.1186440677966103,
+    "solo_or_none_share": 0.3220338983050847,
+    "photos_used": 59,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 286.0,
+    "objective": 245.6,
+    "seconds": 0.13687899999786168,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.06896551724137931,
+    "month_match_slots": 0.03571428571428571,
+    "month_hits": 2,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.07692307692307693,
+    "month_slots": 56,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 10.2,
+    "fair_mean_abs_dev": 4.64,
+    "fair_share_error": 0.09508196721311475,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 24.4,
+      "dev": 2.6
+     },
+     "bronius": {
+      "appearances": 23,
+      "target": 24.4,
+      "dev": -1.4
+     },
+     "dovile": {
+      "appearances": 38,
+      "target": 36.6,
+      "dev": 1.4
+     },
+     "eimantas": {
+      "appearances": 32,
+      "target": 24.4,
+      "dev": 7.6
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.2,
+      "dev": -10.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.03125,
+    "solo_or_none_share": 0.375,
+    "photos_used": 64,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 217.0,
+    "objective": 120.6,
+    "seconds": 0.000937832985073328,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "tight",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0,
+    "month_match_slots": 0.0,
+    "month_hits": 0,
+    "month_hits_ceiling": 26,
+    "month_match_of_ceiling": 0.0,
+    "month_slots": 56,
+    "dated_on_month_pages": 24,
+    "fair_max_abs_dev": 9.3,
+    "fair_mean_abs_dev": 4.76,
+    "fair_share_error": 0.10530973451327434,
+    "per_person": {
+     "aldona": {
+      "appearances": 25,
+      "target": 22.6,
+      "dev": 2.4
+     },
+     "bronius": {
+      "appearances": 20,
+      "target": 22.6,
+      "dev": -2.6
+     },
+     "dovile": {
+      "appearances": 35,
+      "target": 33.9,
+      "dev": 1.1
+     },
+     "eimantas": {
+      "appearances": 31,
+      "target": 22.6,
+      "dev": 8.4
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 11.3,
+      "dev": -9.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 1.8461538461538463,
+    "solo_or_none_share": 0.4461538461538462,
+    "photos_used": 65,
+    "rare_photos_used": 2,
+    "rare_photos_available": 2,
+    "photo_points": 174.0,
+    "objective": 126.4,
+    "seconds": 0.0001966250129044056,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9795918367346939,
+    "month_match_slots": 0.676056338028169,
+    "month_hits": 48,
+    "month_hits_ceiling": 73,
+    "month_match_of_ceiling": 0.6575342465753424,
+    "month_slots": 71,
+    "dated_on_month_pages": 49,
+    "fair_max_abs_dev": 16.5,
+    "fair_mean_abs_dev": 6.6,
+    "fair_share_error": 0.08048780487804878,
+    "per_person": {
+     "aldona": {
+      "appearances": 45,
+      "target": 41.0,
+      "dev": 4.0
+     },
+     "bronius": {
+      "appearances": 41,
+      "target": 41.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 70,
+      "target": 61.5,
+      "dev": 8.5
+     },
+     "eimantas": {
+      "appearances": 45,
+      "target": 41.0,
+      "dev": 4.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 20.5,
+      "dev": -16.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.642857142857143,
+    "solo_or_none_share": 0.07142857142857142,
+    "photos_used": 84,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 616.0,
+    "objective": 550.0,
+    "seconds": 1.5324867500457913,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6590909090909091,
+    "month_match_slots": 0.43283582089552236,
+    "month_hits": 29,
+    "month_hits_ceiling": 73,
+    "month_match_of_ceiling": 0.3972602739726027,
+    "month_slots": 67,
+    "dated_on_month_pages": 44,
+    "fair_max_abs_dev": 16.5,
+    "fair_mean_abs_dev": 9.0,
+    "fair_share_error": 0.10975609756097561,
+    "per_person": {
+     "aldona": {
+      "appearances": 49,
+      "target": 41.0,
+      "dev": 8.0
+     },
+     "bronius": {
+      "appearances": 35,
+      "target": 41.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 61.5,
+      "dev": 6.5
+     },
+     "eimantas": {
+      "appearances": 49,
+      "target": 41.0,
+      "dev": 8.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 20.5,
+      "dev": -16.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.7848101265822787,
+    "solo_or_none_share": 0.0379746835443038,
+    "photos_used": 79,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 561.0,
+    "objective": 421.0,
+    "seconds": 0.005353124928660691,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.13333333333333333,
+    "month_match_slots": 0.06896551724137931,
+    "month_hits": 4,
+    "month_hits_ceiling": 73,
+    "month_match_of_ceiling": 0.0547945205479452,
+    "month_slots": 58,
+    "dated_on_month_pages": 30,
+    "fair_max_abs_dev": 11.399999999999999,
+    "fair_mean_abs_dev": 5.04,
+    "fair_share_error": 0.12352941176470587,
+    "per_person": {
+     "aldona": {
+      "appearances": 21,
+      "target": 20.4,
+      "dev": 0.6
+     },
+     "bronius": {
+      "appearances": 16,
+      "target": 20.4,
+      "dev": -4.4
+     },
+     "dovile": {
+      "appearances": 42,
+      "target": 30.6,
+      "dev": 11.4
+     },
+     "eimantas": {
+      "appearances": 21,
+      "target": 20.4,
+      "dev": 0.6
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 10.2,
+      "dev": -8.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.6865671641791045,
+    "solo_or_none_share": 0.5074626865671642,
+    "photos_used": 67,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 151.0,
+    "objective": 50.599999999999994,
+    "seconds": 0.00047633296344429255,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9772727272727273,
+    "month_match_slots": 0.6142857142857143,
+    "month_hits": 43,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.6323529411764706,
+    "month_slots": 70,
+    "dated_on_month_pages": 44,
+    "fair_max_abs_dev": 14.399999999999999,
+    "fair_mean_abs_dev": 5.760000000000001,
+    "fair_share_error": 0.0782608695652174,
+    "per_person": {
+     "aldona": {
+      "appearances": 37,
+      "target": 36.8,
+      "dev": 0.2
+     },
+     "bronius": {
+      "appearances": 37,
+      "target": 36.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 55.2,
+      "dev": 12.8
+     },
+     "eimantas": {
+      "appearances": 38,
+      "target": 36.8,
+      "dev": 1.2
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 18.4,
+      "dev": -14.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.5,
+    "solo_or_none_share": 0.0975609756097561,
+    "photos_used": 82,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 566.0,
+    "objective": 508.4,
+    "seconds": 1.7707763750804588,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.55,
+    "month_match_slots": 0.34375,
+    "month_hits": 22,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.3235294117647059,
+    "month_slots": 64,
+    "dated_on_month_pages": 40,
+    "fair_max_abs_dev": 14.0,
+    "fair_mean_abs_dev": 6.4,
+    "fair_share_error": 0.08888888888888889,
+    "per_person": {
+     "aldona": {
+      "appearances": 36,
+      "target": 36.0,
+      "dev": 0.0
+     },
+     "bronius": {
+      "appearances": 34,
+      "target": 36.0,
+      "dev": -2.0
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 54.0,
+      "dev": 14.0
+     },
+     "eimantas": {
+      "appearances": 38,
+      "target": 36.0,
+      "dev": 2.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 18.0,
+      "dev": -14.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.68,
+    "solo_or_none_share": 0.013333333333333334,
+    "photos_used": 75,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 497.0,
+    "objective": 433.0,
+    "seconds": 0.005033541936427355,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.125,
+    "month_match_slots": 0.05172413793103448,
+    "month_hits": 3,
+    "month_hits_ceiling": 68,
+    "month_match_of_ceiling": 0.04411764705882353,
+    "month_slots": 58,
+    "dated_on_month_pages": 24,
+    "fair_max_abs_dev": 12.5,
+    "fair_mean_abs_dev": 7.4,
+    "fair_share_error": 0.21764705882352942,
+    "per_person": {
+     "aldona": {
+      "appearances": 21,
+      "target": 17.0,
+      "dev": 4.0
+     },
+     "bronius": {
+      "appearances": 7,
+      "target": 17.0,
+      "dev": -10.0
+     },
+     "dovile": {
+      "appearances": 38,
+      "target": 25.5,
+      "dev": 12.5
+     },
+     "eimantas": {
+      "appearances": 19,
+      "target": 17.0,
+      "dev": 2.0
+     },
+     "gene": {
+      "appearances": 0,
+      "target": 8.5,
+      "dev": -8.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 3,
+    "fallbacks": 2,
+    "people_per_photo": 1.2535211267605635,
+    "solo_or_none_share": 0.704225352112676,
+    "photos_used": 71,
+    "rare_photos_used": 0,
+    "rare_photos_available": 4,
+    "photo_points": 59.0,
+    "objective": -115.0,
+    "seconds": 0.0005822910461574793,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9523809523809523,
+    "month_match_slots": 0.5797101449275363,
+    "month_hits": 40,
+    "month_hits_ceiling": 66,
+    "month_match_of_ceiling": 0.6060606060606061,
+    "month_slots": 69,
+    "dated_on_month_pages": 42,
+    "fair_max_abs_dev": 16.0,
+    "fair_mean_abs_dev": 6.4,
+    "fair_share_error": 0.08,
+    "per_person": {
+     "aldona": {
+      "appearances": 40,
+      "target": 40.0,
+      "dev": 0.0
+     },
+     "bronius": {
+      "appearances": 40,
+      "target": 40.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 70,
+      "target": 60.0,
+      "dev": 10.0
+     },
+     "eimantas": {
+      "appearances": 46,
+      "target": 40.0,
+      "dev": 6.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 20.0,
+      "dev": -16.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.6296296296296298,
+    "solo_or_none_share": 0.04938271604938271,
+    "photos_used": 81,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 576.0,
+    "objective": 512.0,
+    "seconds": 1.9792794999666512,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.42105263157894735,
+    "month_match_slots": 0.23880597014925373,
+    "month_hits": 16,
+    "month_hits_ceiling": 66,
+    "month_match_of_ceiling": 0.24242424242424243,
+    "month_slots": 67,
+    "dated_on_month_pages": 38,
+    "fair_max_abs_dev": 17.1,
+    "fair_mean_abs_dev": 8.52,
+    "fair_share_error": 0.11151832460732984,
+    "per_person": {
+     "aldona": {
+      "appearances": 40,
+      "target": 38.2,
+      "dev": 1.8
+     },
+     "bronius": {
+      "appearances": 34,
+      "target": 38.2,
+      "dev": -4.2
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 57.3,
+      "dev": 10.7
+     },
+     "eimantas": {
+      "appearances": 47,
+      "target": 38.2,
+      "dev": 8.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 19.1,
+      "dev": -17.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.6842105263157894,
+    "solo_or_none_share": 0.05263157894736842,
+    "photos_used": 76,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 500.0,
+    "objective": 414.8,
+    "seconds": 0.005204458022490144,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.05555555555555555,
+    "month_match_slots": 0.016666666666666666,
+    "month_hits": 1,
+    "month_hits_ceiling": 66,
+    "month_match_of_ceiling": 0.015151515151515152,
+    "month_slots": 60,
+    "dated_on_month_pages": 18,
+    "fair_max_abs_dev": 14.600000000000001,
+    "fair_mean_abs_dev": 6.4,
+    "fair_share_error": 0.16326530612244897,
+    "per_person": {
+     "aldona": {
+      "appearances": 17,
+      "target": 19.6,
+      "dev": -2.6
+     },
+     "bronius": {
+      "appearances": 15,
+      "target": 19.6,
+      "dev": -4.6
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 29.4,
+      "dev": 14.6
+     },
+     "eimantas": {
+      "appearances": 21,
+      "target": 19.6,
+      "dev": 1.4
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 9.8,
+      "dev": -8.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 3,
+    "fallbacks": 2,
+    "people_per_photo": 1.5072463768115942,
+    "solo_or_none_share": 0.6376811594202898,
+    "photos_used": 69,
+    "rare_photos_used": 1,
+    "rare_photos_available": 4,
+    "photo_points": 74.0,
+    "objective": -90.0,
+    "seconds": 0.000478917034342885,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9761904761904762,
+    "month_match_slots": 0.5942028985507246,
+    "month_hits": 41,
+    "month_hits_ceiling": 72,
+    "month_match_of_ceiling": 0.5694444444444444,
+    "month_slots": 69,
+    "dated_on_month_pages": 42,
+    "fair_max_abs_dev": 16.4,
+    "fair_mean_abs_dev": 6.5600000000000005,
+    "fair_share_error": 0.0803921568627451,
+    "per_person": {
+     "aldona": {
+      "appearances": 41,
+      "target": 40.8,
+      "dev": 0.2
+     },
+     "bronius": {
+      "appearances": 41,
+      "target": 40.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 73,
+      "target": 61.2,
+      "dev": 11.8
+     },
+     "eimantas": {
+      "appearances": 45,
+      "target": 40.8,
+      "dev": 4.2
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 20.4,
+      "dev": -16.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.7375,
+    "solo_or_none_share": 0.05,
+    "photos_used": 80,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 574.0,
+    "objective": 508.4,
+    "seconds": 2.3151778749888763,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5116279069767442,
+    "month_match_slots": 0.3548387096774194,
+    "month_hits": 22,
+    "month_hits_ceiling": 72,
+    "month_match_of_ceiling": 0.3055555555555556,
+    "month_slots": 62,
+    "dated_on_month_pages": 43,
+    "fair_max_abs_dev": 14.899999999999999,
+    "fair_mean_abs_dev": 5.960000000000001,
+    "fair_share_error": 0.07883597883597884,
+    "per_person": {
+     "aldona": {
+      "appearances": 39,
+      "target": 37.8,
+      "dev": 1.2
+     },
+     "bronius": {
+      "appearances": 38,
+      "target": 37.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 65,
+      "target": 56.7,
+      "dev": 8.3
+     },
+     "eimantas": {
+      "appearances": 43,
+      "target": 37.8,
+      "dev": 5.2
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 18.9,
+      "dev": -14.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.887323943661972,
+    "solo_or_none_share": 0.04225352112676056,
+    "photos_used": 71,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 500.0,
+    "objective": 390.4,
+    "seconds": 0.005260500009171665,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.043478260869565216,
+    "month_match_slots": 0.017857142857142856,
+    "month_hits": 1,
+    "month_hits_ceiling": 72,
+    "month_match_of_ceiling": 0.013888888888888888,
+    "month_slots": 56,
+    "dated_on_month_pages": 23,
+    "fair_max_abs_dev": 17.7,
+    "fair_mean_abs_dev": 7.08,
+    "fair_share_error": 0.1945054945054945,
+    "per_person": {
+     "aldona": {
+      "appearances": 14,
+      "target": 18.2,
+      "dev": -4.2
+     },
+     "bronius": {
+      "appearances": 16,
+      "target": 18.2,
+      "dev": -2.2
+     },
+     "dovile": {
+      "appearances": 45,
+      "target": 27.3,
+      "dev": 17.7
+     },
+     "eimantas": {
+      "appearances": 15,
+      "target": 18.2,
+      "dev": -3.2
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 9.1,
+      "dev": -8.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.4848484848484849,
+    "solo_or_none_share": 0.5909090909090909,
+    "photos_used": 66,
+    "rare_photos_used": 1,
+    "rare_photos_available": 4,
+    "photo_points": 64.0,
+    "objective": -56.8,
+    "seconds": 0.000608749920502305,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9302325581395349,
+    "month_match_slots": 0.5970149253731343,
+    "month_hits": 40,
+    "month_hits_ceiling": 69,
+    "month_match_of_ceiling": 0.5797101449275363,
+    "month_slots": 67,
+    "dated_on_month_pages": 43,
+    "fair_max_abs_dev": 14.600000000000001,
+    "fair_mean_abs_dev": 5.92,
+    "fair_share_error": 0.07956989247311828,
+    "per_person": {
+     "aldona": {
+      "appearances": 41,
+      "target": 37.2,
+      "dev": 3.8
+     },
+     "bronius": {
+      "appearances": 37,
+      "target": 37.2,
+      "dev": -0.2
+     },
+     "dovile": {
+      "appearances": 64,
+      "target": 55.8,
+      "dev": 8.2
+     },
+     "eimantas": {
+      "appearances": 40,
+      "target": 37.2,
+      "dev": 2.8
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 18.6,
+      "dev": -14.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.6025641025641026,
+    "solo_or_none_share": 0.11538461538461539,
+    "photos_used": 78,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 572.0,
+    "objective": 512.8,
+    "seconds": 1.301886708009988,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6666666666666666,
+    "month_match_slots": 0.43333333333333335,
+    "month_hits": 26,
+    "month_hits_ceiling": 69,
+    "month_match_of_ceiling": 0.37681159420289856,
+    "month_slots": 60,
+    "dated_on_month_pages": 39,
+    "fair_max_abs_dev": 15.7,
+    "fair_mean_abs_dev": 10.440000000000001,
+    "fair_share_error": 0.139572192513369,
+    "per_person": {
+     "aldona": {
+      "appearances": 44,
+      "target": 37.4,
+      "dev": 6.6
+     },
+     "bronius": {
+      "appearances": 27,
+      "target": 37.4,
+      "dev": -10.4
+     },
+     "dovile": {
+      "appearances": 62,
+      "target": 56.1,
+      "dev": 5.9
+     },
+     "eimantas": {
+      "appearances": 51,
+      "target": 37.4,
+      "dev": 13.6
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 18.7,
+      "dev": -15.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9420289855072466,
+    "solo_or_none_share": 0.014492753623188406,
+    "photos_used": 69,
+    "rare_photos_used": 3,
+    "rare_photos_available": 4,
+    "photo_points": 524.0,
+    "objective": 419.6,
+    "seconds": 0.005464499932713807,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "solo-heavy",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.041666666666666664,
+    "month_match_slots": 0.016666666666666666,
+    "month_hits": 1,
+    "month_hits_ceiling": 69,
+    "month_match_of_ceiling": 0.014492753623188406,
+    "month_slots": 60,
+    "dated_on_month_pages": 24,
+    "fair_max_abs_dev": 9.5,
+    "fair_mean_abs_dev": 5.0,
+    "fair_share_error": 0.16666666666666666,
+    "per_person": {
+     "aldona": {
+      "appearances": 15,
+      "target": 15.0,
+      "dev": 0.0
+     },
+     "bronius": {
+      "appearances": 9,
+      "target": 15.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 32,
+      "target": 22.5,
+      "dev": 9.5
+     },
+     "eimantas": {
+      "appearances": 18,
+      "target": 15.0,
+      "dev": 3.0
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 7.5,
+      "dev": -6.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.1428571428571428,
+    "solo_or_none_share": 0.7428571428571429,
+    "photos_used": 70,
+    "rare_photos_used": 1,
+    "rare_photos_available": 4,
+    "photo_points": -8.0,
+    "objective": -108.0,
+    "seconds": 0.0005619160365313292,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.38666666666666666,
+    "month_hits": 29,
+    "month_hits_ceiling": 43,
+    "month_match_of_ceiling": 0.6744186046511628,
+    "month_slots": 75,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 20.3,
+    "fair_mean_abs_dev": 8.12,
+    "fair_share_error": 0.08353909465020574,
+    "per_person": {
+     "aldona": {
+      "appearances": 52,
+      "target": 48.6,
+      "dev": 3.4
+     },
+     "bronius": {
+      "appearances": 49,
+      "target": 48.6,
+      "dev": 0.4
+     },
+     "dovile": {
+      "appearances": 73,
+      "target": 72.9,
+      "dev": 0.1
+     },
+     "eimantas": {
+      "appearances": 65,
+      "target": 48.6,
+      "dev": 16.4
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 24.3,
+      "dev": -20.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9886363636363638,
+    "solo_or_none_share": 0.022727272727272728,
+    "photos_used": 88,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 692.0,
+    "objective": 610.8,
+    "seconds": 1.3994485000148416,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.36,
+    "month_match_slots": 0.13846153846153847,
+    "month_hits": 9,
+    "month_hits_ceiling": 43,
+    "month_match_of_ceiling": 0.20930232558139536,
+    "month_slots": 65,
+    "dated_on_month_pages": 25,
+    "fair_max_abs_dev": 20.4,
+    "fair_mean_abs_dev": 9.840000000000002,
+    "fair_share_error": 0.10512820512820514,
+    "per_person": {
+     "aldona": {
+      "appearances": 55,
+      "target": 46.8,
+      "dev": 8.2
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 46.8,
+      "dev": 1.2
+     },
+     "dovile": {
+      "appearances": 66,
+      "target": 70.2,
+      "dev": -4.2
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 46.8,
+      "dev": 15.2
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 23.4,
+      "dev": -20.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.32,
+    "solo_or_none_share": 0.0,
+    "photos_used": 75,
+    "rare_photos_used": 3,
+    "rare_photos_available": 4,
+    "photo_points": 608.0,
+    "objective": 459.59999999999997,
+    "seconds": 0.004947250010445714,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0,
+    "month_match_slots": 0.0,
+    "month_hits": 0,
+    "month_hits_ceiling": 43,
+    "month_match_of_ceiling": 0.0,
+    "month_slots": 60,
+    "dated_on_month_pages": 12,
+    "fair_max_abs_dev": 12.6,
+    "fair_mean_abs_dev": 5.5200000000000005,
+    "fair_share_error": 0.10952380952380952,
+    "per_person": {
+     "aldona": {
+      "appearances": 29,
+      "target": 25.2,
+      "dev": 3.8
+     },
+     "bronius": {
+      "appearances": 24,
+      "target": 25.2,
+      "dev": -1.2
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 37.8,
+      "dev": 6.2
+     },
+     "eimantas": {
+      "appearances": 29,
+      "target": 25.2,
+      "dev": 3.8
+     },
+     "gene": {
+      "appearances": 0,
+      "target": 12.6,
+      "dev": -12.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9130434782608696,
+    "solo_or_none_share": 0.4057971014492754,
+    "photos_used": 69,
+    "rare_photos_used": 0,
+    "rare_photos_available": 4,
+    "photo_points": 177.0,
+    "objective": 71.8,
+    "seconds": 0.0005025420105084777,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.45569620253164556,
+    "month_hits": 36,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.75,
+    "month_slots": 79,
+    "dated_on_month_pages": 36,
+    "fair_max_abs_dev": 19.0,
+    "fair_mean_abs_dev": 7.6,
+    "fair_share_error": 0.08260869565217391,
+    "per_person": {
+     "aldona": {
+      "appearances": 53,
+      "target": 46.0,
+      "dev": 7.0
+     },
+     "bronius": {
+      "appearances": 46,
+      "target": 46.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 69.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 58,
+      "target": 46.0,
+      "dev": 12.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 23.0,
+      "dev": -19.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.769230769230769,
+    "solo_or_none_share": 0.02197802197802198,
+    "photos_used": 91,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 645.0,
+    "objective": 569.0,
+    "seconds": 1.7369475000305101,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6,
+    "month_match_slots": 0.23809523809523808,
+    "month_hits": 15,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.3125,
+    "month_slots": 63,
+    "dated_on_month_pages": 25,
+    "fair_max_abs_dev": 19.4,
+    "fair_mean_abs_dev": 9.040000000000003,
+    "fair_share_error": 0.10560747663551404,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 42.8,
+      "dev": 8.2
+     },
+     "bronius": {
+      "appearances": 44,
+      "target": 42.8,
+      "dev": 1.2
+     },
+     "dovile": {
+      "appearances": 61,
+      "target": 64.2,
+      "dev": -3.2
+     },
+     "eimantas": {
+      "appearances": 56,
+      "target": 42.8,
+      "dev": 13.2
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 21.4,
+      "dev": -19.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.2162162162162162,
+    "solo_or_none_share": 0.0,
+    "photos_used": 74,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 560.0,
+    "objective": 419.59999999999997,
+    "seconds": 0.00520870799664408,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.13636363636363635,
+    "month_match_slots": 0.04838709677419355,
+    "month_hits": 3,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.0625,
+    "month_slots": 62,
+    "dated_on_month_pages": 22,
+    "fair_max_abs_dev": 12.5,
+    "fair_mean_abs_dev": 7.2,
+    "fair_share_error": 0.13333333333333333,
+    "per_person": {
+     "aldona": {
+      "appearances": 34,
+      "target": 27.0,
+      "dev": 7.0
+     },
+     "bronius": {
+      "appearances": 23,
+      "target": 27.0,
+      "dev": -4.0
+     },
+     "dovile": {
+      "appearances": 39,
+      "target": 40.5,
+      "dev": -1.5
+     },
+     "eimantas": {
+      "appearances": 38,
+      "target": 27.0,
+      "dev": 11.0
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 13.5,
+      "dev": -12.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0285714285714285,
+    "solo_or_none_share": 0.38571428571428573,
+    "photos_used": 70,
+    "rare_photos_used": 1,
+    "rare_photos_available": 4,
+    "photo_points": 222.0,
+    "objective": 100.0,
+    "seconds": 0.000524250091984868,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9722222222222222,
+    "month_match_slots": 0.45454545454545453,
+    "month_hits": 35,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.6730769230769231,
+    "month_slots": 77,
+    "dated_on_month_pages": 36,
+    "fair_max_abs_dev": 18.6,
+    "fair_mean_abs_dev": 7.4399999999999995,
+    "fair_share_error": 0.0823008849557522,
+    "per_person": {
+     "aldona": {
+      "appearances": 47,
+      "target": 45.2,
+      "dev": 1.8
+     },
+     "bronius": {
+      "appearances": 47,
+      "target": 45.2,
+      "dev": 1.8
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 67.8,
+      "dev": 0.2
+     },
+     "eimantas": {
+      "appearances": 60,
+      "target": 45.2,
+      "dev": 14.8
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 22.6,
+      "dev": -18.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.811111111111111,
+    "solo_or_none_share": 0.022222222222222223,
+    "photos_used": 90,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 621.0,
+    "objective": 546.6,
+    "seconds": 2.2124156249919906,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6666666666666666,
+    "month_match_slots": 0.3235294117647059,
+    "month_hits": 22,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.4230769230769231,
+    "month_slots": 68,
+    "dated_on_month_pages": 33,
+    "fair_max_abs_dev": 20.0,
+    "fair_mean_abs_dev": 10.0,
+    "fair_share_error": 0.11363636363636363,
+    "per_person": {
+     "aldona": {
+      "appearances": 52,
+      "target": 44.0,
+      "dev": 8.0
+     },
+     "bronius": {
+      "appearances": 49,
+      "target": 44.0,
+      "dev": 5.0
+     },
+     "dovile": {
+      "appearances": 61,
+      "target": 66.0,
+      "dev": -5.0
+     },
+     "eimantas": {
+      "appearances": 56,
+      "target": 44.0,
+      "dev": 12.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 22.0,
+      "dev": -20.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.088607594936709,
+    "solo_or_none_share": 0.0,
+    "photos_used": 79,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 568.0,
+    "objective": 418.0,
+    "seconds": 0.005010084016248584,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0625,
+    "month_match_slots": 0.017241379310344827,
+    "month_hits": 1,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.019230769230769232,
+    "month_slots": 58,
+    "dated_on_month_pages": 16,
+    "fair_max_abs_dev": 8.6,
+    "fair_mean_abs_dev": 6.0,
+    "fair_share_error": 0.14150943396226415,
+    "per_person": {
+     "aldona": {
+      "appearances": 18,
+      "target": 21.2,
+      "dev": -3.2
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 21.2,
+      "dev": -3.2
+     },
+     "dovile": {
+      "appearances": 40,
+      "target": 31.8,
+      "dev": 8.2
+     },
+     "eimantas": {
+      "appearances": 28,
+      "target": 21.2,
+      "dev": 6.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 10.6,
+      "dev": -8.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 3,
+    "fallbacks": 2,
+    "people_per_photo": 1.7424242424242424,
+    "solo_or_none_share": 0.5,
+    "photos_used": 66,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 130.0,
+    "objective": -30.0,
+    "seconds": 0.0005140419816598296,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9743589743589743,
+    "month_match_slots": 0.5205479452054794,
+    "month_hits": 38,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.7916666666666666,
+    "month_slots": 73,
+    "dated_on_month_pages": 39,
+    "fair_max_abs_dev": 18.6,
+    "fair_mean_abs_dev": 7.5200000000000005,
+    "fair_share_error": 0.0831858407079646,
+    "per_person": {
+     "aldona": {
+      "appearances": 60,
+      "target": 45.2,
+      "dev": 14.8
+     },
+     "bronius": {
+      "appearances": 45,
+      "target": 45.2,
+      "dev": -0.2
+     },
+     "dovile": {
+      "appearances": 68,
+      "target": 67.8,
+      "dev": 0.2
+     },
+     "eimantas": {
+      "appearances": 49,
+      "target": 45.2,
+      "dev": 3.8
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 22.6,
+      "dev": -18.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9647058823529413,
+    "solo_or_none_share": 0.023529411764705882,
+    "photos_used": 85,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 662.0,
+    "objective": 586.8,
+    "seconds": 3.042289457982406,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6176470588235294,
+    "month_match_slots": 0.35,
+    "month_hits": 21,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.4375,
+    "month_slots": 60,
+    "dated_on_month_pages": 34,
+    "fair_max_abs_dev": 17.8,
+    "fair_mean_abs_dev": 11.12,
+    "fair_share_error": 0.13365384615384615,
+    "per_person": {
+     "aldona": {
+      "appearances": 58,
+      "target": 41.6,
+      "dev": 16.4
+     },
+     "bronius": {
+      "appearances": 37,
+      "target": 41.6,
+      "dev": -4.6
+     },
+     "dovile": {
+      "appearances": 57,
+      "target": 62.4,
+      "dev": -5.4
+     },
+     "eimantas": {
+      "appearances": 53,
+      "target": 41.6,
+      "dev": 11.4
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 20.8,
+      "dev": -17.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.342857142857143,
+    "solo_or_none_share": 0.0,
+    "photos_used": 70,
+    "rare_photos_used": 3,
+    "rare_photos_available": 4,
+    "photo_points": 581.0,
+    "objective": 419.8,
+    "seconds": 0.005267208092845976,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.047619047619047616,
+    "month_match_slots": 0.01694915254237288,
+    "month_hits": 1,
+    "month_hits_ceiling": 48,
+    "month_match_of_ceiling": 0.020833333333333332,
+    "month_slots": 59,
+    "dated_on_month_pages": 21,
+    "fair_max_abs_dev": 12.2,
+    "fair_mean_abs_dev": 6.480000000000001,
+    "fair_share_error": 0.12272727272727275,
+    "per_person": {
+     "aldona": {
+      "appearances": 31,
+      "target": 26.4,
+      "dev": 4.6
+     },
+     "bronius": {
+      "appearances": 23,
+      "target": 26.4,
+      "dev": -3.4
+     },
+     "dovile": {
+      "appearances": 39,
+      "target": 39.6,
+      "dev": -0.6
+     },
+     "eimantas": {
+      "appearances": 38,
+      "target": 26.4,
+      "dev": 11.6
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 13.2,
+      "dev": -12.2
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0428571428571427,
+    "solo_or_none_share": 0.3,
+    "photos_used": 70,
+    "rare_photos_used": 1,
+    "rare_photos_available": 4,
+    "photo_points": 232.0,
+    "objective": 117.19999999999999,
+    "seconds": 0.000526249990798533,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9459459459459459,
+    "month_match_slots": 0.4605263157894737,
+    "month_hits": 35,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.6481481481481481,
+    "month_slots": 76,
+    "dated_on_month_pages": 37,
+    "fair_max_abs_dev": 19.4,
+    "fair_mean_abs_dev": 7.840000000000002,
+    "fair_share_error": 0.08376068376068378,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 46.8,
+      "dev": 4.2
+     },
+     "bronius": {
+      "appearances": 47,
+      "target": 46.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 70,
+      "target": 70.2,
+      "dev": -0.2
+     },
+     "eimantas": {
+      "appearances": 62,
+      "target": 46.8,
+      "dev": 15.2
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 23.4,
+      "dev": -19.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.853932584269663,
+    "solo_or_none_share": 0.033707865168539325,
+    "photos_used": 89,
+    "rare_photos_used": 4,
+    "rare_photos_available": 4,
+    "photo_points": 641.0,
+    "objective": 562.6,
+    "seconds": 1.8999961249064654,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5882352941176471,
+    "month_match_slots": 0.29850746268656714,
+    "month_hits": 20,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.37037037037037035,
+    "month_slots": 67,
+    "dated_on_month_pages": 34,
+    "fair_max_abs_dev": 20.1,
+    "fair_mean_abs_dev": 10.639999999999999,
+    "fair_share_error": 0.12036199095022623,
+    "per_person": {
+     "aldona": {
+      "appearances": 55,
+      "target": 44.2,
+      "dev": 10.8
+     },
+     "bronius": {
+      "appearances": 42,
+      "target": 44.2,
+      "dev": -2.2
+     },
+     "dovile": {
+      "appearances": 62,
+      "target": 66.3,
+      "dev": -4.3
+     },
+     "eimantas": {
+      "appearances": 60,
+      "target": 44.2,
+      "dev": 15.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 22.1,
+      "dev": -20.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.08974358974359,
+    "solo_or_none_share": 0.01282051282051282,
+    "photos_used": 78,
+    "rare_photos_used": 2,
+    "rare_photos_available": 4,
+    "photo_points": 573.0,
+    "objective": 466.6,
+    "seconds": 0.0053319999715313315,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "month-gaps",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.14285714285714285,
+    "month_match_slots": 0.04838709677419355,
+    "month_hits": 3,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.05555555555555555,
+    "month_slots": 62,
+    "dated_on_month_pages": 21,
+    "fair_max_abs_dev": 12.6,
+    "fair_mean_abs_dev": 7.5200000000000005,
+    "fair_share_error": 0.1492063492063492,
+    "per_person": {
+     "aldona": {
+      "appearances": 26,
+      "target": 25.2,
+      "dev": 0.8
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 25.2,
+      "dev": -6.2
+     },
+     "dovile": {
+      "appearances": 45,
+      "target": 37.8,
+      "dev": 7.2
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 25.2,
+      "dev": 10.8
+     },
+     "gene": {
+      "appearances": 0,
+      "target": 12.6,
+      "dev": -12.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9726027397260273,
+    "solo_or_none_share": 0.3972602739726027,
+    "photos_used": 73,
+    "rare_photos_used": 0,
+    "rare_photos_available": 4,
+    "photo_points": 218.0,
+    "objective": 92.80000000000001,
+    "seconds": 0.0005050410982221365,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.6065573770491803,
+    "month_hits": 37,
+    "month_hits_ceiling": 56,
+    "month_match_of_ceiling": 0.6607142857142857,
+    "month_slots": 61,
+    "dated_on_month_pages": 37,
+    "fair_max_abs_dev": 13.399999999999999,
+    "fair_mean_abs_dev": 5.360000000000001,
+    "fair_share_error": 0.07282608695652175,
+    "per_person": {
+     "aldona": {
+      "appearances": 39,
+      "target": 36.8,
+      "dev": 2.2
+     },
+     "bronius": {
+      "appearances": 37,
+      "target": 36.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 56,
+      "target": 55.2,
+      "dev": 0.8
+     },
+     "eimantas": {
+      "appearances": 47,
+      "target": 36.8,
+      "dev": 10.2
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 18.4,
+      "dev": -13.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.9571428571428573,
+    "solo_or_none_share": 0.014285714285714285,
+    "photos_used": 70,
+    "rare_photos_used": 5,
+    "rare_photos_available": 5,
+    "photo_points": 577.0,
+    "objective": 523.4,
+    "seconds": 2.592896208050661,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6571428571428571,
+    "month_match_slots": 0.4423076923076923,
+    "month_hits": 23,
+    "month_hits_ceiling": 56,
+    "month_match_of_ceiling": 0.4107142857142857,
+    "month_slots": 52,
+    "dated_on_month_pages": 35,
+    "fair_max_abs_dev": 14.899999999999999,
+    "fair_mean_abs_dev": 7.08,
+    "fair_share_error": 0.0988826815642458,
+    "per_person": {
+     "aldona": {
+      "appearances": 42,
+      "target": 35.8,
+      "dev": 6.2
+     },
+     "bronius": {
+      "appearances": 33,
+      "target": 35.8,
+      "dev": -2.8
+     },
+     "dovile": {
+      "appearances": 54,
+      "target": 53.7,
+      "dev": 0.3
+     },
+     "eimantas": {
+      "appearances": 47,
+      "target": 35.8,
+      "dev": 11.2
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 17.9,
+      "dev": -14.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.262295081967213,
+    "solo_or_none_share": 0.0,
+    "photos_used": 61,
+    "rare_photos_used": 3,
+    "rare_photos_available": 5,
+    "photo_points": 522.0,
+    "objective": 401.2,
+    "seconds": 0.006175582995638251,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.06896551724137931,
+    "month_match_slots": 0.0392156862745098,
+    "month_hits": 2,
+    "month_hits_ceiling": 56,
+    "month_match_of_ceiling": 0.03571428571428571,
+    "month_slots": 51,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 10.8,
+    "fair_mean_abs_dev": 7.5200000000000005,
+    "fair_share_error": 0.17735849056603775,
+    "per_person": {
+     "aldona": {
+      "appearances": 28,
+      "target": 21.2,
+      "dev": 6.8
+     },
+     "bronius": {
+      "appearances": 12,
+      "target": 21.2,
+      "dev": -9.2
+     },
+     "dovile": {
+      "appearances": 33,
+      "target": 31.8,
+      "dev": 1.2
+     },
+     "eimantas": {
+      "appearances": 32,
+      "target": 21.2,
+      "dev": 10.8
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 10.6,
+      "dev": -9.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9,
+    "solo_or_none_share": 0.4166666666666667,
+    "photos_used": 60,
+    "rare_photos_used": 1,
+    "rare_photos_available": 5,
+    "photo_points": 195.0,
+    "objective": 69.8,
+    "seconds": 0.0005956250242888927,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.975,
+    "month_match_slots": 0.7222222222222222,
+    "month_hits": 39,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.75,
+    "month_slots": 54,
+    "dated_on_month_pages": 40,
+    "fair_max_abs_dev": 12.0,
+    "fair_mean_abs_dev": 4.8,
+    "fair_share_error": 0.07058823529411765,
+    "per_person": {
+     "aldona": {
+      "appearances": 39,
+      "target": 34.0,
+      "dev": 5.0
+     },
+     "bronius": {
+      "appearances": 34,
+      "target": 34.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 51,
+      "target": 51.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 41,
+      "target": 34.0,
+      "dev": 7.0
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 17.0,
+      "dev": -12.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.96875,
+    "solo_or_none_share": 0.015625,
+    "photos_used": 64,
+    "rare_photos_used": 5,
+    "rare_photos_available": 5,
+    "photo_points": 544.0,
+    "objective": 496.0,
+    "seconds": 3.2025722499238327,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6060606060606061,
+    "month_match_slots": 0.37735849056603776,
+    "month_hits": 20,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.38461538461538464,
+    "month_slots": 53,
+    "dated_on_month_pages": 33,
+    "fair_max_abs_dev": 14.399999999999999,
+    "fair_mean_abs_dev": 9.360000000000001,
+    "fair_share_error": 0.13448275862068967,
+    "per_person": {
+     "aldona": {
+      "appearances": 45,
+      "target": 34.8,
+      "dev": 10.2
+     },
+     "bronius": {
+      "appearances": 28,
+      "target": 34.8,
+      "dev": -6.8
+     },
+     "dovile": {
+      "appearances": 50,
+      "target": 52.2,
+      "dev": -2.2
+     },
+     "eimantas": {
+      "appearances": 48,
+      "target": 34.8,
+      "dev": 13.2
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 17.4,
+      "dev": -14.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.1639344262295084,
+    "solo_or_none_share": 0.03278688524590164,
+    "photos_used": 61,
+    "rare_photos_used": 3,
+    "rare_photos_available": 5,
+    "photo_points": 508.0,
+    "objective": 364.4,
+    "seconds": 0.00630291597917676,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.1111111111111111,
+    "month_match_slots": 0.05555555555555555,
+    "month_hits": 3,
+    "month_hits_ceiling": 52,
+    "month_match_of_ceiling": 0.057692307692307696,
+    "month_slots": 54,
+    "dated_on_month_pages": 27,
+    "fair_max_abs_dev": 9.7,
+    "fair_mean_abs_dev": 6.04,
+    "fair_share_error": 0.1411214953271028,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 21.4,
+      "dev": 5.6
+     },
+     "bronius": {
+      "appearances": 16,
+      "target": 21.4,
+      "dev": -5.4
+     },
+     "dovile": {
+      "appearances": 37,
+      "target": 32.1,
+      "dev": 4.9
+     },
+     "eimantas": {
+      "appearances": 26,
+      "target": 21.4,
+      "dev": 4.6
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 10.7,
+      "dev": -9.7
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.8709677419354838,
+    "solo_or_none_share": 0.45161290322580644,
+    "photos_used": 62,
+    "rare_photos_used": 1,
+    "rare_photos_available": 5,
+    "photo_points": 133.0,
+    "objective": 22.599999999999994,
+    "seconds": 0.0006184170488268137,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9230769230769231,
+    "month_match_slots": 0.6545454545454545,
+    "month_hits": 36,
+    "month_hits_ceiling": 50,
+    "month_match_of_ceiling": 0.72,
+    "month_slots": 55,
+    "dated_on_month_pages": 39,
+    "fair_max_abs_dev": 11.899999999999999,
+    "fair_mean_abs_dev": 4.760000000000001,
+    "fair_share_error": 0.07041420118343196,
+    "per_person": {
+     "aldona": {
+      "appearances": 34,
+      "target": 33.8,
+      "dev": 0.2
+     },
+     "bronius": {
+      "appearances": 34,
+      "target": 33.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 54,
+      "target": 50.7,
+      "dev": 3.3
+     },
+     "eimantas": {
+      "appearances": 42,
+      "target": 33.8,
+      "dev": 8.2
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 16.9,
+      "dev": -11.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.921875,
+    "solo_or_none_share": 0.0,
+    "photos_used": 64,
+    "rare_photos_used": 5,
+    "rare_photos_available": 5,
+    "photo_points": 535.0,
+    "objective": 487.4,
+    "seconds": 2.6618680839892477,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.7058823529411765,
+    "month_match_slots": 0.47058823529411764,
+    "month_hits": 24,
+    "month_hits_ceiling": 50,
+    "month_match_of_ceiling": 0.48,
+    "month_slots": 51,
+    "dated_on_month_pages": 34,
+    "fair_max_abs_dev": 15.100000000000001,
+    "fair_mean_abs_dev": 7.839999999999999,
+    "fair_share_error": 0.11461988304093566,
+    "per_person": {
+     "aldona": {
+      "appearances": 40,
+      "target": 34.2,
+      "dev": 5.8
+     },
+     "bronius": {
+      "appearances": 31,
+      "target": 34.2,
+      "dev": -3.2
+     },
+     "dovile": {
+      "appearances": 50,
+      "target": 51.3,
+      "dev": -1.3
+     },
+     "eimantas": {
+      "appearances": 48,
+      "target": 34.2,
+      "dev": 13.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 17.1,
+      "dev": -15.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.1666666666666665,
+    "solo_or_none_share": 0.0,
+    "photos_used": 60,
+    "rare_photos_used": 2,
+    "rare_photos_available": 5,
+    "photo_points": 506.0,
+    "objective": 377.6,
+    "seconds": 0.006264124996960163,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.0,
+    "month_match_slots": 0.0,
+    "month_hits": 0,
+    "month_hits_ceiling": 50,
+    "month_match_of_ceiling": 0.0,
+    "month_slots": 49,
+    "dated_on_month_pages": 18,
+    "fair_max_abs_dev": 7.5,
+    "fair_mean_abs_dev": 3.8,
+    "fair_share_error": 0.1,
+    "per_person": {
+     "aldona": {
+      "appearances": 24,
+      "target": 19.0,
+      "dev": 5.0
+     },
+     "bronius": {
+      "appearances": 17,
+      "target": 19.0,
+      "dev": -2.0
+     },
+     "dovile": {
+      "appearances": 30,
+      "target": 28.5,
+      "dev": 1.5
+     },
+     "eimantas": {
+      "appearances": 22,
+      "target": 19.0,
+      "dev": 3.0
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 9.5,
+      "dev": -7.5
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 1.8245614035087718,
+    "solo_or_none_share": 0.3684210526315789,
+    "photos_used": 57,
+    "rare_photos_used": 2,
+    "rare_photos_available": 5,
+    "photo_points": 130.0,
+    "objective": 92.0,
+    "seconds": 0.0006027499912306666,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.95,
+    "month_match_slots": 0.6333333333333333,
+    "month_hits": 38,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.7037037037037037,
+    "month_slots": 60,
+    "dated_on_month_pages": 40,
+    "fair_max_abs_dev": 15.0,
+    "fair_mean_abs_dev": 6.0,
+    "fair_share_error": 0.07894736842105263,
+    "per_person": {
+     "aldona": {
+      "appearances": 41,
+      "target": 38.0,
+      "dev": 3.0
+     },
+     "bronius": {
+      "appearances": 47,
+      "target": 38.0,
+      "dev": 9.0
+     },
+     "dovile": {
+      "appearances": 57,
+      "target": 57.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 41,
+      "target": 38.0,
+      "dev": 3.0
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 19.0,
+      "dev": -15.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.0869565217391304,
+    "solo_or_none_share": 0.014492753623188406,
+    "photos_used": 69,
+    "rare_photos_used": 4,
+    "rare_photos_available": 5,
+    "photo_points": 599.0,
+    "objective": 539.0,
+    "seconds": 2.5977456669788808,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5714285714285714,
+    "month_match_slots": 0.37735849056603776,
+    "month_hits": 20,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.37037037037037035,
+    "month_slots": 53,
+    "dated_on_month_pages": 35,
+    "fair_max_abs_dev": 17.9,
+    "fair_mean_abs_dev": 9.840000000000002,
+    "fair_share_error": 0.1301587301587302,
+    "per_person": {
+     "aldona": {
+      "appearances": 47,
+      "target": 37.8,
+      "dev": 9.2
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 37.8,
+      "dev": 10.2
+     },
+     "dovile": {
+      "appearances": 50,
+      "target": 56.7,
+      "dev": -6.7
+     },
+     "eimantas": {
+      "appearances": 43,
+      "target": 37.8,
+      "dev": 5.2
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 18.9,
+      "dev": -17.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.403225806451613,
+    "solo_or_none_share": 0.0,
+    "photos_used": 62,
+    "rare_photos_used": 1,
+    "rare_photos_available": 5,
+    "photo_points": 548.0,
+    "objective": 399.59999999999997,
+    "seconds": 0.007586457999423146,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.18518518518518517,
+    "month_match_slots": 0.09615384615384616,
+    "month_hits": 5,
+    "month_hits_ceiling": 54,
+    "month_match_of_ceiling": 0.09259259259259259,
+    "month_slots": 52,
+    "dated_on_month_pages": 27,
+    "fair_max_abs_dev": 9.6,
+    "fair_mean_abs_dev": 5.12,
+    "fair_share_error": 0.12075471698113208,
+    "per_person": {
+     "aldona": {
+      "appearances": 25,
+      "target": 21.2,
+      "dev": 3.8
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 21.2,
+      "dev": -3.2
+     },
+     "dovile": {
+      "appearances": 34,
+      "target": 31.8,
+      "dev": 2.2
+     },
+     "eimantas": {
+      "appearances": 28,
+      "target": 21.2,
+      "dev": 6.8
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 10.6,
+      "dev": -9.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.819672131147541,
+    "solo_or_none_share": 0.4098360655737705,
+    "photos_used": 61,
+    "rare_photos_used": 1,
+    "rare_photos_available": 5,
+    "photo_points": 167.0,
+    "objective": 65.8,
+    "seconds": 0.0007918339688330889,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9210526315789473,
+    "month_match_slots": 0.625,
+    "month_hits": 35,
+    "month_hits_ceiling": 44,
+    "month_match_of_ceiling": 0.7954545454545454,
+    "month_slots": 56,
+    "dated_on_month_pages": 38,
+    "fair_max_abs_dev": 14.0,
+    "fair_mean_abs_dev": 5.6,
+    "fair_share_error": 0.07368421052631578,
+    "per_person": {
+     "aldona": {
+      "appearances": 43,
+      "target": 38.0,
+      "dev": 5.0
+     },
+     "bronius": {
+      "appearances": 38,
+      "target": 38.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 57,
+      "target": 57.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 47,
+      "target": 38.0,
+      "dev": 9.0
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 19.0,
+      "dev": -14.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.1044776119402986,
+    "solo_or_none_share": 0.0,
+    "photos_used": 67,
+    "rare_photos_used": 5,
+    "rare_photos_available": 5,
+    "photo_points": 604.0,
+    "objective": 548.0,
+    "seconds": 2.6603331660153344,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6666666666666666,
+    "month_match_slots": 0.47058823529411764,
+    "month_hits": 24,
+    "month_hits_ceiling": 44,
+    "month_match_of_ceiling": 0.5454545454545454,
+    "month_slots": 51,
+    "dated_on_month_pages": 36,
+    "fair_max_abs_dev": 15.100000000000001,
+    "fair_mean_abs_dev": 7.839999999999999,
+    "fair_share_error": 0.10828729281767954,
+    "per_person": {
+     "aldona": {
+      "appearances": 45,
+      "target": 36.2,
+      "dev": 8.8
+     },
+     "bronius": {
+      "appearances": 34,
+      "target": 36.2,
+      "dev": -2.2
+     },
+     "dovile": {
+      "appearances": 52,
+      "target": 54.3,
+      "dev": -2.3
+     },
+     "eimantas": {
+      "appearances": 47,
+      "target": 36.2,
+      "dev": 10.8
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 18.1,
+      "dev": -15.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.4237288135593222,
+    "solo_or_none_share": 0.0,
+    "photos_used": 59,
+    "rare_photos_used": 3,
+    "rare_photos_available": 5,
+    "photo_points": 562.0,
+    "objective": 433.6,
+    "seconds": 0.006285291980020702,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "landscape-heavy",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.10526315789473684,
+    "month_match_slots": 0.04,
+    "month_hits": 2,
+    "month_hits_ceiling": 44,
+    "month_match_of_ceiling": 0.045454545454545456,
+    "month_slots": 50,
+    "dated_on_month_pages": 19,
+    "fair_max_abs_dev": 10.3,
+    "fair_mean_abs_dev": 5.5600000000000005,
+    "fair_share_error": 0.12300884955752213,
+    "per_person": {
+     "aldona": {
+      "appearances": 27,
+      "target": 22.6,
+      "dev": 4.4
+     },
+     "bronius": {
+      "appearances": 19,
+      "target": 22.6,
+      "dev": -3.6
+     },
+     "dovile": {
+      "appearances": 36,
+      "target": 33.9,
+      "dev": 2.1
+     },
+     "eimantas": {
+      "appearances": 30,
+      "target": 22.6,
+      "dev": 7.4
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 11.3,
+      "dev": -10.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0508474576271185,
+    "solo_or_none_share": 0.4067796610169492,
+    "photos_used": 59,
+    "rare_photos_used": 1,
+    "rare_photos_available": 5,
+    "photo_points": 169.0,
+    "objective": 63.400000000000006,
+    "seconds": 0.0006721250247210264,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 0,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.95,
+    "month_match_slots": 0.6333333333333333,
+    "month_hits": 57,
+    "month_hits_ceiling": 81,
+    "month_match_of_ceiling": 0.7037037037037037,
+    "month_slots": 90,
+    "dated_on_month_pages": 60,
+    "fair_max_abs_dev": 20.8,
+    "fair_mean_abs_dev": 8.319999999999999,
+    "fair_share_error": 0.07482014388489208,
+    "per_person": {
+     "aldona": {
+      "appearances": 62,
+      "target": 55.6,
+      "dev": 6.4
+     },
+     "bronius": {
+      "appearances": 56,
+      "target": 55.6,
+      "dev": 0.4
+     },
+     "dovile": {
+      "appearances": 85,
+      "target": 83.4,
+      "dev": 1.6
+     },
+     "eimantas": {
+      "appearances": 68,
+      "target": 55.6,
+      "dev": 12.4
+     },
+     "gene": {
+      "appearances": 7,
+      "target": 27.8,
+      "dev": -20.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.951923076923077,
+    "solo_or_none_share": 0.019230769230769232,
+    "photos_used": 104,
+    "rare_photos_used": 7,
+    "rare_photos_available": 10,
+    "photo_points": 867.0,
+    "objective": 783.8,
+    "seconds": 4.96184333297424,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 0,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.5833333333333334,
+    "month_match_slots": 0.4375,
+    "month_hits": 28,
+    "month_hits_ceiling": 81,
+    "month_match_of_ceiling": 0.345679012345679,
+    "month_slots": 64,
+    "dated_on_month_pages": 48,
+    "fair_max_abs_dev": 18.6,
+    "fair_mean_abs_dev": 9.84,
+    "fair_share_error": 0.10884955752212389,
+    "per_person": {
+     "aldona": {
+      "appearances": 56,
+      "target": 45.2,
+      "dev": 10.8
+     },
+     "bronius": {
+      "appearances": 44,
+      "target": 45.2,
+      "dev": -1.2
+     },
+     "dovile": {
+      "appearances": 63,
+      "target": 67.8,
+      "dev": -4.8
+     },
+     "eimantas": {
+      "appearances": 59,
+      "target": 45.2,
+      "dev": 13.8
+     },
+     "gene": {
+      "appearances": 4,
+      "target": 22.6,
+      "dev": -18.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.375,
+    "solo_or_none_share": 0.0,
+    "photos_used": 72,
+    "rare_photos_used": 4,
+    "rare_photos_available": 10,
+    "photo_points": 684.0,
+    "objective": 535.6,
+    "seconds": 0.013778042048215866,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 0,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.15789473684210525,
+    "month_match_slots": 0.05357142857142857,
+    "month_hits": 3,
+    "month_hits_ceiling": 81,
+    "month_match_of_ceiling": 0.037037037037037035,
+    "month_slots": 56,
+    "dated_on_month_pages": 19,
+    "fair_max_abs_dev": 11.399999999999999,
+    "fair_mean_abs_dev": 8.16,
+    "fair_share_error": 0.17288135593220338,
+    "per_person": {
+     "aldona": {
+      "appearances": 30,
+      "target": 23.6,
+      "dev": 6.4
+     },
+     "bronius": {
+      "appearances": 14,
+      "target": 23.6,
+      "dev": -9.6
+     },
+     "dovile": {
+      "appearances": 38,
+      "target": 35.4,
+      "dev": 2.6
+     },
+     "eimantas": {
+      "appearances": 35,
+      "target": 23.6,
+      "dev": 11.4
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 11.8,
+      "dev": -10.8
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9846153846153847,
+    "solo_or_none_share": 0.36923076923076925,
+    "photos_used": 65,
+    "rare_photos_used": 1,
+    "rare_photos_available": 10,
+    "photo_points": 194.0,
+    "objective": 62.400000000000006,
+    "seconds": 0.0013923749793320894,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 1,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 1.0,
+    "month_match_slots": 0.7142857142857143,
+    "month_hits": 65,
+    "month_hits_ceiling": 85,
+    "month_match_of_ceiling": 0.7647058823529411,
+    "month_slots": 91,
+    "dated_on_month_pages": 65,
+    "fair_max_abs_dev": 22.0,
+    "fair_mean_abs_dev": 8.8,
+    "fair_share_error": 0.07586206896551724,
+    "per_person": {
+     "aldona": {
+      "appearances": 64,
+      "target": 58.0,
+      "dev": 6.0
+     },
+     "bronius": {
+      "appearances": 58,
+      "target": 58.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 87,
+      "target": 87.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 74,
+      "target": 58.0,
+      "dev": 16.0
+     },
+     "gene": {
+      "appearances": 7,
+      "target": 29.0,
+      "dev": -22.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.047169811320755,
+    "solo_or_none_share": 0.0,
+    "photos_used": 106,
+    "rare_photos_used": 7,
+    "rare_photos_available": 10,
+    "photo_points": 921.0,
+    "objective": 833.0,
+    "seconds": 4.518940708017908,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 1,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6346153846153846,
+    "month_match_slots": 0.5076923076923077,
+    "month_hits": 33,
+    "month_hits_ceiling": 85,
+    "month_match_of_ceiling": 0.38823529411764707,
+    "month_slots": 65,
+    "dated_on_month_pages": 52,
+    "fair_max_abs_dev": 20.4,
+    "fair_mean_abs_dev": 10.640000000000002,
+    "fair_share_error": 0.1136752136752137,
+    "per_person": {
+     "aldona": {
+      "appearances": 56,
+      "target": 46.8,
+      "dev": 9.2
+     },
+     "bronius": {
+      "appearances": 48,
+      "target": 46.8,
+      "dev": 1.2
+     },
+     "dovile": {
+      "appearances": 64,
+      "target": 70.2,
+      "dev": -6.2
+     },
+     "eimantas": {
+      "appearances": 63,
+      "target": 46.8,
+      "dev": 16.2
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 23.4,
+      "dev": -20.4
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.3815789473684212,
+    "solo_or_none_share": 0.0,
+    "photos_used": 76,
+    "rare_photos_used": 3,
+    "rare_photos_available": 10,
+    "photo_points": 730.0,
+    "objective": 573.6,
+    "seconds": 0.014015457942150533,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 1,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.16666666666666666,
+    "month_match_slots": 0.08196721311475409,
+    "month_hits": 5,
+    "month_hits_ceiling": 85,
+    "month_match_of_ceiling": 0.058823529411764705,
+    "month_slots": 61,
+    "dated_on_month_pages": 30,
+    "fair_max_abs_dev": 12.9,
+    "fair_mean_abs_dev": 9.08,
+    "fair_share_error": 0.16330935251798562,
+    "per_person": {
+     "aldona": {
+      "appearances": 40,
+      "target": 27.8,
+      "dev": 12.2
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 27.8,
+      "dev": -9.8
+     },
+     "dovile": {
+      "appearances": 44,
+      "target": 41.7,
+      "dev": 2.3
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 27.8,
+      "dev": 8.2
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 13.9,
+      "dev": -12.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0821917808219177,
+    "solo_or_none_share": 0.2876712328767123,
+    "photos_used": 73,
+    "rare_photos_used": 1,
+    "rare_photos_available": 10,
+    "photo_points": 305.0,
+    "objective": 164.2,
+    "seconds": 0.0012120830360800028,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 2,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.984375,
+    "month_match_slots": 0.7,
+    "month_hits": 63,
+    "month_hits_ceiling": 86,
+    "month_match_of_ceiling": 0.7325581395348837,
+    "month_slots": 90,
+    "dated_on_month_pages": 64,
+    "fair_max_abs_dev": 23.0,
+    "fair_mean_abs_dev": 9.2,
+    "fair_share_error": 0.08214285714285714,
+    "per_person": {
+     "aldona": {
+      "appearances": 70,
+      "target": 56.0,
+      "dev": 14.0
+     },
+     "bronius": {
+      "appearances": 56,
+      "target": 56.0,
+      "dev": 0.0
+     },
+     "dovile": {
+      "appearances": 84,
+      "target": 84.0,
+      "dev": 0.0
+     },
+     "eimantas": {
+      "appearances": 65,
+      "target": 56.0,
+      "dev": 9.0
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 28.0,
+      "dev": -23.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.8867924528301887,
+    "solo_or_none_share": 0.018867924528301886,
+    "photos_used": 106,
+    "rare_photos_used": 5,
+    "rare_photos_available": 10,
+    "photo_points": 836.0,
+    "objective": 744.0,
+    "seconds": 3.2470640829997137,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 2,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.723404255319149,
+    "month_match_slots": 0.5230769230769231,
+    "month_hits": 34,
+    "month_hits_ceiling": 86,
+    "month_match_of_ceiling": 0.3953488372093023,
+    "month_slots": 65,
+    "dated_on_month_pages": 47,
+    "fair_max_abs_dev": 21.6,
+    "fair_mean_abs_dev": 11.04,
+    "fair_share_error": 0.11694915254237287,
+    "per_person": {
+     "aldona": {
+      "appearances": 63,
+      "target": 47.2,
+      "dev": 15.8
+     },
+     "bronius": {
+      "appearances": 43,
+      "target": 47.2,
+      "dev": -4.2
+     },
+     "dovile": {
+      "appearances": 69,
+      "target": 70.8,
+      "dev": -1.8
+     },
+     "eimantas": {
+      "appearances": 59,
+      "target": 47.2,
+      "dev": 11.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 23.6,
+      "dev": -21.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.4342105263157894,
+    "solo_or_none_share": 0.0,
+    "photos_used": 76,
+    "rare_photos_used": 2,
+    "rare_photos_available": 10,
+    "photo_points": 686.0,
+    "objective": 525.6,
+    "seconds": 0.013189499964937568,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 2,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.05555555555555555,
+    "month_match_slots": 0.016666666666666666,
+    "month_hits": 1,
+    "month_hits_ceiling": 86,
+    "month_match_of_ceiling": 0.011627906976744186,
+    "month_slots": 60,
+    "dated_on_month_pages": 18,
+    "fair_max_abs_dev": 12.8,
+    "fair_mean_abs_dev": 6.639999999999999,
+    "fair_share_error": 0.13174603174603172,
+    "per_person": {
+     "aldona": {
+      "appearances": 29,
+      "target": 25.2,
+      "dev": 3.8
+     },
+     "bronius": {
+      "appearances": 23,
+      "target": 25.2,
+      "dev": -2.2
+     },
+     "dovile": {
+      "appearances": 34,
+      "target": 37.8,
+      "dev": -3.8
+     },
+     "eimantas": {
+      "appearances": 38,
+      "target": 25.2,
+      "dev": 12.8
+     },
+     "gene": {
+      "appearances": 2,
+      "target": 12.6,
+      "dev": -10.6
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 1.9428571428571428,
+    "solo_or_none_share": 0.35714285714285715,
+    "photos_used": 70,
+    "rare_photos_used": 2,
+    "rare_photos_available": 10,
+    "photo_points": 196.0,
+    "objective": 79.60000000000002,
+    "seconds": 0.0011246659560129046,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 3,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9838709677419355,
+    "month_match_slots": 0.6777777777777778,
+    "month_hits": 61,
+    "month_hits_ceiling": 84,
+    "month_match_of_ceiling": 0.7261904761904762,
+    "month_slots": 90,
+    "dated_on_month_pages": 62,
+    "fair_max_abs_dev": 19.9,
+    "fair_mean_abs_dev": 7.960000000000001,
+    "fair_share_error": 0.07683397683397684,
+    "per_person": {
+     "aldona": {
+      "appearances": 60,
+      "target": 51.8,
+      "dev": 8.2
+     },
+     "bronius": {
+      "appearances": 52,
+      "target": 51.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 78,
+      "target": 77.7,
+      "dev": 0.3
+     },
+     "eimantas": {
+      "appearances": 63,
+      "target": 51.8,
+      "dev": 11.2
+     },
+     "gene": {
+      "appearances": 6,
+      "target": 25.9,
+      "dev": -19.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.894230769230769,
+    "solo_or_none_share": 0.0,
+    "photos_used": 104,
+    "rare_photos_used": 6,
+    "rare_photos_available": 10,
+    "photo_points": 876.0,
+    "objective": 796.4,
+    "seconds": 7.434091291972436,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 3,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.6744186046511628,
+    "month_match_slots": 0.47540983606557374,
+    "month_hits": 29,
+    "month_hits_ceiling": 84,
+    "month_match_of_ceiling": 0.34523809523809523,
+    "month_slots": 61,
+    "dated_on_month_pages": 43,
+    "fair_max_abs_dev": 19.1,
+    "fair_mean_abs_dev": 9.44,
+    "fair_share_error": 0.10678733031674208,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 44.2,
+      "dev": 6.8
+     },
+     "bronius": {
+      "appearances": 43,
+      "target": 44.2,
+      "dev": -1.2
+     },
+     "dovile": {
+      "appearances": 63,
+      "target": 66.3,
+      "dev": -3.3
+     },
+     "eimantas": {
+      "appearances": 61,
+      "target": 44.2,
+      "dev": 16.8
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 22.1,
+      "dev": -19.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 3.436619718309859,
+    "solo_or_none_share": 0.0,
+    "photos_used": 71,
+    "rare_photos_used": 3,
+    "rare_photos_available": 10,
+    "photo_points": 688.0,
+    "objective": 543.6,
+    "seconds": 0.013706124969758093,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 3,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.06896551724137931,
+    "month_match_slots": 0.03508771929824561,
+    "month_hits": 2,
+    "month_hits_ceiling": 84,
+    "month_match_of_ceiling": 0.023809523809523808,
+    "month_slots": 57,
+    "dated_on_month_pages": 29,
+    "fair_max_abs_dev": 11.0,
+    "fair_mean_abs_dev": 6.8,
+    "fair_share_error": 0.14166666666666666,
+    "per_person": {
+     "aldona": {
+      "appearances": 29,
+      "target": 24.0,
+      "dev": 5.0
+     },
+     "bronius": {
+      "appearances": 18,
+      "target": 24.0,
+      "dev": -6.0
+     },
+     "dovile": {
+      "appearances": 41,
+      "target": 36.0,
+      "dev": 5.0
+     },
+     "eimantas": {
+      "appearances": 31,
+      "target": 24.0,
+      "dev": 7.0
+     },
+     "gene": {
+      "appearances": 1,
+      "target": 12.0,
+      "dev": -11.0
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.014925373134328,
+    "solo_or_none_share": 0.40298507462686567,
+    "photos_used": 67,
+    "rare_photos_used": 1,
+    "rare_photos_available": 10,
+    "photo_points": 205.0,
+    "objective": 87.0,
+    "seconds": 0.0011400419753044844,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 4,
+   "method": "solver",
+   "metrics": {
+    "month_match_dated": 0.9692307692307692,
+    "month_match_slots": 0.6923076923076923,
+    "month_hits": 63,
+    "month_hits_ceiling": 83,
+    "month_match_of_ceiling": 0.7590361445783133,
+    "month_slots": 91,
+    "dated_on_month_pages": 65,
+    "fair_max_abs_dev": 18.9,
+    "fair_mean_abs_dev": 7.5600000000000005,
+    "fair_share_error": 0.06774193548387097,
+    "per_person": {
+     "aldona": {
+      "appearances": 57,
+      "target": 55.8,
+      "dev": 1.2
+     },
+     "bronius": {
+      "appearances": 56,
+      "target": 55.8,
+      "dev": 0.2
+     },
+     "dovile": {
+      "appearances": 84,
+      "target": 83.7,
+      "dev": 0.3
+     },
+     "eimantas": {
+      "appearances": 73,
+      "target": 55.8,
+      "dev": 17.2
+     },
+     "gene": {
+      "appearances": 9,
+      "target": 27.9,
+      "dev": -18.9
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 2.876190476190476,
+    "solo_or_none_share": 0.009523809523809525,
+    "photos_used": 105,
+    "rare_photos_used": 9,
+    "rare_photos_available": 10,
+    "photo_points": 841.0,
+    "objective": 765.4,
+    "seconds": 5.701871917000972,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 4,
+   "method": "greedy",
+   "metrics": {
+    "month_match_dated": 0.7380952380952381,
+    "month_match_slots": 0.49206349206349204,
+    "month_hits": 31,
+    "month_hits_ceiling": 83,
+    "month_match_of_ceiling": 0.37349397590361444,
+    "month_slots": 63,
+    "dated_on_month_pages": 42,
+    "fair_max_abs_dev": 17.1,
+    "fair_mean_abs_dev": 7.759999999999998,
+    "fair_share_error": 0.08778280542986423,
+    "per_person": {
+     "aldona": {
+      "appearances": 51,
+      "target": 44.2,
+      "dev": 6.8
+     },
+     "bronius": {
+      "appearances": 45,
+      "target": 44.2,
+      "dev": 0.8
+     },
+     "dovile": {
+      "appearances": 64,
+      "target": 66.3,
+      "dev": -2.3
+     },
+     "eimantas": {
+      "appearances": 56,
+      "target": 44.2,
+      "dev": 11.8
+     },
+     "gene": {
+      "appearances": 5,
+      "target": 22.1,
+      "dev": -17.1
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 5,
+    "fallbacks": 0,
+    "people_per_photo": 3.4507042253521125,
+    "solo_or_none_share": 0.0,
+    "photos_used": 71,
+    "rare_photos_used": 5,
+    "rare_photos_available": 10,
+    "photo_points": 655.0,
+    "objective": 577.4,
+    "seconds": 0.013212166028097272,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  },
+  {
+   "scenario": "large",
+   "seed": 4,
+   "method": "random",
+   "metrics": {
+    "month_match_dated": 0.08695652173913043,
+    "month_match_slots": 0.03333333333333333,
+    "month_hits": 2,
+    "month_hits_ceiling": 83,
+    "month_match_of_ceiling": 0.024096385542168676,
+    "month_slots": 60,
+    "dated_on_month_pages": 23,
+    "fair_max_abs_dev": 10.3,
+    "fair_mean_abs_dev": 5.16,
+    "fair_share_error": 0.09699248120300752,
+    "per_person": {
+     "aldona": {
+      "appearances": 28,
+      "target": 26.6,
+      "dev": 1.4
+     },
+     "bronius": {
+      "appearances": 24,
+      "target": 26.6,
+      "dev": -2.6
+     },
+     "dovile": {
+      "appearances": 42,
+      "target": 39.9,
+      "dev": 2.1
+     },
+     "eimantas": {
+      "appearances": 36,
+      "target": 26.6,
+      "dev": 9.4
+     },
+     "gene": {
+      "appearances": 3,
+      "target": 13.3,
+      "dev": -10.3
+     }
+    },
+    "cover_all_present": true,
+    "cover_in_photo": 4,
+    "fallbacks": 1,
+    "people_per_photo": 2.0,
+    "solo_or_none_share": 0.3142857142857143,
+    "photos_used": 70,
+    "rare_photos_used": 3,
+    "rare_photos_available": 10,
+    "photo_points": 221.0,
+    "objective": 119.4,
+    "seconds": 0.0011444580741226673,
+    "warnings": 0,
+    "warning_texts": []
+   }
+  }
+ ]
+}

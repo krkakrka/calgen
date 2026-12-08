@@ -150,6 +150,30 @@ Re-running `scan` without `--force` keeps these edits.
 - **Solver behaviour:** the `solver_weights` in `config.yaml`. Only their ratios matter, and the build
   report shows how many points each rule contributed.
 
+## Evals
+
+[`evals/`](evals/README.md) measures the solver on synthetic photo pools (invented people, 7 scenarios ×
+5 seeds) against a greedy and a random baseline that honour the same hard constraints, and checks the
+layout with geometry metrics and golden images of three rendered pages. Last run, means over seeds:
+
+| Scenario | Month match¹ solver / greedy / random | Fairness share error² solver / greedy / random | People per photo solver / greedy / random | Solve time |
+|---|---|---|---|---:|
+| easy (300 photos, 20% undated) | 0.97 / 0.65 / 0.06 | 0.070 / 0.116 / 0.124 | 3.02 / 3.53 / 2.45 | 2.22 s |
+| realistic (300, 58% undated) | 0.63 / 0.36 / 0.04 | 0.075 / 0.109 / 0.138 | 2.86 / 3.27 / 1.88 | 2.22 s |
+| tight (70 photos) | 0.53 / 0.06 / 0.02 | 0.109 / 0.120 / 0.123 | 2.24 / 2.06 / 1.97 | 0.08 s |
+| solo-heavy | 0.61 / 0.36 / 0.03 | 0.080 / 0.106 / 0.173 | 2.62 / 2.80 / 1.42 | 1.78 s |
+| month-gaps (70% undated) | 0.46 / 0.27 / 0.03 | 0.083 / 0.116 / 0.131 | 2.88 / 3.21 / 1.94 | 2.06 s |
+| landscape-heavy | 0.65 / 0.43 / 0.05 | 0.073 / 0.117 / 0.132 | 3.01 / 3.28 / 1.89 | 2.74 s |
+| large (600 photos) | 0.68 / 0.49 / 0.04 | 0.075 / 0.107 / 0.141 | 2.93 / 3.42 / 2.00 | 5.17 s |
+
+¹ Share of month-page photos taken in that month (undated photos count as misses).
+² Share of all appearances that sit with the wrong person, against the weighted targets (lower is better).
+
+The solver beats greedy on month match in all 35 runs and on fairness in 34, but greedy picks photos with more people in them: the
+per-photo and month bonuses make the solver fill pages with more photos, some of them smaller groups.
+Details, the full tables and the limits (synthetic data; face matching is not evaluated) are in
+[`evals/README.md`](evals/README.md) and [`evals/results/`](evals/results/).
+
 ## Credits
 
 - Font: [Shantell Sans](https://github.com/arrowtype/shantell-sans), SIL Open Font License (`fonts/`).
