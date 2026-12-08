@@ -29,7 +29,8 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-markers = ["slow: renders through headless Chromium (deselect with -m 'not slow')"]
+addopts = "-m 'not slow'"  # the Chromium smoke test runs with `pytest -m slow`
+markers = ["slow: renders a page through headless Chromium (run with -m slow)"]
 
 [tool.ruff]
 line-length = 110
@@ -41,5 +42,6 @@ select = ["E", "F", "I", "B", "UP", "SIM"]
 
 [tool.mypy]
 python_version = "3.11"
+mypy_path = "src"
 ignore_missing_imports = true
 exclude = ["src/calgen/vendor/"]
