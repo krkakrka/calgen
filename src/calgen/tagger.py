@@ -4,6 +4,7 @@ needs_tagging.txt. Both files are saved after every photo, so you can quit at an
 from __future__ import annotations
 
 import subprocess
+from typing import Literal
 
 from .config import Config
 from .manifest import load_manifest, manifest_path, save_manifest
@@ -25,7 +26,7 @@ def _entries(lines: list[str]) -> list[tuple[int, str, str]]:
     return out
 
 
-def _ask(known: set[str]) -> list[str] | str:
+def _ask(known: set[str]) -> list[str] | Literal["skip", "quit"]:
     """Return a list of ids, or "skip" / "quit"."""
     while True:
         try:
@@ -74,7 +75,7 @@ def tag(cfg: Config) -> int:
         answer = _ask(known)
         if answer == "quit":
             break
-        if isinstance(answer, str):  # "skip"
+        if answer == "skip":
             print("  skipped\n")
             continue
 
