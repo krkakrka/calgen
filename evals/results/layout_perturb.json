@@ -1,0 +1,41 @@
+{
+ "geometry": {
+  "sets": 2000,
+  "seed": 7,
+  "failures": 0,
+  "fill_mean": 0.59860846162978,
+  "fill_p5": 0.4257692201599264,
+  "fill_min": 0.31411310247950747,
+  "fill_max": 0.815044328373627,
+  "fill_used_mean": 0.6254727519716062,
+  "fill_used_min": 0.3805805620990778,
+  "rows_1": 53,
+  "rows_2": 1947,
+  "cards_outside_box": 0,
+  "worst_outside_mm": 0.04996072571901777,
+  "photo_area_mean_cm2": 133.4897915507785,
+  "oversized_sets_refused": 200,
+  "oversized_sets": 200
+ },
+ "geometry_seconds": 0.14281937503255904,
+ "perturb": {
+  "cover": {
+   "same_size": true,
+   "changed_share": 0.12689914865749835,
+   "max_diff": 255,
+   "mean_diff": 16.142490722549663
+  },
+  "march": {
+   "same_size": true,
+   "changed_share": 0.09869569962890198,
+   "max_diff": 255,
+   "mean_diff": 12.167889107181837
+  },
+  "july": {
+   "same_size": true,
+   "changed_share": 0.1188877974241432,
+   "max_diff": 255,
+   "mean_diff": 15.396769264352761
+  }
+ }
+}
