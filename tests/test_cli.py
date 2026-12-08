@@ -155,25 +155,6 @@ def test_build_error_is_reported(project, monkeypatch, capsys):
     assert capsys.readouterr().err == "error: Only 3 usable photos\n"
 
 
-def test_allocation_file(tmp_path, monkeypatch):
-    root = tmp_path / "root"
-    (root / "output").mkdir(parents=True)
-    in_output = root / "output" / "v4_allocation.json"
-    in_output.write_text("{}")
-    elsewhere = tmp_path / "else"
-    elsewhere.mkdir()
-    (elsewhere / "v5_allocation.json").write_text("{}")
-    (elsewhere / "custom.json").write_text("{}")
-    monkeypatch.chdir(tmp_path)
-    assert build_mod.find_allocation(root, "v4") == in_output.resolve()
-    assert build_mod.find_allocation(root, "v4.pdf") == in_output.resolve()
-    assert build_mod.find_allocation(root, "v4_allocation.json") == in_output.resolve()
-    v5 = (elsewhere / "v5_allocation.json").resolve()
-    assert build_mod.find_allocation(root, str(elsewhere / "v5.pdf")) == v5
-    assert build_mod.find_allocation(root, "else/custom.json") == (elsewhere / "custom.json").resolve()
-    assert build_mod.find_allocation(root, "v6") is None
-
-
 # ---------------------------------------------------------------- page (argument checks only)
 
 def test_page_bad_month(project, capsys):

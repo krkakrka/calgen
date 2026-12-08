@@ -8,7 +8,7 @@ import pytest
 from conftest import entry
 
 from calgen import build as build_mod
-from calgen.build import _order, _report, build, report_path
+from calgen.build import _order, _report, build, find_allocation, report_path
 from calgen.renderer import RenderResult
 from calgen.solver import Allocation
 
@@ -61,6 +61,25 @@ def couple_pool() -> dict:
 
 def test_report_path():
     assert report_path(Path("/x/out/v2.pdf")) == Path("/x/out/v2_report.txt")
+
+
+def test_allocation_file(tmp_path, monkeypatch):
+    root = tmp_path / "root"
+    (root / "output").mkdir(parents=True)
+    in_output = root / "output" / "v4_allocation.json"
+    in_output.write_text("{}")
+    elsewhere = tmp_path / "else"
+    elsewhere.mkdir()
+    (elsewhere / "v5_allocation.json").write_text("{}")
+    (elsewhere / "custom.json").write_text("{}")
+    monkeypatch.chdir(tmp_path)
+    assert find_allocation(root, "v4") == in_output.resolve()
+    assert find_allocation(root, "v4.pdf") == in_output.resolve()
+    assert find_allocation(root, "v4_allocation.json") == in_output.resolve()
+    v5 = (elsewhere / "v5_allocation.json").resolve()
+    assert find_allocation(root, str(elsewhere / "v5.pdf")) == v5
+    assert find_allocation(root, "else/custom.json") == (elsewhere / "custom.json").resolve()
+    assert find_allocation(root, "v6") is None
 
 
 def test_order_chronological_undated_last():
