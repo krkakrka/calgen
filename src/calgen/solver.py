@@ -20,7 +20,8 @@ from scipy.sparse import coo_matrix
 
 from .config import Config
 from .layout import span_for
-from .manifest import Entry, Manifest, is_excluded
+from .manifest import Manifest, is_excluded
+from .priority import priority_of as priority_of  # re-exported: part of the solver API
 
 COVER = 0
 PAGES = list(range(13))          # 0 = cover, 1..12 = months
@@ -50,15 +51,6 @@ class Allocation:
     scores: dict[str, dict[str, float]]             # photo key -> rule -> points (chosen photos)
     targets: dict[str, float]                       # person -> target appearances
     warnings: list[str] = field(default_factory=list)
-
-
-PRIORITIES = {"high": 1, "normal": 0, "low": -1}
-
-
-def priority_of(e: Entry) -> int:
-    """manifest "priority": "high" | "normal" | "low" (older manifests: "favorite": true = high)."""
-    p = PRIORITIES.get(str(e.get("priority", "normal")).lower(), 0)
-    return 1 if (p == 0 and e.get("favorite")) else p
 
 
 def load_photos(manifest: Manifest) -> list[Photo]:

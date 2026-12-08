@@ -178,25 +178,14 @@ def cmd_tag(args: argparse.Namespace) -> int:
 def cmd_priority(args: argparse.Namespace) -> int:
     """Set "priority" on photos, matched by file name (IMG_1234.JPG) or path."""
     from .manifest import load_manifest, manifest_path, save_manifest
+    from .priority import set_priority
 
     cfg = load_config(args.config)
     path = manifest_path(cfg.root)
     manifest = load_manifest(path)
-    by_name: dict[str, list[str]] = {}
-    for key in manifest:
-        by_name.setdefault(Path(key).name.lower(), []).append(key)
-    missing = []
-    for item in args.photos:
-        keys = by_name.get(Path(item).name.lower(), [])
-        if "/" in item:  # a path: only the photo at that path
-            keys = [k for k in keys if k.endswith(item.lstrip("./"))]
-        if not keys:
-            missing.append(item)
-            continue
-        for k in keys:
-            manifest[k]["priority"] = args.level
-            manifest[k].pop("favorite", None)
-            print(f"{args.level:6}  {k}")
+    changed, missing = set_priority(manifest, args.photos, args.level)
+    for k in changed:
+        print(f"{args.level:6}  {k}")
     save_manifest(manifest, path)
     if missing:
         print("not in manifest.json (run `calgen scan` first?): " + ", ".join(missing), file=sys.stderr)
